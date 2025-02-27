@@ -17,7 +17,7 @@
   const nodes: any[] = [];
   const links: any[] = [];
   const groupColors: Record<string, string> = {};
-  let colorIndex = 0;
+  let colorIndex: number = 0;
 
   $: sourceUserConcept = `[[${$userConcept}]]`;
   // update text color on theme change
@@ -105,7 +105,7 @@
     }
     if (!ForceGraph) return;
     console.debug('WordAtomMap: ', { nodes, links });
-
+    // graph
     graph = ForceGraph()(atommap)
       .graphData({ nodes, links })
       .width(vToPx(`${width}vw`))

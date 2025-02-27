@@ -39,11 +39,11 @@ The following are the semantic attributes of a semantic node:
 
 'hypernym': the parent node (in the "semantic tree") above the current concept.
 
+'hyponym': the children nodes (in the "semantic tree") below the current concept.
+
 'synonym': a list of the most common synonyms.
 
 'antonym': a list of the most common antonyms.
-
-'hyponym': the children nodes (in the "semantic tree") below the current concept.
 
 'tldr': a short "tldr" (like a dictionary definition).
 
@@ -58,12 +58,12 @@ EXAMPLE OUTPUT:
 : title    :: Machine Learning
 : alias    :: ML
 : hypernym :: [[ai]]
-: synonym  :: [[deep-learning]]
-: antonym  :: ''
 : hyponym  ::
              - [[supervised-learning]]
              - [[unsupervised-learning]]
              - [[self-supervised-learning]]
+: synonym  :: [[deep-learning]]
+: antonym  :: ''
 : tldr     :: "Machine learning is a branch of AI where computers use data to improve at tasks without being directly programmed. It involves algorithms that find patterns and make decisions, improving over time as they are exposed to more data."
 
 
