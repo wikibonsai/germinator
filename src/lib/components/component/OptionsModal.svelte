@@ -9,6 +9,133 @@
 
   export let isOpen: boolean = false;
 
+  // Provider and model configuration dictionary
+  interface ModelOption {
+    value: string;
+    label?: string; // Optional display name if different from value
+  }
+
+  interface ProviderConfig {
+    name: string;
+    value: string;
+    models: ModelOption[];
+    enabled: boolean;
+  }
+
+  const providers: ProviderConfig[] = [
+    {
+      name: "Anthropic",
+      value: "anthropic",
+      enabled: true,
+      models: [
+        { value: "claude-3-7-sonnet-20250219" },
+        { value: "claude-3-5-sonnet-20241022" },
+        { value: "claude-3-5-sonnet-20240620" },
+        { value: "claude-3-5-haiku-20241022" },
+        { value: "claude-3-opus-20240229" },
+        { value: "claude-3-sonnet-20240229" },
+        { value: "claude-3-haiku-20240307" },
+      ]
+    },
+    {
+      name: "OpenAI",
+      value: "openai",
+      enabled: true,
+      models: [
+        { value: "o3-mini" },
+        { value: "o1" },
+        { value: "o1-mini" },
+        { value: "o1-preview" },
+        { value: "gpt-4o-mini-2024-07-18" },
+        { value: "gpt-4o" },
+        { value: "gpt-4-turbo" },
+        { value: "gpt-4" },
+      ]
+    },
+    {
+      name: "xAI",
+      value: "xai",
+      enabled: true,
+      models: [
+        { value: "grok-3" },
+        { value: "grok-2-1212" },
+        { value: "grok-beta" },
+        { value: "grok-2-vision-1212" },
+      ]
+    },
+    {
+      name: "Google",
+      value: "google",
+      enabled: false,
+      models: [
+        { value: "gemini" },
+      ]
+    }
+  ];
+
+  // Markdown formatting options
+  interface FormatOption {
+    value: string;
+    label?: string;
+  }
+
+  interface FormatConfig {
+    name: string;
+    key: string;
+    options: FormatOption[];
+    defaultValue: string;
+  }
+
+  const markdownFormats: FormatConfig[] = [
+    {
+      name: "Indent",
+      key: "indentKind",
+      defaultValue: "2 spaces",
+      options: [
+        { value: "2 spaces" },
+        { value: "4 spaces" },
+        { value: "1 tab" },
+      ]
+    },
+    {
+      name: "Wiki",
+      key: "textKind",
+      defaultValue: "[[wikitext]]",
+      options: [
+        { value: "plain-text" },
+        { value: "[[wikitext]]" },
+      ]
+    },
+    {
+      name: "Case",
+      key: "caseKind",
+      defaultValue: "lower",
+      options: [
+        { value: "upper", label: "Upper Case" },
+        { value: "lower", label: "lower case" },
+      ]
+    },
+    {
+      name: "Whitespace",
+      key: "whiteSpaceKind",
+      defaultValue: "kabob-space",
+      options: [
+        { value: "white space" },
+        { value: "kabob-space" },
+        { value: "snake_space" },
+      ]
+    },
+    {
+      name: "Attributes",
+      key: "attrKind",
+      defaultValue: "caml",
+      options: [
+        { value: "caml", label: "CAML" },
+        { value: "yaml", label: "YAML" },
+      ]
+    }
+  ];
+
   let activeTab = 'markdown';
   const imgSrc: string = '/img/icons/icons8-help-50.png';
 
@@ -42,21 +169,11 @@
                       : '';
     }
     // mkdn format
-    $mkdnFrmt.indentKind = localStorage.getItem('indent')
-                         ? localStorage.getItem('indent')
-                         : '2 spaces';
-    $mkdnFrmt.textKind = localStorage.getItem('text')
-                       ? localStorage.getItem('text')
-                       : '[[wikitext]]';
-    $mkdnFrmt.caseKind = localStorage.getItem('case')
-                       ? localStorage.getItem('case')
-                       : 'lower';
-    $mkdnFrmt.whiteSpaceKind = localStorage.getItem('whitespace')
-                             ? localStorage.getItem('whitespace')
-                             : 'kabob-space';
-    $mkdnFrmt.attrKind = localStorage.getItem('attrs')
-                       ? localStorage.getItem('attrs')
-                       : 'caml';
+    markdownFormats.forEach(format => {
+      $mkdnFrmt[format.key] = localStorage.getItem(format.key.replace('Kind', ''))
+        ? localStorage.getItem(format.key.replace('Kind', ''))
+        : format.defaultValue;
+    });
     // console.debug('initial mkdn formatting: ', $mkdnFrmt, $mkdnFrmt.indentKind, $mkdnFrmt.textKind, $mkdnFrmt.caseKind, $mkdnFrmt.whiteSpaceKind);
   });
 
@@ -74,17 +191,17 @@
     // llm
     localStorage.setItem('provider', $llm.provider);
     const provider: string = $llm.provider;
-    localStorage.setItem('model', $llm[provider].model);
-    // todo: if loaded from server, skip
-    localStorage.setItem('api-key-anthropic', $llm[provider].apiKey);
-    localStorage.setItem('api-key-openai', $llm[provider].apiKey);
-    localStorage.setItem('api-key-xai', $llm[provider].apiKey);
+    localStorage.setItem('model-' + provider, $llm[provider].model);
+    
+    // Save API keys
+    localStorage.setItem('api-key-anthropic', $llm.anthropic.apiKey);
+    localStorage.setItem('api-key-openai', $llm.openai.apiKey);
+    localStorage.setItem('api-key-xai', $llm.xai.apiKey);
+    
     // mkdn
-    localStorage.setItem('indent', $mkdnFrmt.indentKind);
-    localStorage.setItem('text', $mkdnFrmt.textKind);
-    localStorage.setItem('case', $mkdnFrmt.caseKind);
-    localStorage.setItem('whitespace', $mkdnFrmt.whiteSpaceKind);
-    localStorage.setItem('attrs', $mkdnFrmt.attrKind);
+    markdownFormats.forEach(format => {
+      localStorage.setItem(format.key.replace('Kind', ''), $mkdnFrmt[format.key]);
+    });
     // console.debug('updated mkdn formatting: ', $mkdnFrmt, $mkdnFrmt.indentKind, $mkdnFrmt.textKind, $mkdnFrmt.caseKind, $mkdnFrmt.whiteSpaceKind);
     toggleModal();
   };
@@ -137,95 +254,38 @@
       </div>
       {#if activeTab === 'markdown'}
         <form class="dropdown-container">
-          <!-- Indent Dropdown -->
-          <div class="dropdown-label">
-            <span>Indent</span>
-            <select id="indentSelect" bind:value={$mkdnFrmt.indentKind}>
-              <option value="2 spaces">2 spaces</option>
-              <option value="4 spaces">4 spaces</option>
-              <option value="1 tab">1 tab</option>
-            </select>
-          </div>
-          <!-- Format Dropdown -->
-          <div class="dropdown-label">
-            <span>Wiki</span>
-            <select id="wikiSelect" bind:value={$mkdnFrmt.textKind}>
-              <option value="plain-text">plain-text</option>
-              <option value="[[wikitext]]">[[wikitext]]</option>
-            </select>
-          </div>
-          <!-- Case Dropdown -->
-          <div class="dropdown-label">
-            <span>Case</span>
-            <select id="caseSelect" bind:value={$mkdnFrmt.caseKind}>
-              <option value="upper">Upper Case</option>
-              <option value="lower">lower case</option>
-            </select>
-          </div>
-          <!-- Whitespace Dropdown -->
-          <div class="dropdown-label">
-            <span>Whitespace</span>
-            <select id="whitespaceSelect" bind:value={$mkdnFrmt.whiteSpaceKind}>
-              <option value="white space">white space</option>
-              <option value="kabob-space">kabob-space</option>
-              <option value="snake_space">snake_space</option>
-            </select>
-          </div>
-          <!-- Attributes Dropdown -->
-          <div class="dropdown-label">
-            <span>Attributes</span>
-            <select id="attrSelect" bind:value={$mkdnFrmt.attrKind}>
-              <option value="caml">CAML</option>
-              <option value="yaml">YAML</option>
-            </select>
-          </div>
+          {#each markdownFormats as format}
+            <div class="dropdown-label">
+              <span>{format.name}</span>
+              <select id="{format.key}Select" bind:value={$mkdnFrmt[format.key]}>
+                {#each format.options as option}
+                  <option value={option.value}>{option.label || option.value}</option>
+                {/each}
+              </select>
+            </div>
+          {/each}
         </form>
       {:else if activeTab === 'llm'}
         <form class="dropdown-container">
           <div class="dropdown-label">
             <span>Provider</span>
-            <select id="indentSelect" bind:value={$llm.provider}>
-              <option value="anthropic">Anthropic</option>
-              <option value="openai">OpenAI</option>
-              <option value="xai">xAI</option>
-              <!-- <option value="google">Gemini</option> -->
+            <select id="providerSelect" bind:value={$llm.provider}>
+              {#each providers.filter(p => p.enabled) as provider}
+                <option value={provider.value}>{provider.name}</option>
+              {/each}
             </select>
           </div>
           <div class="dropdown-label">
             <span>Model</span>
-            {#if $llm.provider === 'anthropic'}
-              <select id="indentSelect" bind:value={$llm.anthropic.model}>
-                <!-- <option value="claude">Claude</option> -->
-                <option value="claude-3-7-sonnet-20250219">claude-3-7-sonnet-20250219</option>
-                <option value="claude-3-5-sonnet-20241022">claude-3-5-sonnet-20241022</option>
-                <option value="claude-3-5-sonnet-20240620">claude-3-5-sonnet-20240620</option>
-                <option value="claude-3-5-haiku-20241022">claude-3-5-haiku-20241022</option>
-                <option value="claude-3-opus-20240229">claude-3-opus-20240229</option>
-                <option value="claude-3-sonnet-20240229">claude-3-sonnet-20240229</option>
-                <option value="claude-3-haiku-20240307">claude-3-haiku-20240307</option>
-              </select>
-            {:else if $llm.provider === 'openai'}
-              <select id="indentSelect" bind:value={$llm.openai.model}>
-                <option value="o3-mini">o3-mini</option>
-                <option value="o1">o1</option>
-                <option value="o1-mini">o1-mini</option>
-                <option value="o1-preview">o1-preview</option> 
-                <option value="gpt-4o-mini-2024-07-18">gpt-4o-mini-2024-07-18</option>
-                <option value="gpt-4o">gpt-4o</option>
-                <option value="gpt-4-turbo">gpt-4-turbo</option>
-                <option value="gpt-4">gpt-4</option>
-              </select>
-            {:else if $llm.provider === 'xai'}
-              <select id="indentSelect" bind:value={$llm.xai.model}>
-                <option value="grok-3">grok-3</option>
-                <option value="grok-2-1212">grok-2-1212</option>
-                <option value="grok-beta">grok-beta</option>
-              </select>
-            <!-- {:else if $llm.model === 'google'}
-              <select id="indentSelect" bind:value={$llm.google.model}>
-                <option value="model">Gemini</option>
-              </select> -->
-            {/if}
+            {#each providers as provider}
+              {#if $llm.provider === provider.value}
+                <select id="modelSelect" bind:value={$llm[provider.value].model}>
+                  {#each provider.models as model}
+                    <option value={model.value}>{model.label || model.value}</option>
+                  {/each}
+                </select>
+              {/if}
+            {/each}
           </div>
           <div class="dropdown-label-info">
             <span><strong>API Keys</strong></span>
