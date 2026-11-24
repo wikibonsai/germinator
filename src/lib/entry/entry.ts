@@ -72,7 +72,7 @@ function readAttrs(markdown: string): Map<string, string[]> {
   const data: Record<string, unknown> = caml.load(markdown).data ?? {};
   for (const [key, value] of Object.entries(data)) put(key, strings(value));
   for (const ref of wikirefs.scan(markdown)) {
-    if (!ref.type?.[0]) continue;
+    if (!('filenames' in ref) || !ref.type?.[0]) continue;
     put(ref.type[0], ref.filenames.map(([name]: [string, number]): string => bare(name)));
   }
   return attrs;

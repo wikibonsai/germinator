@@ -2,6 +2,7 @@
 
 import type { Model, Provider } from './providers';
 import type { LLMRequest } from './request';
+import type { MkdnOpts } from '../util/prompt';
 import { modelOf, providerOf } from './providers';
 import { buildRequest, readAnswer, readError } from './request';
 import { formatPrompt, IGNORE_LAZY, PEPTALK, SYSTEM_PROMPT, TAKE_TIME } from '../util/prompt';
@@ -10,7 +11,7 @@ export interface GerminateOpts {
   provider: string;
   model: string;
   apiKey: string;
-  mkdn: any;
+  mkdn: MkdnOpts;
 }
 
 /** an error whose message is meant for the user */

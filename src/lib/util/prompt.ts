@@ -3,7 +3,7 @@
 import { SEPARATOR } from './const';
 
 
-export const SYSTEM_PROMPT: string = 
+export const SYSTEM_PROMPT: string =
 `
 DEFINE::CAML:
 
@@ -186,7 +186,16 @@ Your goal here is to produce a semantic node that provides a well-rounded repres
 `;
 
 
-export function formatPrompt(opts: OptMkdn): string {
+/** how the markdown is asked for */
+export interface MkdnOpts {
+  text: string;
+  case: string;
+  indent: string;
+  whitespace: string;
+  attrs: string;
+}
+
+export function formatPrompt(opts: MkdnOpts): string {
   const text: string = opts.text;
   const cap: string = opts.case; // 'capitalize' (can't use 'case' keyword)
   const indent: string = opts.indent;

@@ -1,5 +1,4 @@
 import type { Writable } from 'svelte/store';
-import type { OptMkdn } from './types';
 import type { Provider } from '$lib/llm/providers';
 import { get, writable } from 'svelte/store';
 import { DEFAULT_PROVIDER, modelOf, providerOf, PROVIDERS } from '$lib/llm/providers';
@@ -42,7 +41,10 @@ export const theme: Writable<string> = writable('light');
 // markdown format
 
 export const isMarkdown: Writable<boolean> = writable(true);
-export const mkdnFrmt: Writable<OptMkdn> = writable({
+/** the markdown options' picks, by the options box's keys */
+export type MkdnPicks = Record<string, string>;
+
+export const mkdnFrmt: Writable<MkdnPicks> = writable({
   // tree
   indentKind: '',
   textKind: '',
@@ -70,7 +72,7 @@ export function initOpts(): void {
     textKind: localStorage.getItem('text') || '[[wikitext]]',
     caseKind: localStorage.getItem('case') || 'lower',
     whiteSpaceKind: localStorage.getItem('whiteSpace') || 'kabob-space',
-    attrKind: localStorage.getItem('attr') || 'caml'
+    attrKind: localStorage.getItem('attr') || 'caml',
   }));
 }
 
