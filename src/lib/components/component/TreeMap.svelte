@@ -25,7 +25,7 @@
 
   // as large as the room's width allows, and never too small to read (a tall tree scrolls)
   function scaleOf(root: TreeNode, shut: Set<string>, room: number): number {
-    return room > 0 ? Math.min(1.15, Math.max(0.85, room / layoutTree(root, shut).width)) : 1;
+    return room > 0 ? Math.min(1.15, Math.max(0.78, room / layoutTree(root, shut).width)) : 1;
   }
 
   const byId = (l: TreeLayout, id: string): PlacedNode => l.nodes.find((n: PlacedNode): boolean => n.id === id) as PlacedNode;

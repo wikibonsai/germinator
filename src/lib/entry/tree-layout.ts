@@ -5,7 +5,7 @@ import { band, PALETTES, textWidth } from './draw';
 export const ROW: number = 25;
 export const FONT: number = 13;
 export const ROOT_FONT: number = 17;
-const GAP: number = 46;
+const GAP: number = 34;
 const PAD: number = 16;
 
 export interface PlacedNode {

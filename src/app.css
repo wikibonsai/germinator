@@ -14,6 +14,7 @@
   --border-color: var(--wb-brand-line);
   --border-accent: var(--wb-brand-line-accent);
   --box-background: rgba(228, 245, 239, 0.9);
+  --panel-solid: #e6f6f0;
   --accent-color-light: rgba(204, 251, 241, 0.55);
   --accent-color-dark: rgba(13, 148, 136, 0.22);
   --shadow-accent-soft: rgba(20, 184, 166, 0.18);
@@ -27,6 +28,7 @@
 
 html[data-theme='dark'] {
   --box-background: var(--wb-brand-panel-strong);
+  --panel-solid: #081317;
   --accent-color-light: rgba(45, 212, 191, 0.12);
   --accent-color-dark: rgba(72, 110, 102, 0.35);
   --shadow-accent-soft: rgba(45, 212, 191, 0.14);

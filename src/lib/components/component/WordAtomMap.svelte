@@ -79,7 +79,7 @@
     fill: var(--text-color);
     dominant-baseline: central;
     /* a bond passing under a name leaves it readable */
-    stroke: var(--wb-brand-bg);
+    stroke: var(--panel-solid);
     stroke-width: 4px;
     paint-order: stroke;
     stroke-linejoin: round;
