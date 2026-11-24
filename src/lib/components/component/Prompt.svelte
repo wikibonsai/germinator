@@ -3,7 +3,7 @@
   import { createEventDispatcher, onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import { spoken } from '$lib/entry/entry';
-  import { SAMPLE, SAMPLE_CONCEPT } from '$lib/data/sample';
+  import { READY } from '$lib/data/ready';
   import { SEPARATOR, SEPARATOR_SHORT } from '$lib/util/const';
   import { llm, mkdnFrmt, resetMkdnResult, resultMkdn, userConcept } from '$lib/util/store';
 
@@ -37,13 +37,14 @@
   });
 
   // the entries grown so far, by concept: going back to one does not ask for it again
-  const grown: Map<string, Record<string, string>> = new Map([[SAMPLE_CONCEPT, SAMPLE]]);
+  const grown: Map<string, Record<string, string>> = new Map(READY.map((r): [string, Record<string, string>] => [r.concept, r.markdown]));
 
   export function grow(concept: string): void {
     const name: string = spoken(concept);
     $userConcept = name;
     const had: Record<string, string> | undefined = grown.get(name);
     if (!had) { goai(); return; }
+    dispatch('failed', '');
     $resultMkdn = had;
     visit(name);
   }

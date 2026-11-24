@@ -3,7 +3,7 @@
   import type { Entry } from '$lib/entry/entry';
   import { afterNavigate } from '$app/navigation';
   import { browser } from '$app/environment';
-  import { SAMPLE, SAMPLE_CONCEPT } from '$lib/data/sample';
+  import { readyOf } from '$lib/data/ready';
   import { readEntry, spoken } from '$lib/entry/entry';
   import { modelOf, providerOf } from '$lib/llm/providers';
   import { initOpts, isMarkdown, llm, resultMkdn, userConcept } from '$lib/util/store';
@@ -12,6 +12,7 @@
   import Loader from "$lib/components/element/Loader.svelte";
   import Logo from '$lib/components/element/Logo.svelte';
   import Prompt from "$lib/components/component/Prompt.svelte";
+  import ReadyTabs from '$lib/components/component/ReadyTabs.svelte';
   import Theme from '$lib/components/element/Theme.svelte';
   import ToolBar from "$lib/components/component/ToolBar.svelte";
   import TreeMap from '$lib/components/component/TreeMap.svelte';
@@ -59,6 +60,8 @@
   </div>
 </header>
 
+<ReadyTabs on:grow={(e) => { if (!loadingGerm) prompt.grow(e.detail); }} />
+
 <main>
   {#if problem !== ''}
     <p class="problem" role="alert">{problem}</p>
@@ -66,7 +69,7 @@
   {#if loadingGerm}
     <div class="wait"><Loader /></div>
   {:else if $resultMkdn.all === ''}
-    <Explainer on:grow={(e) => prompt.grow(e.detail)} on:sample={() => prompt.grow(SAMPLE_CONCEPT)} />
+    <Explainer />
   {:else if $isMarkdown}
     <div id="result" class="markdown">
       <pre class="panel">{$resultMkdn.ancestors}</pre>
@@ -90,7 +93,7 @@
       </section>
       <section class="panel tree">
         <TreeMap markdown={$resultMkdn.descendants} on:grow={(e) => prompt.grow(e.detail)} />
-        <p class="made">{$resultMkdn === SAMPLE ? 'a sample entry' : `grown by ${model}`}</p>
+        <p class="made">{readyOf($resultMkdn) ? 'a ready-made entry' : `grown by ${model}`}</p>
       </section>
     </div>
   {/if}
@@ -216,7 +219,7 @@
   @media (min-width: 1000px) {
     .entry {
       grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-      height: calc(100vh - 5.2rem);
+      height: calc(100vh - 7.4rem);
       min-height: 34rem;
     }
 
