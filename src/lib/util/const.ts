@@ -47,15 +47,15 @@ export const ORANGE              : string = '#EDA02E';
 export const RED                 : string = '#DA3434';
 export const YELLOW              : string = '#EEC746';
 export const COLORS              : string[] = [
-                                                LIGHT_BROWN,
-                                                DARK_TEAL,
-                                                DARK_GREEN,
-                                                GREEN,
-                                                LIGHT_GREEN,
-                                                YELLOW,
-                                                ORANGE,
-                                                RED,
-                                              ];
+  LIGHT_BROWN,
+  DARK_TEAL,
+  DARK_GREEN,
+  GREEN,
+  LIGHT_GREEN,
+  YELLOW,
+  ORANGE,
+  RED,
+];
 
 // prompt
 

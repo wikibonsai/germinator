@@ -11,8 +11,8 @@ function ready(concept: string, ancestors: string, atom: string, descendants: st
 
 export const READY: Ready[] = [
   ready('machine learning',
-'[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[machine-learning]]',
-`: title    :: Machine Learning
+    '[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[machine-learning]]',
+    `: title    :: Machine Learning
 : alias    :: ML
 : hypernym :: [[artificial-intelligence]]
 : hyponym  ::
@@ -28,7 +28,7 @@ export const READY: Ready[] = [
              - [[symbolic-ai]]
              - [[rule-based-system]]
 : tldr     :: "Machine learning is a branch of AI where computers use data to improve at tasks without being directly programmed."`,
-`- [[machine-learning]]
+    `- [[machine-learning]]
   - [[supervised-learning]]
     - [[classification]]
       - [[logistic-regression]]
@@ -72,8 +72,8 @@ export const READY: Ready[] = [
       - [[mean-squared-error]]
       - [[r-squared]]`),
   ready('neural network',
-'[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[machine-learning]] > [[neural-network]]',
-`: title    :: Neural network
+    '[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[machine-learning]] > [[neural-network]]',
+    `: title    :: Neural network
 : alias    ::
              - artificial neural network
              - ANN
@@ -92,7 +92,7 @@ export const READY: Ready[] = [
              - [[symbolic-system]]
              - [[rule-based-system]]
 : tldr     :: "A model of many simple units joined by weighted links, which learns by adjusting those weights."`,
-`- [[neural-network]]
+    `- [[neural-network]]
   - [[structure]]
     - [[neuron]]
       - [[weight]]
@@ -118,8 +118,8 @@ export const READY: Ready[] = [
       - [[regularization]]
     - [[interpretability]]`),
   ready('transformer (machine learning)',
-'[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[deep-learning]] > [[neural-network]] > [[transformer-(machine-learning)]]',
-`: title    :: Transformer (machine learning)
+    '[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[deep-learning]] > [[neural-network]] > [[transformer-(machine-learning)]]',
+    `: title    :: Transformer (machine learning)
 : alias    :: transformer architecture
 : hypernym ::
              - [[neural-network]]
@@ -136,7 +136,7 @@ export const READY: Ready[] = [
              - [[recurrent-neural-network]]
              - [[long-short-term-memory]]
 : tldr     :: "A neural network that uses attention to weigh every part of its input against every other part, at once."`,
-`- [[transformer-(machine-learning)]]
+    `- [[transformer-(machine-learning)]]
   - [[input]]
     - [[tokens]]
     - [[embeddings]]
@@ -163,8 +163,8 @@ export const READY: Ready[] = [
     - [[encoder-decoder]]
       - [[t5]]`),
   ready('large language model',
-'[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[natural-language-processing]] > [[language-model]] > [[large-language-model]]',
-`: title    :: Large language model
+    '[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[natural-language-processing]] > [[language-model]] > [[large-language-model]]',
+    `: title    :: Large language model
 : alias    :: LLM
 : hypernym ::
              - [[language-model]]
@@ -179,7 +179,7 @@ export const READY: Ready[] = [
              - [[small-language-model]]
              - [[rule-based-grammar]]
 : tldr     :: "A neural network trained on a great deal of text to predict what comes next, and so to write, answer and reason in words."`,
-`- [[large-language-model]]
+    `- [[large-language-model]]
   - [[training]]
     - [[pretraining]]
       - [[training-data]]
@@ -207,8 +207,8 @@ export const READY: Ready[] = [
     - [[closed-weights]]
     - [[reasoning-model]]`),
   ready('token (language model)',
-'[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[natural-language-processing]] > [[tokenization]] > [[token-(language-model)]]',
-`: title    :: Token (language model)
+    '[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[natural-language-processing]] > [[tokenization]] > [[token-(language-model)]]',
+    `: title    :: Token (language model)
 : alias    :: subword
 : hypernym ::
              - [[unit-of-text]]
@@ -224,7 +224,7 @@ export const READY: Ready[] = [
              - [[whole-document]]
              - [[raw-text]]
 : tldr     :: "The piece of text a language model reads and writes: a word, part of a word, or a mark."`,
-`- [[token-(language-model)]]
+    `- [[token-(language-model)]]
   - [[tokenization]]
     - [[tokenizer]]
       - [[byte-pair-encoding]]
@@ -248,8 +248,8 @@ export const READY: Ready[] = [
     - [[arithmetic-errors]]
     - [[uneven-language-costs]]`),
   ready('embedding (machine learning)',
-'[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[machine-learning]] > [[representation-learning]] > [[embedding-(machine-learning)]]',
-`: title    :: Embedding (machine learning)
+    '[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[machine-learning]] > [[representation-learning]] > [[embedding-(machine-learning)]]',
+    `: title    :: Embedding (machine learning)
 : alias    :: vector embedding
 : hypernym ::
              - [[vector-representation]]
@@ -266,7 +266,7 @@ export const READY: Ready[] = [
              - [[one-hot-encoding]]
              - [[sparse-vector]]
 : tldr     :: "A list of numbers standing for a thing, placed so that things alike in meaning lie close together."`,
-`- [[embedding-(machine-learning)]]
+    `- [[embedding-(machine-learning)]]
   - [[space]]
     - [[vector]]
     - [[dimension]]
@@ -287,8 +287,8 @@ export const READY: Ready[] = [
     - [[vector-database]]
       - [[nearest-neighbor-search]]`),
   ready('context window',
-'[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[natural-language-processing]] > [[large-language-model]] > [[context-window]]',
-`: title    :: Context window
+    '[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[natural-language-processing]] > [[large-language-model]] > [[context-window]]',
+    `: title    :: Context window
 : alias    :: context length
 : hypernym ::
              - [[model-limit]]
@@ -304,7 +304,7 @@ export const READY: Ready[] = [
              - [[long-term-memory]]
              - [[model-weights]]
 : tldr     :: "How much text, counted in tokens, a language model can take into account at one time."`,
-`- [[context-window]]
+    `- [[context-window]]
   - [[contents]]
     - [[system-prompt]]
     - [[conversation-history]]
@@ -325,8 +325,8 @@ export const READY: Ready[] = [
     - [[training-data]]
     - [[external-memory]]`),
   ready('retrieval augmented generation',
-'[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[natural-language-processing]] > [[information-retrieval]] > [[retrieval-augmented-generation]]',
-`: title    :: Retrieval augmented generation
+    '[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[natural-language-processing]] > [[information-retrieval]] > [[retrieval-augmented-generation]]',
+    `: title    :: Retrieval augmented generation
 : alias    :: RAG
 : hypernym ::
              - [[information-retrieval]]
@@ -343,7 +343,7 @@ export const READY: Ready[] = [
              - [[closed-book-generation]]
              - [[memorized-recall]]
 : tldr     :: "Finding relevant documents first, and giving them to a language model so its answer can rest on them."`,
-`- [[retrieval-augmented-generation]]
+    `- [[retrieval-augmented-generation]]
   - [[preparation]]
     - [[chunking]]
     - [[embedding]]
@@ -366,8 +366,8 @@ export const READY: Ready[] = [
     - [[fine-tuning]]
     - [[long-context]]`),
   ready('hallucination (ai)',
-'[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[ai-safety]] > [[model-error]] > [[hallucination-(ai)]]',
-`: title    :: Hallucination (AI)
+    '[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[ai-safety]] > [[model-error]] > [[hallucination-(ai)]]',
+    `: title    :: Hallucination (AI)
 : alias    :: confabulation
 : hypernym ::
              - [[model-error]]
@@ -383,7 +383,7 @@ export const READY: Ready[] = [
              - [[factuality]]
              - [[grounding]]
 : tldr     :: "An answer from a model that sounds right but is false or made up."`,
-`- [[hallucination-(ai)]]
+    `- [[hallucination-(ai)]]
   - [[kinds]]
     - [[factual-error]]
     - [[invented-citation]]
@@ -404,8 +404,8 @@ export const READY: Ready[] = [
     - [[citation]]
     - [[saying-i-do-not-know]]`),
   ready('ai agent',
-'[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[autonomous-system]] > [[ai-agent]]',
-`: title    :: AI agent
+    '[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[autonomous-system]] > [[ai-agent]]',
+    `: title    :: AI agent
 : alias    :: agentic AI
 : hypernym ::
              - [[autonomous-system]]
@@ -422,7 +422,7 @@ export const READY: Ready[] = [
              - [[chatbot]]
              - [[fixed-script]]
 : tldr     :: "A system that pursues a goal by choosing its own steps, acting through tools, and reading the results."`,
-`- [[ai-agent]]
+    `- [[ai-agent]]
   - [[loop]]
     - [[observe]]
     - [[plan]]
@@ -452,8 +452,8 @@ export const READY: Ready[] = [
     - [[compounding-errors]]
     - [[unintended-actions]]`),
   ready('ai alignment',
-'[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[ai-safety]] > [[ai-alignment]]',
-`: title    :: AI alignment
+    '[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[ai-safety]] > [[ai-alignment]]',
+    `: title    :: AI alignment
 : alias    :: value alignment
 : hypernym ::
              - [[ai-safety]]
@@ -469,7 +469,7 @@ export const READY: Ready[] = [
              - [[misalignment]]
              - [[goal-misgeneralization]]
 : tldr     :: "The work of making AI systems do what people intend, and keep to human values."`,
-`- [[ai-alignment]]
+    `- [[ai-alignment]]
   - [[problems]]
     - [[outer-alignment]]
       - [[specification-gaming]]
