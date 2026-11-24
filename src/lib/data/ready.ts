@@ -1,4 +1,4 @@
-// ready-made entries, to look at without a key: written as a model would answer
+// ready-made entries, to look at without a key: AI concepts everyone should know, written as a model would answer
 
 export interface Ready {
   concept: string;
@@ -71,349 +71,426 @@ export const READY: Ready[] = [
     - [[regression-metrics]]
       - [[mean-squared-error]]
       - [[r-squared]]`),
-  ready('photosynthesis',
-'[[knowledge]] > [[science]] > [[biology]] > [[plant-physiology]] > [[photosynthesis]]',
-`: title    :: Photosynthesis
-: alias    :: carbon assimilation
+  ready('neural network',
+'[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[machine-learning]] > [[neural-network]]',
+`: title    :: Neural network
+: alias    ::
+             - artificial neural network
+             - ANN
 : hypernym ::
-             - [[metabolic-process]]
-             - [[bioenergetics]]
+             - [[machine-learning-model]]
+             - [[connectionism]]
 : hyponym  ::
-             - [[oxygenic-photosynthesis]]
-             - [[anoxygenic-photosynthesis]]
-             - [[c4-photosynthesis]]
-             - [[cam-photosynthesis]]
+             - [[feedforward-network]]
+             - [[convolutional-neural-network]]
+             - [[recurrent-neural-network]]
+             - [[transformer]]
 : synonym  ::
-             - [[carbon-fixation]]
-             - [[photoautotrophy]]
+             - [[connectionist-network]]
+             - [[deep-network]]
 : antonym  ::
-             - [[cellular-respiration]]
-             - [[chemosynthesis]]
-: tldr     :: "How plants, algae and some bacteria turn light, water and carbon dioxide into sugar and oxygen."`,
-`- [[photosynthesis]]
-  - [[light-reactions]]
-    - [[photosystem-ii]]
-      - [[water-splitting]]
-      - [[oxygen-release]]
-    - [[electron-transport-chain]]
-      - [[plastoquinone]]
-      - [[cytochrome-b6f]]
-    - [[photosystem-i]]
-      - [[nadph-formation]]
-    - [[photophosphorylation]]
-      - [[atp-synthase]]
-  - [[calvin-cycle]]
-    - [[carbon-fixation]]
-      - [[rubisco]]
-    - [[reduction]]
-      - [[glyceraldehyde-3-phosphate]]
-    - [[regeneration]]
-      - [[ribulose-bisphosphate]]
-  - [[chloroplast]]
-    - [[thylakoid]]
-      - [[grana]]
-    - [[stroma]]
-  - [[pigments]]
-    - [[chlorophyll-a]]
-    - [[chlorophyll-b]]
-    - [[carotenoids]]
-  - [[limiting-factors]]
-    - [[light-intensity]]
-    - [[carbon-dioxide]]
-    - [[temperature]]`),
-  ready('justice',
-'[[knowledge]] > [[philosophy]] > [[ethics]] > [[political-philosophy]] > [[justice]]',
-`: title    :: Justice
-: alias    :: fairness
+             - [[symbolic-system]]
+             - [[rule-based-system]]
+: tldr     :: "A model of many simple units joined by weighted links, which learns by adjusting those weights."`,
+`- [[neural-network]]
+  - [[structure]]
+    - [[neuron]]
+      - [[weight]]
+      - [[bias]]
+      - [[activation-function]]
+    - [[layer]]
+      - [[input-layer]]
+      - [[hidden-layer]]
+      - [[output-layer]]
+  - [[training]]
+    - [[loss-function]]
+    - [[backpropagation]]
+    - [[gradient-descent]]
+      - [[learning-rate]]
+    - [[training-data]]
+  - [[architectures]]
+    - [[feedforward-network]]
+    - [[convolutional-network]]
+    - [[recurrent-network]]
+    - [[transformer]]
+  - [[limits]]
+    - [[overfitting]]
+      - [[regularization]]
+    - [[interpretability]]`),
+  ready('transformer (machine learning)',
+'[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[deep-learning]] > [[neural-network]] > [[transformer-(machine-learning)]]',
+`: title    :: Transformer (machine learning)
+: alias    :: transformer architecture
 : hypernym ::
-             - [[virtue]]
-             - [[moral-value]]
+             - [[neural-network]]
+             - [[sequence-model]]
 : hyponym  ::
-             - [[distributive-justice]]
-             - [[retributive-justice]]
-             - [[restorative-justice]]
-             - [[procedural-justice]]
-             - [[social-justice]]
+             - [[encoder-only]]
+             - [[decoder-only]]
+             - [[encoder-decoder]]
+             - [[vision-transformer]]
 : synonym  ::
-             - [[fairness]]
-             - [[equity]]
-             - [[rightness]]
+             - [[attention-network]]
+             - [[attention-model]]
 : antonym  ::
-             - [[injustice]]
-             - [[partiality]]
-             - [[tyranny]]
-: tldr     :: "The giving of what each is due: fairness in how people are treated, and in how goods, duties and punishments are shared out."`,
-`- [[justice]]
-  - [[distributive-justice]]
-    - [[egalitarianism]]
-      - [[equality-of-outcome]]
-      - [[equality-of-opportunity]]
-    - [[libertarianism]]
-      - [[entitlement-theory]]
-    - [[desert]]
-    - [[difference-principle]]
-  - [[retributive-justice]]
-    - [[proportionality]]
-    - [[punishment]]
-  - [[restorative-justice]]
-    - [[reconciliation]]
-    - [[reparations]]
-  - [[procedural-justice]]
-    - [[due-process]]
-    - [[impartial-judge]]
-    - [[rule-of-law]]
-  - [[theorists]]
-    - [[plato]]
-    - [[aristotle]]
-    - [[john-rawls]]
-      - [[veil-of-ignorance]]
-    - [[amartya-sen]]
-      - [[capability-approach]]`),
-  ready('jazz',
-'[[knowledge]] > [[arts]] > [[music]] > [[popular-music]] > [[jazz]]',
-`: title    :: Jazz
-: alias    :: America's classical music
+             - [[recurrent-neural-network]]
+             - [[long-short-term-memory]]
+: tldr     :: "A neural network that uses attention to weigh every part of its input against every other part, at once."`,
+`- [[transformer-(machine-learning)]]
+  - [[input]]
+    - [[tokens]]
+    - [[embeddings]]
+    - [[positional-encoding]]
+  - [[attention]]
+    - [[self-attention]]
+      - [[query]]
+      - [[key]]
+      - [[value]]
+    - [[multi-head-attention]]
+    - [[masked-attention]]
+  - [[layers]]
+    - [[feedforward-block]]
+    - [[residual-connection]]
+    - [[layer-normalization]]
+  - [[output]]
+    - [[logits]]
+    - [[softmax]]
+  - [[variants]]
+    - [[encoder-only]]
+      - [[bert]]
+    - [[decoder-only]]
+      - [[gpt]]
+    - [[encoder-decoder]]
+      - [[t5]]`),
+  ready('large language model',
+'[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[natural-language-processing]] > [[language-model]] > [[large-language-model]]',
+`: title    :: Large language model
+: alias    :: LLM
 : hypernym ::
-             - [[music-genre]]
-             - [[african-american-music]]
+             - [[language-model]]
+             - [[foundation-model]]
 : hyponym  ::
-             - [[swing]]
-             - [[bebop]]
-             - [[cool-jazz]]
-             - [[modal-jazz]]
-             - [[free-jazz]]
-             - [[jazz-fusion]]
-: synonym  ::
-             - [[improvised-music]]
-             - [[hot-music]]
+             - [[base-model]]
+             - [[instruction-tuned-model]]
+             - [[reasoning-model]]
+             - [[multimodal-model]]
+: synonym  :: [[generative-language-model]]
 : antonym  ::
-             - [[through-composed-music]]
-             - [[march-music]]
-: tldr     :: "A music born in Black communities of New Orleans, built on swing, blues and improvisation."`,
-`- [[jazz]]
-  - [[origins]]
-    - [[blues]]
-      - [[call-and-response]]
-    - [[ragtime]]
-    - [[brass-band]]
-    - [[spirituals]]
-  - [[styles]]
-    - [[dixieland]]
-    - [[swing]]
-      - [[big-band]]
-    - [[bebop]]
-    - [[cool-jazz]]
-    - [[hard-bop]]
-    - [[modal-jazz]]
-    - [[free-jazz]]
-    - [[fusion]]
-  - [[elements]]
-    - [[improvisation]]
-      - [[solo]]
-      - [[trading-fours]]
-    - [[swing-feel]]
-    - [[harmony]]
-      - [[extended-chords]]
-      - [[ii-v-i-progression]]
-    - [[syncopation]]
-  - [[musicians]]
-    - [[louis-armstrong]]
-    - [[duke-ellington]]
-    - [[charlie-parker]]
-    - [[miles-davis]]
-    - [[john-coltrane]]`),
-  ready('entropy',
-'[[knowledge]] > [[science]] > [[physics]] > [[thermodynamics]] > [[entropy]]',
-`: title    :: Entropy
-: alias    :: S
+             - [[small-language-model]]
+             - [[rule-based-grammar]]
+: tldr     :: "A neural network trained on a great deal of text to predict what comes next, and so to write, answer and reason in words."`,
+`- [[large-language-model]]
+  - [[training]]
+    - [[pretraining]]
+      - [[training-data]]
+      - [[next-token-prediction]]
+    - [[fine-tuning]]
+      - [[instruction-tuning]]
+      - [[human-feedback]]
+  - [[inference]]
+    - [[prompt]]
+    - [[context-window]]
+    - [[sampling]]
+      - [[temperature]]
+  - [[abilities]]
+    - [[text-generation]]
+    - [[translation]]
+    - [[programming]]
+    - [[tool-use]]
+  - [[limits]]
+    - [[hallucination]]
+    - [[bias]]
+    - [[knowledge-cutoff]]
+    - [[prompt-injection]]
+  - [[kinds]]
+    - [[open-weights]]
+    - [[closed-weights]]
+    - [[reasoning-model]]`),
+  ready('token (language model)',
+'[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[natural-language-processing]] > [[tokenization]] > [[token-(language-model)]]',
+`: title    :: Token (language model)
+: alias    :: subword
 : hypernym ::
-             - [[state-function]]
-             - [[physical-quantity]]
+             - [[unit-of-text]]
+             - [[vocabulary-item]]
 : hyponym  ::
-             - [[thermodynamic-entropy]]
-             - [[statistical-entropy]]
-             - [[information-entropy]]
-             - [[black-hole-entropy]]
+             - [[word-token]]
+             - [[subword-token]]
+             - [[special-token]]
 : synonym  ::
-             - [[disorder]]
-             - [[randomness]]
-             - [[uncertainty]]
+             - [[text-chunk]]
+             - [[subword-unit]]
 : antonym  ::
-             - [[negentropy]]
-             - [[order]]
-: tldr     :: "A measure of how many ways a system can be arranged and look the same; in an isolated system it does not fall."`,
-`- [[entropy]]
-  - [[thermodynamic-entropy]]
-    - [[second-law]]
-      - [[irreversibility]]
-      - [[arrow-of-time]]
-    - [[heat-engine]]
-      - [[carnot-cycle]]
-    - [[clausius-inequality]]
-  - [[statistical-entropy]]
-    - [[boltzmann-formula]]
-      - [[microstates]]
-      - [[macrostates]]
-    - [[gibbs-entropy]]
-  - [[information-entropy]]
-    - [[shannon-entropy]]
-      - [[bit]]
-    - [[cross-entropy]]
-    - [[mutual-information]]
-  - [[quantum-entropy]]
-    - [[von-neumann-entropy]]
-      - [[entanglement]]
-  - [[black-hole-entropy]]
-    - [[event-horizon]]
-    - [[bekenstein-hawking-formula]]`),
-  ready('tree (computer science)',
-'[[knowledge]] > [[science]] > [[computer-science]] > [[data-structure]] > [[graph]] > [[tree-(computer-science)]]',
-`: title    :: Tree (computer science)
-: alias    :: rooted tree
+             - [[whole-document]]
+             - [[raw-text]]
+: tldr     :: "The piece of text a language model reads and writes: a word, part of a word, or a mark."`,
+`- [[token-(language-model)]]
+  - [[tokenization]]
+    - [[tokenizer]]
+      - [[byte-pair-encoding]]
+      - [[unigram-model]]
+    - [[vocabulary]]
+      - [[token-id]]
+  - [[kinds]]
+    - [[word-token]]
+    - [[subword-token]]
+    - [[special-token]]
+      - [[end-of-text]]
+  - [[limits]]
+    - [[context-window]]
+    - [[output-limit]]
+  - [[cost]]
+    - [[input-tokens]]
+    - [[output-tokens]]
+    - [[cached-tokens]]
+  - [[effects]]
+    - [[spelling-errors]]
+    - [[arithmetic-errors]]
+    - [[uneven-language-costs]]`),
+  ready('embedding (machine learning)',
+'[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[machine-learning]] > [[representation-learning]] > [[embedding-(machine-learning)]]',
+`: title    :: Embedding (machine learning)
+: alias    :: vector embedding
 : hypernym ::
-             - [[connected-acyclic-graph]]
-             - [[data-structure]]
+             - [[vector-representation]]
+             - [[learned-representation]]
 : hyponym  ::
-             - [[binary-tree]]
-             - [[b-tree]]
-             - [[trie]]
-             - [[heap]]
-             - [[syntax-tree]]
+             - [[word-embedding]]
+             - [[sentence-embedding]]
+             - [[image-embedding]]
+             - [[multimodal-embedding]]
 : synonym  ::
-             - [[hierarchy]]
-             - [[arborescence]]
+             - [[dense-vector]]
+             - [[latent-vector]]
 : antonym  ::
-             - [[cyclic-graph]]
-             - [[linear-list]]
-: tldr     :: "A hierarchy of nodes in which every node but the root has exactly one parent, and nothing loops."`,
-`- [[tree-(computer-science)]]
-  - [[parts]]
-    - [[root]]
-    - [[node]]
-      - [[parent]]
-      - [[child]]
-    - [[edge]]
-    - [[leaf]]
-    - [[subtree]]
-  - [[binary-tree]]
-    - [[binary-search-tree]]
-      - [[avl-tree]]
-      - [[red-black-tree]]
-    - [[heap]]
-      - [[priority-queue]]
-  - [[multiway-tree]]
-    - [[b-tree]]
-      - [[b-plus-tree]]
-    - [[trie]]
-      - [[radix-tree]]
-  - [[traversal]]
-    - [[depth-first]]
-      - [[preorder]]
-      - [[inorder]]
-      - [[postorder]]
-    - [[breadth-first]]
+             - [[one-hot-encoding]]
+             - [[sparse-vector]]
+: tldr     :: "A list of numbers standing for a thing, placed so that things alike in meaning lie close together."`,
+`- [[embedding-(machine-learning)]]
+  - [[space]]
+    - [[vector]]
+    - [[dimension]]
+    - [[distance]]
+      - [[cosine-similarity]]
+      - [[dot-product]]
+  - [[kinds]]
+    - [[word-embedding]]
+      - [[word2vec]]
+    - [[sentence-embedding]]
+    - [[image-embedding]]
   - [[uses]]
-    - [[file-system]]
-    - [[syntax-tree]]
-    - [[decision-tree]]
-    - [[database-index]]`),
-  ready('democracy',
-'[[knowledge]] > [[society]] > [[politics]] > [[form-of-government]] > [[democracy]]',
-`: title    :: Democracy
-: alias    :: popular government
+    - [[semantic-search]]
+    - [[clustering]]
+    - [[recommendation]]
+    - [[retrieval-augmented-generation]]
+  - [[storage]]
+    - [[vector-database]]
+      - [[nearest-neighbor-search]]`),
+  ready('context window',
+'[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[natural-language-processing]] > [[large-language-model]] > [[context-window]]',
+`: title    :: Context window
+: alias    :: context length
 : hypernym ::
-             - [[form-of-government]]
-             - [[political-system]]
-: hyponym  ::
-             - [[direct-democracy]]
-             - [[representative-democracy]]
-             - [[liberal-democracy]]
-             - [[deliberative-democracy]]
-: synonym  ::
-             - [[self-government]]
-             - [[popular-sovereignty]]
-: antonym  ::
-             - [[autocracy]]
-             - [[oligarchy]]
-             - [[dictatorship]]
-: tldr     :: "Rule by the people, who decide together or choose those who decide for them."`,
-`- [[democracy]]
-  - [[forms]]
-    - [[direct-democracy]]
-      - [[referendum]]
-      - [[citizens-assembly]]
-    - [[representative-democracy]]
-      - [[parliamentary-system]]
-      - [[presidential-system]]
-    - [[deliberative-democracy]]
-  - [[principles]]
-    - [[popular-sovereignty]]
-    - [[political-equality]]
-      - [[universal-suffrage]]
-    - [[majority-rule]]
-      - [[minority-rights]]
-    - [[rule-of-law]]
-  - [[institutions]]
-    - [[elections]]
-      - [[plurality-voting]]
-      - [[proportional-representation]]
-    - [[legislature]]
-    - [[independent-judiciary]]
-    - [[free-press]]
-  - [[history]]
-    - [[athenian-democracy]]
-    - [[roman-republic]]
-    - [[age-of-revolutions]]
-    - [[waves-of-democratization]]`),
-  ready('memory',
-'[[knowledge]] > [[science]] > [[psychology]] > [[cognitive-psychology]] > [[memory]]',
-`: title    :: Memory
-: alias    :: remembrance
-: hypernym ::
-             - [[cognition]]
-             - [[mental-process]]
-: hyponym  ::
+             - [[model-limit]]
              - [[working-memory]]
-             - [[episodic-memory]]
-             - [[semantic-memory]]
-             - [[procedural-memory]]
+: hyponym  ::
+             - [[input-context]]
+             - [[output-limit]]
+             - [[long-context]]
 : synonym  ::
-             - [[recollection]]
-             - [[retention]]
-             - [[recall]]
+             - [[attention-span]]
+             - [[token-limit]]
 : antonym  ::
-             - [[forgetting]]
-             - [[amnesia]]
-: tldr     :: "The mind's power to take in, keep and later call back what it has learned or lived."`,
-`- [[memory]]
-  - [[stages]]
-    - [[encoding]]
-      - [[attention]]
-      - [[elaboration]]
-    - [[storage]]
-      - [[consolidation]]
-        - [[sleep]]
+             - [[long-term-memory]]
+             - [[model-weights]]
+: tldr     :: "How much text, counted in tokens, a language model can take into account at one time."`,
+`- [[context-window]]
+  - [[contents]]
+    - [[system-prompt]]
+    - [[conversation-history]]
+    - [[documents]]
+    - [[tool-results]]
+    - [[the-answer-itself]]
+  - [[limits]]
+    - [[token-count]]
+    - [[cost]]
+    - [[lost-in-the-middle]]
+    - [[context-rot]]
+  - [[management]]
+    - [[summarization]]
+    - [[truncation]]
     - [[retrieval]]
-      - [[recall]]
-      - [[recognition]]
-  - [[sensory-memory]]
-    - [[iconic-memory]]
-    - [[echoic-memory]]
-  - [[working-memory]]
-    - [[phonological-loop]]
-    - [[visuospatial-sketchpad]]
-    - [[central-executive]]
-  - [[long-term-memory]]
-    - [[explicit-memory]]
-      - [[episodic-memory]]
-      - [[semantic-memory]]
-    - [[implicit-memory]]
-      - [[procedural-memory]]
-      - [[priming]]
-  - [[forgetting]]
-    - [[decay]]
-    - [[interference]]
-    - [[amnesia]]`),
+    - [[prompt-caching]]
+  - [[compared-with]]
+    - [[training-data]]
+    - [[external-memory]]`),
+  ready('retrieval augmented generation',
+'[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[natural-language-processing]] > [[information-retrieval]] > [[retrieval-augmented-generation]]',
+`: title    :: Retrieval augmented generation
+: alias    :: RAG
+: hypernym ::
+             - [[information-retrieval]]
+             - [[text-generation]]
+: hyponym  ::
+             - [[vector-retrieval]]
+             - [[keyword-retrieval]]
+             - [[graph-retrieval]]
+             - [[agentic-retrieval]]
+: synonym  ::
+             - [[grounded-generation]]
+             - [[retrieval-based-generation]]
+: antonym  ::
+             - [[closed-book-generation]]
+             - [[memorized-recall]]
+: tldr     :: "Finding relevant documents first, and giving them to a language model so its answer can rest on them."`,
+`- [[retrieval-augmented-generation]]
+  - [[preparation]]
+    - [[chunking]]
+    - [[embedding]]
+    - [[index]]
+      - [[vector-database]]
+  - [[retrieval]]
+    - [[query-rewriting]]
+    - [[semantic-search]]
+    - [[keyword-search]]
+    - [[reranking]]
+  - [[generation]]
+    - [[prompt-assembly]]
+    - [[citation]]
+    - [[grounding]]
+  - [[failures]]
+    - [[missed-document]]
+    - [[irrelevant-context]]
+    - [[stale-source]]
+  - [[alternatives]]
+    - [[fine-tuning]]
+    - [[long-context]]`),
+  ready('hallucination (ai)',
+'[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[ai-safety]] > [[model-error]] > [[hallucination-(ai)]]',
+`: title    :: Hallucination (AI)
+: alias    :: confabulation
+: hypernym ::
+             - [[model-error]]
+             - [[false-statement]]
+: hyponym  ::
+             - [[factual-error]]
+             - [[invented-citation]]
+             - [[unfaithful-summary]]
+: synonym  ::
+             - [[confabulation]]
+             - [[fabrication]]
+: antonym  ::
+             - [[factuality]]
+             - [[grounding]]
+: tldr     :: "An answer from a model that sounds right but is false or made up."`,
+`- [[hallucination-(ai)]]
+  - [[kinds]]
+    - [[factual-error]]
+    - [[invented-citation]]
+    - [[unfaithful-summary]]
+    - [[invented-code-library]]
+  - [[causes]]
+    - [[next-token-prediction]]
+    - [[gaps-in-training-data]]
+    - [[rewarded-guessing]]
+    - [[ambiguous-prompt]]
+  - [[detection]]
+    - [[source-checking]]
+    - [[consistency-checks]]
+    - [[uncertainty-estimation]]
+  - [[reduction]]
+    - [[retrieval]]
+    - [[tool-use]]
+    - [[citation]]
+    - [[saying-i-do-not-know]]`),
+  ready('ai agent',
+'[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[autonomous-system]] > [[ai-agent]]',
+`: title    :: AI agent
+: alias    :: agentic AI
+: hypernym ::
+             - [[autonomous-system]]
+             - [[software-agent]]
+: hyponym  ::
+             - [[coding-agent]]
+             - [[research-agent]]
+             - [[computer-use-agent]]
+             - [[multi-agent-system]]
+: synonym  ::
+             - [[intelligent-agent]]
+             - [[autonomous-assistant]]
+: antonym  ::
+             - [[chatbot]]
+             - [[fixed-script]]
+: tldr     :: "A system that pursues a goal by choosing its own steps, acting through tools, and reading the results."`,
+`- [[ai-agent]]
+  - [[loop]]
+    - [[observe]]
+    - [[plan]]
+    - [[act]]
+    - [[check]]
+  - [[parts]]
+    - [[language-model]]
+    - [[tools]]
+      - [[web-search]]
+      - [[code-execution]]
+      - [[file-access]]
+    - [[memory]]
+      - [[context-window]]
+      - [[notes]]
+    - [[instructions]]
+  - [[kinds]]
+    - [[coding-agent]]
+    - [[research-agent]]
+    - [[computer-use-agent]]
+    - [[multi-agent-system]]
+  - [[oversight]]
+    - [[permissions]]
+    - [[human-approval]]
+    - [[sandbox]]
+  - [[risks]]
+    - [[prompt-injection]]
+    - [[compounding-errors]]
+    - [[unintended-actions]]`),
+  ready('ai alignment',
+'[[knowledge]] > [[science]] > [[computer-science]] > [[artificial-intelligence]] > [[ai-safety]] > [[ai-alignment]]',
+`: title    :: AI alignment
+: alias    :: value alignment
+: hypernym ::
+             - [[ai-safety]]
+             - [[machine-ethics]]
+: hyponym  ::
+             - [[outer-alignment]]
+             - [[inner-alignment]]
+             - [[scalable-oversight]]
+: synonym  ::
+             - [[value-learning]]
+             - [[goal-alignment]]
+: antonym  ::
+             - [[misalignment]]
+             - [[goal-misgeneralization]]
+: tldr     :: "The work of making AI systems do what people intend, and keep to human values."`,
+`- [[ai-alignment]]
+  - [[problems]]
+    - [[outer-alignment]]
+      - [[specification-gaming]]
+    - [[inner-alignment]]
+      - [[goal-misgeneralization]]
+      - [[deceptive-alignment]]
+  - [[methods]]
+    - [[human-feedback]]
+      - [[reinforcement-learning]]
+      - [[preference-data]]
+    - [[constitutional-ai]]
+    - [[red-teaming]]
+    - [[interpretability]]
+  - [[oversight]]
+    - [[scalable-oversight]]
+    - [[evaluations]]
+    - [[monitoring]]
+  - [[questions]]
+    - [[whose-values]]
+    - [[corrigibility]]
+    - [[control]]`),
 ];
 
 /** the entry whose markdown this is, if it is a ready one */

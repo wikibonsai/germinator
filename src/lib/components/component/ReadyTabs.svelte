@@ -5,12 +5,15 @@
 
   const dispatch = createEventDispatcher<{ grow: string }>();
 
+  // 'token (language model)' is 'token' here: every tab is an AI concept
+  const short = (concept: string): string => concept.replace(/ \(.*\)$/, '');
+
   $: on = readyOf($resultMkdn)?.concept;
 </script>
 
 <nav class="hide-scrollbar" aria-label="ready-made entries">
   {#each READY as { concept } (concept)}
-    <button aria-current={concept === on ? 'page' : undefined} on:click={() => dispatch('grow', concept)}>{concept}</button>
+    <button aria-current={concept === on ? 'page' : undefined} on:click={() => dispatch('grow', concept)} title={concept}>{short(concept)}</button>
   {/each}
 </nav>
 
