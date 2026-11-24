@@ -1,0 +1,115 @@
+<script lang='ts'>
+  import type { TreeNode } from '$lib/entry/entry';
+  import type { PlacedNode, TreeLayout } from '$lib/entry/tree-layout';
+  import type { Palette } from '$lib/entry/draw';
+  import { readTree } from '$lib/entry/entry';
+  import { FONT, layoutTree, lineage, ROOT_FONT } from '$lib/entry/tree-layout';
+  import { LEAF, PALETTES, ribbon } from '$lib/entry/draw';
+  import { theme } from '$lib/util/store';
+
+  export let markdown: string = '';
+
+  let folded: Set<string> = new Set();
+  let hot: string | null = null;
+  let roomW: number = 0;
+  let roomH: number = 0;
+
+  $: tree = readTree(markdown);
+  $: if (tree) { folded = new Set(); hot = null; }
+  $: layout = tree ? layoutTree(tree, folded) : null;
+  $: palette = PALETTES[$theme === 'dark' ? 'dark' : 'light'];
+  $: lit = layout ? lineage(layout.nodes, hot) : new Set();
+  // as large as the room allows, and never too small to read
+  $: scale = layout && roomW > 0 ? Math.min(1.15, Math.max(0.78, Math.min(roomW / layout.width, roomH / layout.height))) : 1;
+
+  const byId = (l: TreeLayout, id: string): PlacedNode => l.nodes.find((n: PlacedNode): boolean => n.id === id) as PlacedNode;
+  const wood = (p: Palette, n: PlacedNode): string => n.band < 0 ? p.root : p.bands[n.band];
+
+  function branch(l: TreeLayout, n: PlacedNode): string {
+    const from: PlacedNode = byId(l, n.parent as string);
+    return ribbon({ x: from.end, y: from.y }, Math.max(n.thick, Math.min(from.thick * 0.85, n.thick * 1.6)), n, n.thick);
+  }
+
+  function fold(n: PlacedNode): void {
+    if (n.leaf) return;
+    const next: Set<string> = new Set(folded);
+    if (!next.delete(n.id)) next.add(n.id);
+    folded = next;
+  }
+
+  function onKey(event: KeyboardEvent, n: PlacedNode): void {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    event.stopPropagation();
+    fold(n);
+  }
+</script>
+
+<div class="room" bind:clientWidth={roomW} bind:clientHeight={roomH}>
+  {#if layout}
+    <svg width={layout.width * scale} height={layout.height * scale} viewBox="0 0 {layout.width} {layout.height}" role="img" aria-label="the concept's tree">
+      {#each layout.nodes as n (n.id)}
+        {#if n.parent !== null}
+          {#if lit.has(n.id)}
+            <path d={branch(layout, n)} fill="none" stroke={palette.warm} stroke-width="9" stroke-linejoin="round" opacity="0.22" />
+          {/if}
+          <path d={branch(layout, n)} fill={wood(palette, n)} />
+        {/if}
+      {/each}
+      {#each layout.nodes as n (n.id)}
+        <!-- svelte-ignore a11y-no-static-element-interactions -->
+        <g class="node" class:knot={!n.leaf} on:pointerenter={() => hot = n.id} on:pointerleave={() => hot = null}>
+          <rect x={n.x - 8} y={n.y - 12} width={n.end - n.x + 8} height="24" fill="transparent" />
+          {#if n.leaf}
+            <path d={LEAF} fill={n.band < 0 ? palette.root : palette.leaves[n.band]} transform="translate({n.x} {n.y}) scale(19)" />
+            <text x={n.x + 22} y={n.y} font-size={n.depth === 0 ? ROOT_FONT : FONT}>{n.label}</text>
+          {:else}
+            <!-- svelte-ignore a11y-no-static-element-interactions -->
+            <g class="fold" role="button" tabindex="0" aria-expanded={!n.folded} aria-label="{n.folded ? 'unfold' : 'fold'} {n.label}"
+               on:click={() => fold(n)} on:keydown={(e) => onKey(e, n)}>
+              <rect x={n.x - 10} y={n.y - 12} width="20" height="24" fill="transparent" />
+              <line x1={n.x} y1={n.y} x2={n.end} y2={n.y} stroke={wood(palette, n)} stroke-width={n.folded ? 1.6 : Math.max(1.6, n.thick * 0.6)} />
+              <circle cx={n.x} cy={n.y} r={n.depth === 0 ? 7 : 4.5} stroke={wood(palette, n)} stroke-width="2"
+                      fill={n.folded ? wood(palette, n) : 'var(--wb-brand-bg)'} />
+              {#if n.folded}
+                <text class="holds" x={n.end + 4} y={n.y} font-size="10" style="fill: {wood(palette, n)}">+{n.holds}</text>
+              {/if}
+            </g>
+            <text x={n.x + 10} y={n.y - 7} font-size={n.depth === 0 ? ROOT_FONT : FONT} font-weight={n.depth === 0 ? 600 : 500}>{n.label}</text>
+          {/if}
+        </g>
+      {/each}
+    </svg>
+  {:else}
+    <p class="none">No tree came back for this concept.</p>
+  {/if}
+</div>
+
+<style>
+  .room {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    overflow: auto;
+    display: flex;
+  }
+
+  svg {
+    flex: none;
+    margin: auto;
+  }
+
+  text {
+    fill: var(--text-color);
+    dominant-baseline: central;
+  }
+
+  .fold { cursor: pointer; }
+  .fold:focus-visible { outline: 2px solid var(--hover-color); border-radius: 4px; }
+  .node:hover > text { fill: var(--hover-color); }
+
+  .none {
+    margin: auto;
+    color: var(--accent-text-color);
+  }
+</style>

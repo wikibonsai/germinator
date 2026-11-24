@@ -99,8 +99,6 @@ export const resultMkdnTLDR = derived(
   resultMkdn,
   $resultMkdn => $resultMkdn.atom ? extractTldr($resultMkdn.atom) : ''
 );
-export const resultAtmp: Writable<any | null> = writable(null);
-export const resultMkmp: Writable<SVGSVGElement | null> = writable(null);
 
 export function resetMkdnResult(): void {
   resultMkdn.update(() => ({

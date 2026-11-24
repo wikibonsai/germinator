@@ -1,11 +1,11 @@
 <script lang='ts'>
   import type { PageData } from './$types'
-  import { initOpts, isMarkdown, llm, mkdnFrmt, resultAtmp, resultMkdn, resultMkdnTLDR, resultMkmp, systemApiKeys } from '$lib/util/store';
+  import { initOpts, isMarkdown, llm, mkdnFrmt, resultMkdn, resultMkdnTLDR, systemApiKeys } from '$lib/util/store';
   import WordAtomMap from '$lib/components/component/WordAtomMap.svelte';
   import BranchMap from '$lib/components/component/BranchMap.svelte'
   import Loader from "$lib/components/element/Loader.svelte";
   import Logo from '$lib/components/element/Logo.svelte';
-  import MarkMap from '$lib/components/component/MarkMap.svelte';
+  import TreeMap from '$lib/components/component/TreeMap.svelte';
   import Prompt from "$lib/components/component/Prompt.svelte";
   import Theme from '$lib/components/element/Theme.svelte';
   import TLDR from '$lib/components/component/TLDR.svelte';
@@ -84,15 +84,12 @@
         <!-- subtree -->
         <div class="result-box box-border"
              class:extend-bottom-for-label-row={$isMarkdown}
-             class:stretch-markmap={!$isMarkdown}
+             class:stretch-tree={!$isMarkdown}
              style="display: {($resultMkdn.descendants === '') ? 'none' : 'flex'}">
           {#if $isMarkdown}
             {@html $resultMkdn.descendants}
           {:else}
-            <MarkMap markdown={$resultMkdn.descendants}
-                     bind:markmap={$resultMkmp}
-                     height={75}
-                     width={75} />
+            <TreeMap markdown={$resultMkdn.descendants} />
           {/if}
           <div class="pin-logo">
             <Logo which={'wikibonsai'} wTxt={true} size={'small'}/>
@@ -183,7 +180,7 @@
     background-color: transparent;
   }
 
-  .stretch-markmap {
+  .stretch-tree {
     min-height: 800px;
   }
 
