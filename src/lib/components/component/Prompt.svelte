@@ -36,13 +36,13 @@
     }
   });
 
-  // the entries grown so far, by concept: going back to one does not ask for it again
+  // the entries grown so far, by concept in lower case: going back to one does not ask for it again
   const grown: Map<string, Record<string, string>> = new Map(READY.map((r): [string, Record<string, string>] => [r.concept, r.markdown]));
 
   export function grow(concept: string): void {
     const name: string = spoken(concept);
     $userConcept = name;
-    const had: Record<string, string> | undefined = grown.get(name);
+    const had: Record<string, string> | undefined = grown.get(name.toLowerCase());
     if (!had) { goai(); return; }
     dispatch('failed', '');
     $resultMkdn = had;
@@ -86,7 +86,6 @@
               indent: $mkdnFrmt.indentKind,
               text: $mkdnFrmt.textKind,
               case: $mkdnFrmt.caseKind,
-              whitespace: $mkdnFrmt.whiteSpaceKind,
               attrs: $mkdnFrmt.attrKind,
             },
           },
@@ -107,7 +106,7 @@
       next.atom = results[1] ? results[1].trim() : '';
       next.descendants = results[2] ? results[2].trim() : '';
       $resultMkdn = next;
-      grown.set(concept, next);
+      grown.set(concept.toLowerCase(), next);
       visit(concept);
     } catch (e) {
       console.error('Problem getting result from LLM:', e);

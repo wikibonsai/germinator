@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { MkdnOpts } from '../../../src/lib/util/prompt';
 import type { Provider } from '../../../src/lib/llm/providers';
 import type { LLMRequest } from '../../../src/lib/llm/request';
 import { germinate, UserError } from '../../../src/lib/llm/ai';
@@ -6,7 +7,7 @@ import { DEFAULT_PROVIDER, modelOf, providerOf, PROVIDERS } from '../../../src/l
 import { buildRequest, readAnswer, readError } from '../../../src/lib/llm/request';
 
 const get = (id: string): Provider => providerOf(id) as Provider;
-const MKDN = { text: '[[wikitext]]', case: 'lower', indent: '2 spaces', whitespace: 'kabob-space', attrs: 'caml' };
+const MKDN: MkdnOpts = { text: '[[wikitext]]', case: 'kebab-case', indent: '2 spaces', attrs: 'caml' };
 const opts = { provider: 'openai', model: 'gpt-6.2-sol', apiKey: 'k', mkdn: MKDN };
 
 describe('providers', () => {

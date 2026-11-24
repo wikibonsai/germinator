@@ -57,6 +57,7 @@
 		"wikirefs": "^0.0.4"
 	},
 	"dependencies": {
-		"@wikibonsai/hue-styles": "^0.0.0"
+		"@wikibonsai/hue-styles": "^0.0.0",
+		"@wikibonsai/twine-utils": "^0.0.0"
 	}
 }

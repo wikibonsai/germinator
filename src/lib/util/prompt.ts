@@ -1,5 +1,7 @@
 // see: https://github.com/wikibonsai/prompt
 
+import type { Case } from '@wikibonsai/twine-utils';
+import { applyCase } from '@wikibonsai/twine-utils';
 import { SEPARATOR } from './const';
 
 
@@ -189,17 +191,17 @@ Your goal here is to produce a semantic node that provides a well-rounded repres
 /** how the markdown is asked for */
 export interface MkdnOpts {
   text: string;
-  case: string;
+  case: Case;
   indent: string;
-  whitespace: string;
   attrs: string;
 }
 
 export function formatPrompt(opts: MkdnOpts): string {
   const text: string = opts.text;
-  const cap: string = opts.case; // 'capitalize' (can't use 'case' keyword)
+  // [[wikitext]] names are cased after (recase); plain text is cased by the model
+  const named: Case = (text === '[[wikitext]]') ? 'none' : opts.case;
+  const nameFrmt: string = `write each concept's name like '${applyCase('semantic tree', named)}'.`;
   const indent: string = opts.indent;
-  const whitespace: string = opts.whitespace;
   const attrs: string = opts.attrs;
   // togglable formatting instructions
   const instructCaml: string = `
@@ -249,8 +251,7 @@ Do not add any labels, just send back the results for each of the three parts in
 FORMAT::MARKDOWN::SEMANTIC ANCESTORS:
 
 Make sure to format the markdown of the semantic ancestors using:
-- ${cap} case each word.
-- whitespace between words should be converted to '${whitespace}'.
+- ${nameFrmt}
 - separate each ancestors with a greater-than sign, padded with single whitespaces ' > '.
 ${wikiFrmt}
 
@@ -258,7 +259,7 @@ ${wikiFrmt}
 FORMAT::MARKDOWN::SEMANTIC NODE:
 
 Make sure to format the markdown for the features of the semantic node using:
-- ${cap} text.
+- ${nameFrmt}
 - ${attrs}
 - make sure any semantic attributes with one item, appear on the same line as the attribute.
 - make sure any semantic attributes with more than one item, place each item on its own line with dash bullet points between items (- ).
@@ -268,8 +269,7 @@ ${attrsFrmt}
 FORMAT::MARKDOWN::SEMANTIC TREE:
 
 Make sure to format the markdown of the semantic tree using:
-- ${cap} case each word.
-- whitespace between words should be converted to '${whitespace}'.
+- ${nameFrmt}
 - ${indent} for each level.
 ${wikiFrmt}
 

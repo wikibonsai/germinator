@@ -1,5 +1,8 @@
 <script lang='ts'>
+  import type { Case } from '@wikibonsai/twine-utils';
   import type { Provider } from '$lib/llm/providers';
+  import { CASES } from '@wikibonsai/twine-utils';
+  import { DEFAULT_CASE } from '$lib/entry/case';
   import { providerOf, PROVIDERS } from '$lib/llm/providers';
   import { portal } from '$lib/util/func';
   import { llm, mkdnFrmt, saveLLM } from '$lib/util/store';
@@ -42,21 +45,8 @@
     {
       name: "Case",
       key: "caseKind",
-      defaultValue: "lower",
-      options: [
-        { value: "upper", label: "Upper Case" },
-        { value: "lower", label: "lower case" },
-      ]
-    },
-    {
-      name: "Whitespace",
-      key: "whiteSpaceKind",
-      defaultValue: "kabob-space",
-      options: [
-        { value: "white space" },
-        { value: "kabob-space" },
-        { value: "snake_space" },
-      ]
+      defaultValue: DEFAULT_CASE,
+      options: CASES.map((c: Case): FormatOption => ({ value: c })),
     },
     {
       name: "Attributes",

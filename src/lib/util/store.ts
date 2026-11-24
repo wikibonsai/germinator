@@ -1,6 +1,7 @@
 import type { Writable } from 'svelte/store';
 import type { Provider } from '$lib/llm/providers';
 import { get, writable } from 'svelte/store';
+import { DEFAULT_CASE, readCase } from '$lib/entry/case';
 import { DEFAULT_PROVIDER, modelOf, providerOf, PROVIDERS } from '$lib/llm/providers';
 
 
@@ -48,8 +49,7 @@ export const mkdnFrmt: Writable<MkdnPicks> = writable({
   // tree
   indentKind: '',
   textKind: '',
-  caseKind: '',
-  whiteSpaceKind: '',
+  caseKind: DEFAULT_CASE,
   // attrs
   attrKind: '',
 });
@@ -70,8 +70,7 @@ export function initOpts(): void {
     ...currentMkdnFrmt,
     indentKind: localStorage.getItem('indent') || '2 spaces',
     textKind: localStorage.getItem('text') || '[[wikitext]]',
-    caseKind: localStorage.getItem('case') || 'lower',
-    whiteSpaceKind: localStorage.getItem('whiteSpace') || 'kabob-space',
+    caseKind: readCase(localStorage.getItem('case')),
     attrKind: localStorage.getItem('attr') || 'caml',
   }));
 }
