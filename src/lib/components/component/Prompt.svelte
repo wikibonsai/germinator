@@ -45,7 +45,9 @@
         body: JSON.stringify({
           userMessage: $userConcept,
           opts: {
-            llm: $llm,
+            provider: $llm.provider,
+            model: $llm.models[$llm.provider],
+            apiKey: $llm.apiKeys[$llm.provider],
             mkdn: {
               indent: $mkdnFrmt.indentKind,
               text: $mkdnFrmt.textKind,
@@ -57,7 +59,8 @@
         }),
       });
       if (!response.ok) {
-        throw new Error(response.statusText);
+        const failed: { error?: string } = await response.json().catch((): { error?: string } => ({})); // a proxy's error page is not json
+        throw new Error(failed.error ?? response.statusText);
       }
       const { result } = await response.json();
       const results: string[] = result.replace(/```/g, '')
@@ -72,7 +75,7 @@
       $resultMkdn.descendants = results[2] ? results[2].trim() : '';
     } catch (e) {
       console.error('Problem getting result from LLM:', e);
-      alert('An error occurred while processing your request. Please try again.');
+      alert((e as Error).message);
     } finally {
       dispatch('loading', false);
     }

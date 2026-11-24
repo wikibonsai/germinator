@@ -1,37 +1,29 @@
 import type { Writable } from 'svelte/store';
-import type { OptLLM, OptMkdn } from './types';
+import type { OptMkdn } from './types';
+import type { Provider } from '$lib/llm/providers';
 import { derived, writable } from 'svelte/store';
-import {
-  DEFAULT_MODEL_ANTHROPIC,
-  DEFAULT_MODEL_OPENAI,
-  DEFAULT_MODEL_XAI,
-} from './const';
+import { DEFAULT_PROVIDER, modelOf, providerOf, PROVIDERS } from '$lib/llm/providers';
 import { extractTldr } from './attr';
 
 
 // api
 
-export const llm: Writable<OptLLM> = writable({
-  provider: 'anthropic',
-  anthropic: {
-    model: DEFAULT_MODEL_ANTHROPIC,
-    apiKey: '',
-  },
-  openai: {
-    model: DEFAULT_MODEL_OPENAI,
-    apiKey: '',
-  },
-  xai: {
-    model: DEFAULT_MODEL_XAI,
-    apiKey: '',
-  },
-});
-// note: this is mostly for debugging for now
-export const systemApiKeys: Writable<Record<string, string>> = writable({
-  anthropic: '',
-  openai: '',
-  xai: '',
-});
+export interface LLMChoice {
+  provider: string;
+  /** by provider */
+  models: Record<string, string>;
+  apiKeys: Record<string, string>;
+}
+
+function llmDefaults(): LLMChoice {
+  return {
+    provider: DEFAULT_PROVIDER,
+    models: Object.fromEntries(PROVIDERS.map((p: Provider): [string, string] => [p.id, p.defaultModel])),
+    apiKeys: Object.fromEntries(PROVIDERS.map((p: Provider): [string, string] => [p.id, ''])),
+  };
+}
+
+export const llm: Writable<LLMChoice> = writable(llmDefaults());
 
 // colors
 
@@ -54,29 +46,19 @@ export const mkdnFrmt: Writable<OptMkdn> = writable({
 // options
 
 export function initOpts(): void {
-  // llm opts
-  llm.update(currentLlm => ({
-    ...currentLlm,
-    provider: localStorage.getItem('provider') || 'openai',
-    model: localStorage.getItem('model') || 'chatgpt',
-    anthropic: {
-      ...currentLlm.anthropic,
-      apiKey: localStorage.getItem('api-key-anthropic') || '',
-    },
-    openai: {
-      ...currentLlm.openai,
-      apiKey: localStorage.getItem('api-key-openai') || ''
-    },
-    xai: {
-      ...currentLlm.xai,
-      apiKey: localStorage.getItem('api-key-xai') || ''
-    }
-  }));
+  // a saved provider or model that is no longer offered gives way to the default
+  const choice: LLMChoice = llmDefaults();
+  choice.provider = providerOf(localStorage.getItem('provider') ?? '')?.id ?? DEFAULT_PROVIDER;
+  for (const p of PROVIDERS) {
+    choice.models[p.id] = modelOf(p, localStorage.getItem('model-' + p.id) ?? '')?.id ?? p.defaultModel;
+    choice.apiKeys[p.id] = localStorage.getItem('api-key-' + p.id) ?? '';
+  }
+  llm.set(choice);
   // mkdn format options
   mkdnFrmt.update(currentMkdnFrmt => ({
     ...currentMkdnFrmt,
     indentKind: localStorage.getItem('indent') || '2 spaces',
-    textKind: localStorage.getItem('text') || '[[wiki text]]',
+    textKind: localStorage.getItem('text') || '[[wikitext]]',
     caseKind: localStorage.getItem('case') || 'lower',
     whiteSpaceKind: localStorage.getItem('whitespace') || 'kabob-space',
     attrKind: localStorage.getItem('attrs') || 'caml'

@@ -1,77 +1,9 @@
 <script lang='ts'>
-  import { onMount } from 'svelte';
-  import { llm, mkdnFrmt, systemApiKeys } from '$lib/util/store';
-  import {
-    DEFAULT_MODEL_ANTHROPIC,
-    DEFAULT_MODEL_OPENAI,
-    DEFAULT_MODEL_XAI,
-  } from '$lib/util/const';
+  import type { Provider } from '$lib/llm/providers';
+  import { providerOf, PROVIDERS } from '$lib/llm/providers';
+  import { llm, mkdnFrmt } from '$lib/util/store';
 
   export let isOpen: boolean = false;
-
-  // Provider and model configuration dictionary
-  interface ModelOption {
-    value: string;
-    label?: string; // Optional display name if different from value
-  }
-
-  interface ProviderConfig {
-    name: string;
-    value: string;
-    models: ModelOption[];
-    enabled: boolean;
-  }
-
-  const providers: ProviderConfig[] = [
-    {
-      name: "Anthropic",
-      value: "anthropic",
-      enabled: true,
-      models: [
-        { value: "claude-3-7-sonnet-20250219" },
-        { value: "claude-3-5-sonnet-20241022" },
-        { value: "claude-3-5-sonnet-20240620" },
-        { value: "claude-3-5-haiku-20241022" },
-        { value: "claude-3-opus-20240229" },
-        { value: "claude-3-sonnet-20240229" },
-        { value: "claude-3-haiku-20240307" },
-      ]
-    },
-    {
-      name: "OpenAI",
-      value: "openai",
-      enabled: true,
-      models: [
-        { value: "o3-mini" },
-        { value: "o1" },
-        { value: "o1-mini" },
-        { value: "o1-preview" },
-        { value: "gpt-4o-mini-2024-07-18" },
-        { value: "gpt-4o" },
-        { value: "gpt-4-turbo" },
-        { value: "gpt-4" },
-      ]
-    },
-    {
-      name: "xAI",
-      value: "xai",
-      enabled: true,
-      models: [
-        { value: "grok-3" },
-        { value: "grok-2-1212" },
-        { value: "grok-beta" },
-        { value: "grok-2-vision-1212" },
-      ]
-    },
-    {
-      name: "Google",
-      value: "google",
-      enabled: false,
-      models: [
-        { value: "gemini" },
-      ]
-    }
-  ];
 
   // Markdown formatting options
   interface FormatOption {
@@ -137,45 +69,9 @@
   ];
 
   let activeTab = 'markdown';
-  const imgSrc: string = '/img/icons/icons8-help-50.png';
 
-  onMount(() => {
-    // llm options
-    $llm.provider = localStorage.getItem('provider')
-              ? localStorage.getItem('provider')
-              : 'anthropic';
-    $llm.anthropic.model = localStorage.getItem('model-anthropic')
-              ? localStorage.getItem('model-anthropic')
-              : DEFAULT_MODEL_ANTHROPIC;
-    $llm.openai.model = localStorage.getItem('model-openai')
-              ? localStorage.getItem('model-openai')
-              : DEFAULT_MODEL_OPENAI;
-    $llm.xai.model = localStorage.getItem('model-xai')
-              ? localStorage.getItem('model-xai')
-              : DEFAULT_MODEL_XAI;
-    if ($systemApiKeys.anthropic === '') {
-      $llm.anthropic.apiKey = localStorage.getItem('api-key-anthropic')
-                            ? localStorage.getItem('api-key-anthropic')
-                            : '';
-    }
-    if ($systemApiKeys.openai === '') {
-      $llm.openai.apiKey = localStorage.getItem('api-key-openai')
-                      ? localStorage.getItem('api-key-openai')
-                      : '';
-    }
-    if ($systemApiKeys.xai === '') {
-      $llm.xai.apiKey = localStorage.getItem('api-key-xai')
-                      ? localStorage.getItem('api-key-xai')
-                      : '';
-    }
-    // mkdn format
-    markdownFormats.forEach(format => {
-      $mkdnFrmt[format.key] = localStorage.getItem(format.key.replace('Kind', ''))
-        ? localStorage.getItem(format.key.replace('Kind', ''))
-        : format.defaultValue;
-    });
-    // console.debug('initial mkdn formatting: ', $mkdnFrmt, $mkdnFrmt.indentKind, $mkdnFrmt.textKind, $mkdnFrmt.caseKind, $mkdnFrmt.whiteSpaceKind);
-  });
+  let picked: Provider;
+  $: picked = providerOf($llm.provider) ?? PROVIDERS[0];
 
   // modal
 
@@ -190,14 +86,11 @@
   function saveOpts(): void {
     // llm
     localStorage.setItem('provider', $llm.provider);
-    const provider: string = $llm.provider;
-    localStorage.setItem('model-' + provider, $llm[provider].model);
-    
-    // Save API keys
-    localStorage.setItem('api-key-anthropic', $llm.anthropic.apiKey);
-    localStorage.setItem('api-key-openai', $llm.openai.apiKey);
-    localStorage.setItem('api-key-xai', $llm.xai.apiKey);
-    
+    for (const p of PROVIDERS) {
+      localStorage.setItem('model-' + p.id, $llm.models[p.id]);
+      localStorage.setItem('api-key-' + p.id, $llm.apiKeys[p.id]);
+    }
+
     // mkdn
     markdownFormats.forEach(format => {
       localStorage.setItem(format.key.replace('Kind', ''), $mkdnFrmt[format.key]);
@@ -216,12 +109,6 @@
 
   function setActiveTab(tab: string) {
     activeTab = tab;
-  }
-
-  // api
-
-  function notify() {
-    alert('If you have an API developer key, you can put it in this input and it will be used when posting to one of the listed LLM providers.\n\nSee the following links to get a key:\n\nhttps://console.anthropic.com/settings/keys\n\nhttps://platform.openai.com/api-keys\n\nhttps://docs.x.ai/docs/quickstart\n\nPutting API keys into boxes is generally a bad idea! If you have any concerns, create an API key and then revoke it after using this site.');
   }
 </script>
 
@@ -270,81 +157,34 @@
           <div class="dropdown-label">
             <span>Provider</span>
             <select id="providerSelect" bind:value={$llm.provider}>
-              {#each providers.filter(p => p.enabled) as provider}
-                <option value={provider.value}>{provider.name}</option>
+              {#each PROVIDERS as provider}
+                <option value={provider.id}>{provider.name}</option>
               {/each}
             </select>
           </div>
           <div class="dropdown-label">
             <span>Model</span>
-            {#each providers as provider}
-              {#if $llm.provider === provider.value}
-                <select id="modelSelect" bind:value={$llm[provider.value].model}>
-                  {#each provider.models as model}
-                    <option value={model.value}>{model.label || model.value}</option>
-                  {/each}
-                </select>
-              {/if}
-            {/each}
-          </div>
-          <div class="dropdown-label-info">
-            <span><strong>API Keys</strong></span>
-            <button class="flex-shrink-0 w-6 h-6 rounded p-0 cursor-pointer flex items-center justify-center pointer-events-auto"
-                    on:click={notify}>
-              <img id="helpApiKeyIcon" src={imgSrc} class="fill-current text-gray-600 p-1">
-            </button>
+            <select id="modelSelect" bind:value={$llm.models[picked.id]}>
+              {#each picked.models as model}
+                <option value={model.id}>{model.label}</option>
+              {/each}
+            </select>
           </div>
           <div class="dropdown-label">
-            <span>Anthropic</span>
-            <input id="anthropic_key_risky_but_cool"
-                  type="password"
-                  class="w-full px-3 py-1.5 bg-gray-200 text-sm border-none rounded focus:outline-none focus:bg-white focus:text-gray-800"
-                  placeholder="Your Anthropic API Key (risky but cool)"
-                  bind:value={$llm.anthropic.apiKey}
-                  on:focus={e => {
-                    e.target.type = 'text';
-                  }}
-                  on:blur={e => {
-                    e.currentTarget.type = 'password';
-                  }}
-                  on:input={e => {
-                    localStorage.setItem('api-key-anthropic', e.target.value);
-                  }}/>
+            <span>API key</span>
+            {#key picked.id}
+              <input id="apiKey"
+                     type="password"
+                     autocomplete="off"
+                     placeholder="Your {picked.name} API key"
+                     bind:value={$llm.apiKeys[picked.id]} />
+            {/key}
           </div>
-          <div class="dropdown-label">
-            <span>OpenAI</span>
-            <input id="openai_key_risky_but_cool"
-                  type="password"
-                  class="w-full px-3 py-1.5 bg-gray-200 text-sm border-none rounded focus:outline-none focus:bg-white focus:text-gray-800"
-                  placeholder="Your OpenAI API Key (risky but cool)"
-                  bind:value={$llm.openai.apiKey}
-                  on:focus={e => {
-                    e.target.type = 'text';
-                  }}
-                  on:blur={e => {
-                    e.currentTarget.type = 'password';
-                  }}
-                  on:input={e => {
-                    localStorage.setItem('api-key-openai', e.target.value);
-                  }}/>
-          </div>
-          <div class="dropdown-label">
-            <span>xAI</span>
-            <input id="xai_key_risky_but_cool"
-                  type="password"
-                  class="w-full px-3 py-1.5 bg-gray-200 text-sm border-none rounded focus:outline-none focus:bg-white focus:text-gray-800"
-                  placeholder="Your xAI API Key (risky but cool)"
-                  bind:value={$llm.xai.apiKey}
-                  on:focus={e => {
-                    e.target.type = 'text';
-                  }}
-                  on:blur={e => {
-                    e.currentTarget.type = 'password';
-                  }}
-                  on:input={e => {
-                    localStorage.setItem('api-key-xai', e.target.value);
-                  }}/>
-          </div>
+          <p class="note">
+            <a href={picked.keyUrl} target="_blank" rel="noreferrer">Get a key from {picked.name}.</a>
+            It is kept in this browser and sent through this site's server to {picked.name} with each concept.
+            Putting API keys in boxes is generally a bad idea: make one for this, and revoke it after.
+          </p>
         </form>
       {/if}
     </div>
@@ -373,6 +213,12 @@
     color: var(--text-color);
     border: 1px solid var(--border-color);
     border-radius: 0.25rem;
+  }
+
+  .note {
+    max-width: 26rem;
+    color: var(--accent-text-color);
+    font-size: 0.8rem;
   }
 
   /* modal */
@@ -447,7 +293,7 @@
   }
 
   .modal-button {
-    background-color: var(--hover-color);
+    background-color: var(--btn-color);
     color: white;
     padding: 0.5rem 1rem;
     border: none;

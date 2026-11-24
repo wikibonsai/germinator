@@ -8,34 +8,6 @@ declare global {
 		// interface PageState {}
 		// interface Platform {}
 
-		interface Opts {
-			llm: OptLLM;
-			mkdn: OptMkdn;
-		}
-
-		interface OptAnthropic {
-			model: 'claude';
-			apiKey: string;
-		}
-
-		interface OptOpenAI {
-			model: 'chatgpt';
-			apiKey: string;
-		}
-
-		interface OptXAI {
-			model: 'grok-beta';
-			apiKey: string;
-		}
-
-		interface OptLLM {
-			provider: 'openai' | 'anthropic' | 'xai';
-			model: 'chatgpt' | 'claude' | 'grok-beta';
-			anthropic: OptAnthropic;
-			openai: OptOpenAI;
-			xai: OptXAI;
-		}
-
 		interface OptMkdn {
 			attrs: 'caml' | 'yaml';
 			case: 'upper' | 'lower';

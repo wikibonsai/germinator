@@ -1,6 +1,8 @@
 <script lang='ts'>
   import type { PageData } from './$types'
-  import { initOpts, isMarkdown, llm, mkdnFrmt, resultMkdn, resultMkdnTLDR, systemApiKeys, userConcept } from '$lib/util/store';
+  import { browser } from '$app/environment';
+  import { providerOf } from '$lib/llm/providers';
+  import { initOpts, isMarkdown, llm, mkdnFrmt, resultMkdn, resultMkdnTLDR, userConcept } from '$lib/util/store';
   import { readEntry } from '$lib/entry/entry';
   import WordAtomMap from '$lib/components/component/WordAtomMap.svelte';
   import BranchMap from '$lib/components/component/BranchMap.svelte'
@@ -13,26 +15,14 @@
   import ToolBar from "$lib/components/component/ToolBar.svelte";
 
   export let data: PageData;
-  const apiKeys: any = {
-    anthropic: (data && data.apiKeyAnthropic) ? data.apiKeyAnthropic : '',
-    openai: (data && data.apiKeyOpenAI) ? data.apiKeyOpenAI : '',
-    xai: (data && data.apiKeyXAI) ? data.apiKeyXAI : '',
-  }
+  // before the prompt mounts: a ?query= grows at once, with the saved options
+  if (browser) initOpts();
 
   let loadingGerm: boolean = false;
   let loadingPage: boolean = false;
 
-  $: if (data !== undefined) {
-    // from server
-    if (apiKeys.anthropic.length > 0) { $systemApiKeys.anthropic = apiKeys.anthropic; }
-    if (apiKeys.openai.length > 0) { $systemApiKeys.openai = apiKeys.openai; }
-    if (apiKeys.xai.length > 0) { $systemApiKeys.xai = apiKeys.xai; }
-    loadingPage = false;
-  }
-  $: model = $llm?.provider
-    ? ($llm[$llm.provider]?.model ?? 'missing model')
-    : 'Loading...';
-  $: provider = $llm?.provider ?? 'Loading...';
+  $: provider = providerOf($llm.provider)?.name ?? '';
+  $: model = $llm.models[$llm.provider] ?? '';
 
   function load(event: CustomEvent<boolean>) {
     loadingGerm = event.detail;
