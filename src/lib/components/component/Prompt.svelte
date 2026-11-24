@@ -101,7 +101,7 @@
         .split(SEPARATOR_SHORT);
       // console.debug('result string: ', result);
       // console.debug('result array: ', results);
-      const next: Record<string, string> = { all: '', ancestors: '', atom: '', descendants: '' };
+      const next: Record<string, string> = { concept, all: '', ancestors: '', atom: '', descendants: '' };
       next.all = result.replace(/```/g, '')
                               .replace(new RegExp(SEPARATOR_SHORT, 'g'), '\n\n')
                               .trim();

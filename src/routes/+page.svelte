@@ -6,7 +6,7 @@
   import { readyOf } from '$lib/data/ready';
   import { readEntry, spoken } from '$lib/entry/entry';
   import { modelOf, providerOf } from '$lib/llm/providers';
-  import { initOpts, isMarkdown, llm, resultMkdn, userConcept } from '$lib/util/store';
+  import { initOpts, isMarkdown, llm, resultMkdn } from '$lib/util/store';
   import BranchMap from '$lib/components/component/BranchMap.svelte'
   import Explainer from '$lib/components/component/Explainer.svelte';
   import Loader from "$lib/components/element/Loader.svelte";
@@ -26,12 +26,11 @@
   let prompt: Prompt;
   let loadingGerm: boolean = false;
   let problem: string = '';
-  // the concept the entry on the page is for (the prompt may already hold another)
-  let grown: string = '';
 
   $: provider = providerOf($llm.provider);
   $: model = provider ? modelOf(provider, $llm.models[provider.id])?.label ?? '' : '';
-  $: if ($resultMkdn.all !== '') { grown = spoken($userConcept); }
+  // the concept the entry on the page is for: the prompt may already hold another
+  $: grown = spoken($resultMkdn.concept);
   $: read = readAtom($resultMkdn.atom);
 
   afterNavigate(({ type, to }): void => {

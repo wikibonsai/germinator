@@ -6,7 +6,7 @@ export interface Ready {
 }
 
 function ready(concept: string, ancestors: string, atom: string, descendants: string): Ready {
-  return { concept, markdown: { all: [ancestors, atom, descendants].join('\n\n'), ancestors, atom, descendants } };
+  return { concept, markdown: { concept, all: [ancestors, atom, descendants].join('\n\n'), ancestors, atom, descendants } };
 }
 
 export const READY: Ready[] = [
