@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { AtomLayout, Cluster } from './atom-layout';
-import type { Entry } from './entry';
-import { layoutAtom } from './atom-layout';
+import type { AtomLayout, Cluster } from '../../../src/lib/entry/atom-layout';
+import type { Entry } from '../../../src/lib/entry/entry';
+import { layoutAtom } from '../../../src/lib/entry/atom-layout';
 
 const words = (stem: string, n: number): string[] => Array.from({ length: n }, (_: unknown, i: number): string => `${stem}-${i}`);
 const ENTRY: Entry = {
@@ -17,6 +17,7 @@ const ENTRY: Entry = {
 };
 
 describe('layoutAtom', () => {
+
   const atom: AtomLayout = layoutAtom(ENTRY, 'the concept');
   const of = (kind: string): Cluster => atom.clusters.find((c: Cluster): boolean => c.kind === kind) as Cluster;
 
@@ -27,16 +28,20 @@ describe('layoutAtom', () => {
     for (const kind of ['synonym', 'alias']) for (const n of of(kind).nodes) expect(n.x).toBeLessThan(-atom.core.width / 2);
     for (const n of of('antonym').nodes) expect(n.x).toBeGreaterThan(atom.core.width / 2);
   });
+
   it('an attribute it does not know goes right', () => expect(of('cousin').side).toBe('right'));
+
   it('rows above and below clear the sides', () => {
     const ys: number[] = ['synonym', 'alias', 'antonym', 'cousin'].flatMap((k: string): number[] => of(k).nodes.map((n): number => n.y));
     for (const n of of('hypernym').nodes) expect(n.y).toBeLessThan(Math.min(...ys));
     for (const n of of('hyponym').nodes) expect(n.y).toBeGreaterThan(Math.max(...ys));
   });
+
   it('a cluster keeps together: no two overlap', () => {
     const ys = (k: string): number[] => of(k).nodes.map((n): number => n.y);
     expect(Math.min(...ys('alias'))).toBeGreaterThan(Math.max(...ys('synonym')));
   });
+
   it('every node is in the box', () => {
     const { x, y, width, height } = atom.box;
     for (const c of atom.clusters) for (const n of c.nodes) {
@@ -44,9 +49,11 @@ describe('layoutAtom', () => {
       expect(n.y).toBeGreaterThan(y); expect(n.y).toBeLessThan(y + height);
     }
   });
+
   it('no relations is just the core', () => {
     const bare: AtomLayout = layoutAtom({ title: '', tldr: '', relations: [] }, 'x');
     expect(bare.clusters).toEqual([]);
     expect(Number.isFinite(bare.box.width + bare.box.height)).toBe(true);
   });
+
 });

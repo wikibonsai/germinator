@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import type { Entry } from '../entry/entry';
-import { readAncestors, readEntry, readTree, spoken } from '../entry/entry';
-import { READY, readyOf } from './ready';
+import type { Entry } from '../../../src/lib/entry/entry';
+import { readAncestors, readEntry, readTree, spoken } from '../../../src/lib/entry/entry';
+import { READY, readyOf } from '../../../src/lib/data/ready';
 
 describe('ready entries', () => {
+
   for (const { concept, markdown } of READY) {
     it(concept, () => {
       const entry: Entry = readEntry(markdown.atom);
@@ -17,5 +18,7 @@ describe('ready entries', () => {
     });
   }
   it('knows its own', () => expect(readyOf(READY[1].markdown)).toBe(READY[1]));
+
   it('and no other', () => expect(readyOf({ ...READY[1].markdown })).toBeUndefined());
+
 });

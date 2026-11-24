@@ -18,7 +18,7 @@ export default defineConfig({
     }
   },
   test: {
-    include: ['src/**/*.{test,spec}.{js,ts}']
+    include: ['test/unit/**/*.spec.ts']
   },
   // to get 'gray-matter' working...
   // from: https://github.com/jonschlinkert/gray-matter/issues/143#issuecomment-1119218579
