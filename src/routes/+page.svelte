@@ -1,6 +1,7 @@
 <script lang='ts'>
   import type { PageData } from './$types'
-  import { initOpts, isMarkdown, llm, mkdnFrmt, resultMkdn, resultMkdnTLDR, systemApiKeys } from '$lib/util/store';
+  import { initOpts, isMarkdown, llm, mkdnFrmt, resultMkdn, resultMkdnTLDR, systemApiKeys, userConcept } from '$lib/util/store';
+  import { readEntry } from '$lib/entry/entry';
   import WordAtomMap from '$lib/components/component/WordAtomMap.svelte';
   import BranchMap from '$lib/components/component/BranchMap.svelte'
   import Loader from "$lib/components/element/Loader.svelte";
@@ -76,9 +77,7 @@
           {#if $isMarkdown}
             {@html $resultMkdn.atom}
           {:else}
-            <WordAtomMap markdown={$resultMkdn.atom}
-                         height={35}
-                         width={85} />
+            <WordAtomMap entry={readEntry($resultMkdn.atom)} title={$userConcept} />
           {/if}
         </div>
         <!-- subtree -->

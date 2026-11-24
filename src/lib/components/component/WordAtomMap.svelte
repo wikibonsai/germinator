@@ -1,162 +1,90 @@
-<script lang="ts">
+<script lang='ts'>
+  import type { AtomLayout, AtomNode, Cluster } from '$lib/entry/atom-layout';
+  import type { Entry } from '$lib/entry/entry';
+  import { CORE_FONT, FONT, layoutAtom } from '$lib/entry/atom-layout';
+  import { PALETTES } from '$lib/entry/draw';
+  import { theme } from '$lib/util/store';
 
-  import { onMount } from 'svelte';
-  let ForceGraph: any;
-  let graph: any;
-  let atommap: any;
+  export let entry: Entry;
+  export let title: string = '';
 
-  import { default as matter } from 'gray-matter';
-  import * as caml from 'caml-mkdn';
-  import * as wikirefs from 'wikirefs';
-  import { COLORS, LIGHT_BROWN } from '$lib/util/const';
-  import { mkdnFrmt, theme, userConcept } from '$lib/util/store';
+  // a kind of relation's color, in both themes
+  const COLORS: Record<string, [string, string]> = {
+    hypernym: ['#8a5f1e', '#d8bd61'],
+    hyponym: ['#2a9f1f', '#66d761'],
+    synonym: ['#2a8f7e', '#65d7b9'],
+    alias: ['#3a7fa8', '#8bc8e8'],
+    antonym: ['#c0563a', '#f0916f'],
+  };
+  const OTHER: [string, string] = ['#6c7f3a', '#bbd761'];
 
-  export let markdown: string = 'no markdown received';
-  export let height: number = 100;
-  export let width: number = 100;
-  const nodes: any[] = [];
-  const links: any[] = [];
-  const groupColors: Record<string, string> = {};
-  let colorIndex: number = 0;
+  let atom: AtomLayout;
+  $: atom = layoutAtom(entry, title);
+  $: dark = $theme === 'dark';
+  $: palette = PALETTES[dark ? 'dark' : 'light'];
+  $: color = (kind: string): string => (COLORS[kind] ?? OTHER)[dark ? 1 : 0];
 
-  $: sourceUserConcept = `[[${$userConcept}]]`;
-  // update text color on theme change
-  $: render($theme);
-  // update graph on markdown change
-  $: if (markdown && markdown.length > 0 && atommap) {
-    render();
+  // a bond from the core: level into a side's hub, upright into a row's
+  function toHub(c: Cluster): string {
+    if (c.side === 'above' || c.side === 'below') return `M0 0 L${c.hub.x} ${c.hub.y}`;
+    const x: number = Math.sign(c.hub.x) * atom.core.width / 2;
+    return `M${x} 0 C${(x + c.hub.x) / 2} 0 ${(x + c.hub.x) / 2} ${c.hub.y} ${c.hub.x} ${c.hub.y}`;
   }
 
-  onMount(async () => {
-    // Import force-graph only on the client side
-    ForceGraph = (await import('force-graph')).default;
-    render();
-  });
-
-  function render(theme?: string) {
-    if (!ForceGraph) return;
-    getData();
-    draw();
+  function toNode(c: Cluster, n: AtomNode): string {
+    const { x, y } = c.hub;
+    if (c.side === 'above' || c.side === 'below') return `M${x} ${y} C${x} ${(y + n.y) / 2} ${n.x} ${(y + n.y) / 2} ${n.x} ${n.y}`;
+    return `M${x} ${y} C${(x + n.x) / 2} ${y} ${(x + n.x) / 2} ${n.y} ${n.x} ${n.y}`;
   }
 
-  function getData() {
-    nodes.length = 0;
-    links.length = 0;
-    groupColors[''] = getNextColor();
-    const coreNode: any = {
-      id: sourceUserConcept,
-      label: sourceUserConcept,
-      color: groupColors[''],
-    };
-    nodes.push(coreNode);
-    // yaml
-    if (markdown.includes('---')) {
-      const payload: any = matter(markdown);
-      const data: any = payload.data;
-      for (const [key, value] of Object.entries(data)) {
-        if (!groupColors[key]) {
-          groupColors[key] = getNextColor();
-        }
-        // single
-        if (typeof value === 'string' && wikirefs.RGX.WIKI.LINK.test(value)) {
-          add(key, value);
-        // list
-        } else {
-          for (const v of value) {
-            if (wikirefs.RGX.WIKI.LINK.test(v)) {
-              add(key, v);
-            }
-          }
-        }
-      }
-    // caml
-    } else {
-      const payload: any = wikirefs.scan(markdown);
-      for (const i of payload) {
-        for (const fname of i.filenames) {
-          const attrtype: string = i.type[0];
-          const wikilink: string = `[[${fname[0]}]]`;
-          if (!groupColors[attrtype]) {
-            groupColors[attrtype] = getNextColor();
-          }
-          add(attrtype, wikilink);
-        }
-      }
-    }
-  }
-
-  function add(key: string, value: string) {
-    nodes.push({
-      id: value,
-      label: value,
-      group: key,
-      color: groupColors[key],
-    });
-    links.push({
-      source: sourceUserConcept,
-      target: value,
-      color: LIGHT_BROWN,
-    });
-  }
-
-  function draw() {
-    while (atommap && atommap.firstChild) {
-      atommap.removeChild(atommap.firstChild);
-    }
-    if (!ForceGraph) return;
-    console.debug('WordAtomMap: ', { nodes, links });
-    // graph
-    graph = ForceGraph()(atommap)
-      .graphData({ nodes, links })
-      .width(vToPx(`${width}vw`))
-      .height(vToPx(`${height}vh`))
-      .linkColor('color')
-      // .linkDirectionalParticles(2)
-      // .linkDirectionalParticleSpeed(d => d.value * 0.001)
-      .nodeId('id')
-      .nodeCanvasObject((node, ctx, globalScale) => {
-        // node
-        ctx.fillStyle = node.color;
-        ctx.beginPath();
-        ctx.arc(node.x, node.y, 3, 0, 2 * Math.PI, false);
-        ctx.fill();
-        // label
-        ctx.font = `${12 / globalScale}px Sans-Serif`;
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'middle';
-        const rootStyle: CSSStyleDeclaration = getComputedStyle(document.documentElement);
-        const textColor: string = rootStyle.getPropertyValue('--text-color').trim();
-        ctx.fillStyle = textColor;
-        ctx.fillText(node.label, node.x + 5, node.y);
-      })
-      .onNodeDragEnd(node => {
-        node.fx = node.x;
-        node.fy = node.y;
-      });
-  }
-
-  function getNextColor(): string {
-    // increment color
-    const color: string = COLORS[colorIndex];
-    // cycle colors
-    colorIndex = (colorIndex + 1) % COLORS.length;
-    return color;
-  }
-
-  function vToPx(value: string) {
-    const match: RegExpMatchArray | null = value.match(/^(\d+)(vh|vw)$/);
-    if (match) {
-      const [_, number, unit] = match;
-      const window: any = document.documentElement;
-      const pixels: number =
-        unit === 'vh'
-          ? (window.clientHeight * parseFloat(number)) / 100
-          : (window.clientWidth * parseFloat(number)) / 100;
-      return pixels;
-    }
-    return parseFloat(value);
-  }
+  const labelX = (n: AtomNode): number => n.anchor === 'middle' ? n.x : n.x + (n.anchor === 'end' ? -10 : 10);
+  const labelY = (c: Cluster, n: AtomNode): number => c.side === 'above' ? n.y - 13 : c.side === 'below' ? n.y + 13 : n.y;
 </script>
 
-<!-- width/height matches that of graph -->
-<div id='atom' bind:this={atommap} style={`height: ${height}vh; width: ${width}vw;`}></div>
+<svg viewBox="{atom.box.x} {atom.box.y} {atom.box.width} {atom.box.height}"
+     style="max-width: {atom.box.width * 1.1}px; aspect-ratio: {atom.box.width} / {atom.box.height}"
+     role="img" aria-label="{atom.core.label} and its related concepts">
+  {#each atom.clusters as c (c.kind)}
+    <path class="bond" d={toHub(c)} stroke={palette.bark} stroke-width="3" />
+  {/each}
+  {#each atom.clusters as c (c.kind)}
+    <g class="cluster">
+      {#each c.nodes as n}
+        <path class="bond" d={toNode(c, n)} stroke={color(c.kind)} stroke-width="1.6" opacity="0.75" />
+      {/each}
+      <circle cx={c.hub.x} cy={c.hub.y} r="4.5" fill="var(--wb-brand-bg)" stroke={color(c.kind)} stroke-width="2" />
+      <text class="heading" x={c.heading.x} y={c.heading.y} text-anchor={c.heading.anchor} style="fill: {color(c.kind)}">{c.kind}</text>
+      {#each c.nodes as n}
+        <g class="node">
+          <circle cx={n.x} cy={n.y} r="4" fill={color(c.kind)} />
+          <text x={labelX(n)} y={labelY(c, n)} text-anchor={n.anchor} font-size={FONT}>{n.label}</text>
+        </g>
+      {/each}
+    </g>
+  {/each}
+  <rect x={-atom.core.width / 2} y={-atom.core.height / 2} width={atom.core.width} height={atom.core.height} rx={atom.core.height / 2}
+        fill="var(--wb-brand-bg)" stroke={palette.root} stroke-width="2.5" />
+  <text text-anchor="middle" font-size={CORE_FONT} font-weight="600">{atom.core.label}</text>
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    max-height: 100%;
+    margin: auto;
+  }
+
+  text {
+    fill: var(--text-color);
+    dominant-baseline: central;
+  }
+
+  .heading {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .bond { fill: none; stroke-linecap: round; }
+</style>
