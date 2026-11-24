@@ -32,8 +32,14 @@ export interface TreeLayout { nodes: PlacedNode[]; width: number; height: number
 
 const size = (node: TreeNode): number => node.children.reduce((n: number, kid: TreeNode): number => n + size(kid), 1);
 
+/** the tips on show: one row each */
+export function tips(node: TreeNode, folded: Set<string>): number {
+  if (node.children.length === 0 || folded.has(node.id)) return 1;
+  return node.children.reduce((n: number, kid: TreeNode): number => n + tips(kid, folded), 0);
+}
+
 /** the tree growing rightward, a row to each tip, a branch centred on its children */
-export function layoutTree(root: TreeNode, folded: Set<string>): TreeLayout {
+export function layoutTree(root: TreeNode, folded: Set<string>, rowHeight: number = ROW): TreeLayout {
   const nodes: PlacedNode[] = [];
   let row: number = 0;
   const walk = (node: TreeNode, parent: string | null, x: number, color: number): PlacedNode => {
@@ -50,7 +56,7 @@ export function layoutTree(root: TreeNode, folded: Set<string>): TreeLayout {
     };
     nodes.push(placed);
     if (leaf || shut) {
-      placed.y = row++ * ROW;
+      placed.y = row++ * rowHeight;
       return placed;
     }
     const kids: PlacedNode[] = node.children.map((kid: TreeNode, i: number): PlacedNode => walk(
@@ -61,11 +67,11 @@ export function layoutTree(root: TreeNode, folded: Set<string>): TreeLayout {
     return placed;
   };
   walk(root, null, PAD, -1);
-  for (const n of nodes) n.y += ROW / 2 + PAD / 2;
+  for (const n of nodes) n.y += rowHeight / 2 + PAD / 2;
   return {
     nodes,
     width: Math.max(...nodes.map((n: PlacedNode): number => n.end + (n.folded ? 36 : 0))) + PAD,
-    height: row * ROW + PAD,
+    height: row * rowHeight + PAD,
   };
 }
 

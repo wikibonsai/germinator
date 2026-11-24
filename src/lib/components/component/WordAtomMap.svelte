@@ -78,6 +78,11 @@
   text {
     fill: var(--text-color);
     dominant-baseline: central;
+    /* a bond passing under a name leaves it readable */
+    stroke: var(--wb-brand-bg);
+    stroke-width: 4px;
+    paint-order: stroke;
+    stroke-linejoin: round;
   }
 
   .heading {

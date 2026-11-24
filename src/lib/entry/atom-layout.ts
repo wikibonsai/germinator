@@ -105,13 +105,13 @@ export function layoutAtom(entry: Entry, title: string): AtomLayout {
       const nodes: AtomNode[] = rows.flatMap((row: Slot[], i: number): AtomNode[] => {
         let x: number = -row.reduce((w: number, s: Slot): number => w + s.width, 0) / 2;
         return row.map((s: Slot): AtomNode => {
-          const at: AtomNode = { name: s.name, label: s.label, anchor: 'middle', x: x + s.width / 2, y: hub.y + dir * (RISE + i * 34) };
+          const at: AtomNode = { name: s.name, label: s.label, anchor: 'middle', x: x + s.width / 2, y: hub.y + dir * (RISE + i * 40) };
           x += s.width;
           return at;
         });
       });
       clusters.push({ kind: r.kind, side, hub, heading: { x: 12, y: hub.y - dir * 2, anchor: 'start' }, nodes });
-      edge = hub.y + dir * (RISE + (rows.length - 1) * 34 + 24);
+      edge = hub.y + dir * (RISE + (rows.length - 1) * 40 + 24);
       const half: number = Math.max(...rows.map((row: Slot[]): number => row.reduce((w: number, s: Slot): number => w + s.width, 0))) / 2;
       cover(-half, half, Math.min(hub.y, edge), Math.max(hub.y, edge));
     }

@@ -24,6 +24,7 @@
     'tree (phylogenetics)',
   ];
   let placeholder: string;
+  let busy: boolean = false;
 
   onMount(async () => {
     placeholder = placeholders[Math.floor(Math.random() * placeholders.length)];
@@ -39,8 +40,10 @@
   }
 
   async function goai() {
-    if ($userConcept.trim() === '') return;
+    if (busy || $userConcept.trim() === '') return;
+    busy = true;
     dispatch('loading', true);
+    dispatch('failed', '');
     resetMkdnResult();
     try {
       const response = await fetch('/llm', {
@@ -81,74 +84,61 @@
       $resultMkdn.descendants = results[2] ? results[2].trim() : '';
     } catch (e) {
       console.error('Problem getting result from LLM:', e);
-      alert((e as Error).message);
+      dispatch('failed', (e as Error).message);
     } finally {
+      busy = false;
       dispatch('loading', false);
     }
   }
 
-  async function submit(event: KeyboardEvent) {
-    if (event.key === 'Enter') {
-      event.preventDefault();
-      goai();
-    }
-  }
 </script>
 
-<svelte:window on:keydown={submit} />
-
-<div class="prompt-container">
+<form class="prompt-container" on:submit|preventDefault={goai}>
   <input
     id="input"
     type="text"
+    aria-label="concept"
+    autocomplete="off"
     {placeholder}
-    class="input box-border"
+    class="input"
     bind:value={$userConcept}>
-  <button id="growButton"
-          class="btn"
-          on:click={goai}>
-    Grow
-  </button>
-</div>
+  <button id="growButton" class="btn" disabled={busy}>Grow</button>
+</form>
 
 <style>
   .prompt-container {
     display: flex;
+    flex: 1;
     align-items: center;
-    margin-bottom: 1rem;
+    gap: 0.5rem;
+    min-width: 0;
+    max-width: 40rem;
   }
 
   .input {
-    color: var(--text-color);
-    background-color: var(--box-background);
+    flex: 1;
+    min-width: 0;
     box-sizing: border-box;
-    width: 100%;
-    border-radius: 0.5rem;
-    padding: 0.5rem;
-    margin: 0.5rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.6rem;
+    background-color: var(--textbox-color);
+    color: var(--text-color);
   }
 
-  /* todo */
-  /* from: https://css-tricks.com/snippets/css/change-autocomplete-styles-webkit-browsers/ */
-  input:-webkit-autofill,
-  input:-webkit-autofill:hover,
-  input:-webkit-autofill:focus,
-  textarea:-webkit-autofill,
-  textarea:-webkit-autofill:hover,
-  textarea:-webkit-autofill:focus,
-  select:-webkit-autofill,
-  select:-webkit-autofill:hover,
-  select:-webkit-autofill:focus {
-    color: var(--text-color);
-    background-color: var(--box-background);
-    box-sizing: border-box;
-    width: 100%;
-    border-radius: 0.5rem;
-    padding: 0.5rem;
-    margin: 0.5rem;
-  }
+  .input::placeholder { color: var(--accent-text-color); }
 
   .input:focus {
     outline: 2px solid var(--hover-color);
+    outline-offset: -1px;
   }
+
+  .btn {
+    margin: 0;
+    padding: 0.4rem 1rem;
+    border-radius: 0.6rem;
+    font-weight: 600;
+  }
+
+  .btn:disabled { opacity: 0.6; }
 </style>

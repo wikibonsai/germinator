@@ -8,6 +8,7 @@
     URL_WIKIBONSAI_TREE,
     URL_VSCODE_PLUGIN,
   } from '$lib/util/const';
+  import { portal } from '$lib/util/func';
   import { theme } from '$lib/util/store';
   import Logo from '$lib/components/element/Logo.svelte';
   import SocialBar from '$lib/components/component/SocialBar.svelte'
@@ -37,7 +38,7 @@
 
 <svelte:window on:keydown={handleKeydown} />
 
-<div class="modal" class:modal-open={isOpen}>
+<div use:portal class="modal" class:modal-open={isOpen}>
   <div class="modal-overlay"></div>
   <div class="modal-content">
     <button class="modal-close" on:click={closeModal}>

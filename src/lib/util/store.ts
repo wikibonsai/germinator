@@ -1,9 +1,8 @@
 import type { Writable } from 'svelte/store';
 import type { OptMkdn } from './types';
 import type { Provider } from '$lib/llm/providers';
-import { derived, writable } from 'svelte/store';
+import { writable } from 'svelte/store';
 import { DEFAULT_PROVIDER, modelOf, providerOf, PROVIDERS } from '$lib/llm/providers';
-import { extractTldr } from './attr';
 
 
 // api
@@ -77,10 +76,6 @@ export const resultMkdn: Writable<Record<string, string>> = writable({
   descendants: '',
   atom: '',
 });
-export const resultMkdnTLDR = derived(
-  resultMkdn,
-  $resultMkdn => $resultMkdn.atom ? extractTldr($resultMkdn.atom) : ''
-);
 
 export function resetMkdnResult(): void {
   resultMkdn.update(() => ({

@@ -3,7 +3,7 @@
   import type { PlacedNode, TreeLayout } from '$lib/entry/tree-layout';
   import type { Palette } from '$lib/entry/draw';
   import { readTree } from '$lib/entry/entry';
-  import { FONT, layoutTree, lineage, ROOT_FONT } from '$lib/entry/tree-layout';
+  import { FONT, layoutTree, lineage, ROOT_FONT, ROW, tips } from '$lib/entry/tree-layout';
   import { LEAF, PALETTES, ribbon } from '$lib/entry/draw';
   import { theme } from '$lib/util/store';
 
@@ -16,11 +16,17 @@
 
   $: tree = readTree(markdown);
   $: if (tree) { folded = new Set(); hot = null; }
-  $: layout = tree ? layoutTree(tree, folded) : null;
+  // rows spread to fill the room, up to a point
+  $: rowHeight = tree && roomH > 0 ? Math.min(40, Math.max(ROW, (roomH / scaleOf(tree, folded, roomW) - 24) / tips(tree, folded))) : ROW;
+  $: layout = tree ? layoutTree(tree, folded, rowHeight) : null;
   $: palette = PALETTES[$theme === 'dark' ? 'dark' : 'light'];
   $: lit = layout ? lineage(layout.nodes, hot) : new Set();
-  // as large as the room allows, and never too small to read
-  $: scale = layout && roomW > 0 ? Math.min(1.15, Math.max(0.78, Math.min(roomW / layout.width, roomH / layout.height))) : 1;
+  $: scale = tree ? scaleOf(tree, folded, roomW) : 1;
+
+  // as large as the room's width allows, and never too small to read (a tall tree scrolls)
+  function scaleOf(root: TreeNode, shut: Set<string>, room: number): number {
+    return room > 0 ? Math.min(1.15, Math.max(0.85, room / layoutTree(root, shut).width)) : 1;
+  }
 
   const byId = (l: TreeLayout, id: string): PlacedNode => l.nodes.find((n: PlacedNode): boolean => n.id === id) as PlacedNode;
   const wood = (p: Palette, n: PlacedNode): string => n.band < 0 ? p.root : p.bands[n.band];
@@ -75,7 +81,7 @@
                 <text class="holds" x={n.end + 4} y={n.y} font-size="10" style="fill: {wood(palette, n)}">+{n.holds}</text>
               {/if}
             </g>
-            <text x={n.x + 10} y={n.y - 7} font-size={n.depth === 0 ? ROOT_FONT : FONT} font-weight={n.depth === 0 ? 600 : 500}>{n.label}</text>
+            <text x={n.x + 10} y={n.y - 11} font-size={n.depth === 0 ? ROOT_FONT : FONT} font-weight={n.depth === 0 ? 600 : 500}>{n.label}</text>
           {/if}
         </g>
       {/each}

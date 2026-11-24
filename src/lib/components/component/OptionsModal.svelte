@@ -1,6 +1,7 @@
 <script lang='ts'>
   import type { Provider } from '$lib/llm/providers';
   import { providerOf, PROVIDERS } from '$lib/llm/providers';
+  import { portal } from '$lib/util/func';
   import { llm, mkdnFrmt } from '$lib/util/store';
 
   export let isOpen: boolean = false;
@@ -115,7 +116,7 @@
 
 <svelte:window on:keydown={handleKeydown} />
 
-<div class="modal" class:modal-open={isOpen}>
+<div use:portal class="modal" class:modal-open={isOpen}>
   <div class="modal-overlay"></div>
   <div class="modal-content">
     <button class="modal-close" on:click={closeModal}>

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { TreeNode } from './entry';
 import type { PlacedNode, TreeLayout } from './tree-layout';
 import { readTree } from './entry';
-import { layoutTree, lineage } from './tree-layout';
+import { layoutTree, lineage, tips } from './tree-layout';
 
 describe('layoutTree', () => {
   const tree: TreeNode = readTree('- r\n  - a\n    - b\n    - c\n  - d') as TreeNode;
@@ -22,6 +22,11 @@ describe('layoutTree', () => {
     expect(l.height).toBeLessThan(layoutTree(tree, new Set()).height);
   });
   it('a lone concept', () => expect(layoutTree(readTree('- r') as TreeNode, new Set()).nodes).toHaveLength(1));
+  it('rows as tall as asked', () => {
+    expect(tips(tree, new Set())).toBe(3);
+    expect(tips(tree, new Set(['0.0']))).toBe(2);
+    expect(layoutTree(tree, new Set(), 40).height - layoutTree(tree, new Set(), 25).height).toBe(45);
+  });
   it('lineage', () => {
     const l: TreeLayout = layoutTree(tree, new Set());
     expect([...lineage(l.nodes, '0.0.1')]).toEqual(['0.0.1', '0.0', '0']);

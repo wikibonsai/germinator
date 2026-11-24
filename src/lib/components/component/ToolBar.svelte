@@ -8,18 +8,34 @@
 </script>
 
 <div class="toolbar-container">
-  <AbtBtn />
-  <OptsBtn />
   <RsltFrmtBtn />
-  <ShareBtn />
   <CpyBtn markdown={$resultMkdn.all} />
+  <ShareBtn />
+  <OptsBtn />
+  <AbtBtn />
 </div>
 
 <style>
   .toolbar-container {
     display: flex;
-    justify-content: flex-end;
     align-items: center;
-    margin-bottom: 1rem;
+    gap: 0.25rem;
+  }
+
+  .toolbar-container :global(.util-btn) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    width: 2.1rem;
+    height: 2.1rem;
+    margin: 0;
+    padding: 0.35rem;
+  }
+
+  .toolbar-container :global(.util-btn img),
+  .toolbar-container :global(.util-btn svg) {
+    width: 1.15rem;
+    height: 1.15rem;
   }
 </style>

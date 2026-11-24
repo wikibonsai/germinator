@@ -15,6 +15,12 @@ export function goTo(url: string): () => void {
   }
 }
 
+// moves an element to the body: a fixed element inside a blurred one is fixed to that instead of the window
+export function portal(node: HTMLElement) {
+  document.body.appendChild(node);
+  return { destroy(): void { node.remove(); } };
+}
+
 // from:
 //  - https://github.com/sveltejs/svelte/issues/3012
 //  - https://svelte.dev/repl/0ace7a508bd843b798ae599940a91783?version=3.16.7

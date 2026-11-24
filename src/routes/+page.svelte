@@ -1,200 +1,224 @@
 <script lang='ts'>
   import type { PageData } from './$types'
+  import type { Entry } from '$lib/entry/entry';
   import { browser } from '$app/environment';
-  import { providerOf } from '$lib/llm/providers';
-  import { initOpts, isMarkdown, llm, mkdnFrmt, resultMkdn, resultMkdnTLDR, userConcept } from '$lib/util/store';
-  import { readEntry } from '$lib/entry/entry';
-  import WordAtomMap from '$lib/components/component/WordAtomMap.svelte';
+  import { readEntry, spoken } from '$lib/entry/entry';
+  import { modelOf, providerOf } from '$lib/llm/providers';
+  import { initOpts, isMarkdown, llm, resultMkdn, userConcept } from '$lib/util/store';
   import BranchMap from '$lib/components/component/BranchMap.svelte'
   import Explainer from '$lib/components/component/Explainer.svelte';
   import Loader from "$lib/components/element/Loader.svelte";
   import Logo from '$lib/components/element/Logo.svelte';
-  import TreeMap from '$lib/components/component/TreeMap.svelte';
   import Prompt from "$lib/components/component/Prompt.svelte";
   import Theme from '$lib/components/element/Theme.svelte';
-  import TLDR from '$lib/components/component/TLDR.svelte';
   import ToolBar from "$lib/components/component/ToolBar.svelte";
+  import TreeMap from '$lib/components/component/TreeMap.svelte';
+  import WordAtomMap from '$lib/components/component/WordAtomMap.svelte';
 
   export let data: PageData;
+
   // before the prompt mounts: a ?query= grows at once, with the saved options
   if (browser) initOpts();
 
   let prompt: Prompt;
   let loadingGerm: boolean = false;
-  let loadingPage: boolean = false;
+  let problem: string = '';
+  // the concept the entry on the page is for (the prompt may already hold another)
+  let grown: string = '';
 
-  $: provider = providerOf($llm.provider)?.name ?? '';
-  $: model = $llm.models[$llm.provider] ?? '';
+  $: provider = providerOf($llm.provider);
+  $: model = provider ? modelOf(provider, $llm.models[provider.id])?.label ?? '' : '';
+  $: if ($resultMkdn.all !== '') { grown = spoken($userConcept); }
+  $: read = readAtom($resultMkdn.atom);
 
-  function load(event: CustomEvent<boolean>) {
-    loadingGerm = event.detail;
+  // an atom that does not parse is still shown as its markdown
+  function readAtom(markdown: string): { entry: Entry | null; why: string } {
+    try {
+      return { entry: readEntry(markdown), why: '' };
+    } catch (e) {
+      return { entry: null, why: (e as Error).message };
+    }
   }
 </script>
 
-<div class="main">
-  <div class="container">
-    {#if loadingPage}
-      <Loader />
-    {:else}
-      <div class="flex-center">
-        <Logo />
-        <h1 class="title-style">
-          Germinator
-        </h1>
-        <Theme pin={true} />
-      </div>
-      <Prompt bind:this={prompt} bind:text={data.query} on:loading={load} />
-      <ToolBar />
-      {#if loadingGerm}
-        <Loader />
-      {:else if $resultMkdn.all === ''}
-        <Explainer on:grow={(e) => prompt.grow(e.detail)} />
-      {/if}
-      <div id="result" class="result-box-background" class:monospace-text={$isMarkdown}>
-        <!-- tldr -->
-        <div class="result-box box-border"
-             style="display: {($isMarkdown || ($resultMkdnTLDR === '')) ? 'none' : 'flex'}">
-          <TLDR markdown={$resultMkdnTLDR} />
-        </div>
-        <!-- ancestry -->
-        <div class="result-box box-border"
-            style="display: {($resultMkdn.ancestors === '') ? 'none' : 'flex'}">
-          {#if $isMarkdown}
-            {@html $resultMkdn.ancestors}
-          {:else}
-            <BranchMap markdown={$resultMkdn.ancestors} />
-          {/if}
-        </div>
-        <!-- word atom -->
-        <div class="result-box box-border"
-            style="display: {($resultMkdn.atom === '') ? 'none' : 'flex'}">
-          {#if $isMarkdown}
-            {@html $resultMkdn.atom}
-          {:else}
-            <WordAtomMap entry={readEntry($resultMkdn.atom)} title={$userConcept} />
-          {/if}
-        </div>
-        <!-- subtree -->
-        <div class="result-box box-border"
-             class:extend-bottom-for-label-row={$isMarkdown}
-             class:stretch-tree={!$isMarkdown}
-             style="display: {($resultMkdn.descendants === '') ? 'none' : 'flex'}">
-          {#if $isMarkdown}
-            {@html $resultMkdn.descendants}
-          {:else}
-            <TreeMap markdown={$resultMkdn.descendants} />
-          {/if}
-          <div class="pin-logo">
-            <Logo which={'wikibonsai'} wTxt={true} size={'small'}/>
-          </div>
-          <div class="pin-model-version">
-            <span>{model}</span>
-            <span>{provider}</span>
-          </div>
-        </div>
-      </div>
-    {/if}
+<header>
+  <Logo size={'small'} />
+  <h1>Germinator</h1>
+  <Prompt bind:this={prompt} bind:text={data.query}
+          on:loading={(e) => loadingGerm = e.detail}
+          on:failed={(e) => problem = e.detail} />
+  <div class="tools">
+    <ToolBar />
+    <Theme />
   </div>
-</div>
+</header>
+
+<main>
+  {#if problem !== ''}
+    <p class="problem" role="alert">{problem}</p>
+  {/if}
+  {#if loadingGerm}
+    <div class="wait"><Loader /></div>
+  {:else if $resultMkdn.all === ''}
+    <Explainer on:grow={(e) => prompt.grow(e.detail)} />
+  {:else if $isMarkdown}
+    <div id="result" class="markdown">
+      <pre class="panel">{$resultMkdn.ancestors}</pre>
+      <pre class="panel">{$resultMkdn.atom}</pre>
+      <pre class="panel">{$resultMkdn.descendants}</pre>
+    </div>
+  {:else}
+    <div id="result" class="entry">
+      <section class="panel word">
+        <BranchMap markdown={$resultMkdn.ancestors} />
+        <h2>{read.entry?.title || grown}</h2>
+        {#if read.entry?.tldr}<p class="tldr">{read.entry.tldr}</p>{/if}
+        <div class="atom">
+          {#if read.entry}
+            <WordAtomMap entry={read.entry} title={grown} />
+          {:else}
+            <p class="problem">This atom could not be read ({read.why}):</p>
+            <pre>{$resultMkdn.atom}</pre>
+          {/if}
+        </div>
+      </section>
+      <section class="panel tree">
+        <TreeMap markdown={$resultMkdn.descendants} />
+        <p class="made">grown by {model}</p>
+      </section>
+    </div>
+  {/if}
+</main>
 
 <style>
-  .monospace-text {
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 0.9rem;
-    line-height: 1.5;
-    padding: 0.5rem;
-    border-radius: 4px;
-    /* overflow-x: auto; */
-  }
-
-  .container {
-    width: 100%;
-    /* max-width: 640px; */
-    margin-left: auto;
-    margin-right: auto;
-    padding: 1rem;
-  }
-
-  .extend-bottom-for-label-row {
-    padding-bottom: 2rem !important;
-  }
-
-  .flex-center {
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    margin-bottom: 0.5rem;
-    padding: 0.5rem;
-    justify-content: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    background: color-mix(in srgb, var(--wb-brand-bg) 82%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
   }
 
-  .labels {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 1rem;
-  }
-
-  .main {
-    font-family: sans-serif;
-    margin-left: 2.5rem;
-    margin-right: 2.5rem;
-  }
-
-  .pin-logo {
-    position: absolute;
-    bottom: 10px;
-    left: 10px;
-  }
-
-  .pin-model-version {
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
+  h1 {
+    margin: 0 0.5rem 0 0;
     color: var(--text-color);
-    font-size: 0.5rem;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-  }
-
-  .result-box {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    white-space: pre-wrap;
-    background-color: var(--box-background);
-    color: var(--text-color);
-    border-radius: 0.5rem;
-    margin-bottom: 2.5rem;
-    padding: 1rem;
-  }
-
-  .result-box-background {
-    background-color: transparent;
-  }
-
-  .stretch-tree {
-    min-height: 800px;
-  }
-
-  .title-style {
-    font-size: 2.5rem;
-    line-height: 2.5rem;
+    font-size: 1.15rem;
     font-weight: 600;
-    margin-top: 0;
-    margin-bottom: 0;
-    margin-left: 1rem;
-    margin-right: 1rem;
-    display: none;
   }
 
-  @media (min-width: 768px) {
-    .flex-center {
-      justify-content: flex-start;
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: auto;
+  }
+
+  main {
+    box-sizing: border-box;
+    padding: 0.75rem 1rem;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .panel {
+    box-sizing: border-box;
+    min-width: 0;
+    margin: 0;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.9rem;
+    background: var(--box-background);
+    color: var(--text-color);
+  }
+
+  .word, .tree {
+    display: flex;
+    flex-direction: column;
+  }
+
+  h2 {
+    margin: 0.35rem 0 0;
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .tldr {
+    max-width: 65ch;
+    margin: 0.35rem 0 0;
+    line-height: 1.5;
+  }
+
+  .atom {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+    margin-top: 0.75rem;
+  }
+
+  .made {
+    margin: 0.5rem 0 0;
+    color: var(--accent-text-color);
+    font-size: 0.7rem;
+    text-align: right;
+  }
+
+  .markdown {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 60rem;
+    margin: 0 auto;
+  }
+
+  pre {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .problem {
+    margin: 0 0 0.75rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid #c0563a;
+    border-radius: 0.6rem;
+    color: var(--text-color);
+    overflow-wrap: anywhere;
+  }
+
+  .wait {
+    display: grid;
+    place-items: center;
+    min-height: 60vh;
+  }
+
+  /* a wide window holds the whole entry at once: the word beside its tree */
+  @media (min-width: 1000px) {
+    .entry {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      height: calc(100vh - 5.2rem);
+      min-height: 34rem;
     }
 
-    .title-style {
-      display: block;
-    }
+    .word { overflow: auto; }
+    .tree { min-height: 0; }
+  }
+
+  @media (max-width: 767px) {
+    h1 { display: none; }
+    header :global(.prompt-container) { order: 3; flex-basis: 100%; max-width: none; }
   }
 </style>

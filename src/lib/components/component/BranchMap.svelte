@@ -1,75 +1,47 @@
 <script lang='ts'>
-  import { onMount } from 'svelte';
-  import { GREEN, LIGHT_BROWN } from '$lib/util/const';
-  import { mkdnFrmt, resultMkdn, userConcept } from '$lib/util/store';
+  import { readAncestors, spoken } from '$lib/entry/entry';
+  import { PALETTES } from '$lib/entry/draw';
+  import { theme } from '$lib/util/store';
 
-  export let markdown: string = 'no markdown received';
-  let branch: string[] = [];
+  export let markdown: string = '';
 
-  $: if (markdown && markdown.length > 0) {
-    extractBranch();
-  }
-
-  onMount(() => {
-    extractBranch();
-  });
-  
-  function extractBranch() {
-    branch = markdown.split(' > ');
-  }
+  $: path = readAncestors(markdown);
+  $: palette = PALETTES[$theme === 'dark' ? 'dark' : 'light'];
 </script>
 
-<ul class="tree">
-  {#each branch as b, index}
-    <li style="--level: {index};">
-      <span>{b}</span>
-    </li>
+<!-- root first, the concept itself last -->
+<ol class="path" style="--wood: {palette.bark}; --tip: {palette.root}">
+  {#each path as name, i}
+    <li class:tip={i === path.length - 1}><span>{spoken(name)}</span></li>
   {/each}
-</ul>
+</ol>
 
 <style>
-  .tree {
-    list-style: none;
-    padding: 0;
+  .path {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
     margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
   }
 
-  .tree li {
-    position: relative;
-    margin-bottom: 10px;
-    padding-left: 20px;
-    line-height: 20px;
-    color: var(--text-color);
+  li {
+    display: flex;
+    align-items: center;
+    color: var(--accent-text-color);
   }
 
-  .tree li::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 10px;
-    height: 10px;
-    border-left: 1px solid #8C6239;
-    border-bottom: 1px solid #8C6239;
+  /* the branch between two knots */
+  li:not(:first-child)::before {
+    content: '';
+    width: 1.1rem;
+    height: 2px;
+    margin: 0 0.35rem;
+    border-radius: 1px;
+    background: var(--wood);
   }
 
-  .tree li::before {
-    left: calc(var(--level) * 20px);
-  }
-
-  .tree li span {
-    display: inline-block;
-    margin-left: calc(var(--level) * 20px + 5px);
-  }
-
-  .tree li::after {
-    content: "";
-    position: absolute;
-    top: 5px;
-    left: calc(var(--level) * 20px + 10px);
-    width: 10px;
-    height: 10px;
-    background-color: #31AF31;
-    border-radius: 50%;
-  }
+  .tip { color: var(--tip); font-weight: 600; }
 </style>

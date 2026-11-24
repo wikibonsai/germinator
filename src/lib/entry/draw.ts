@@ -36,7 +36,7 @@ export function band(index: number, count: number, of: number): number {
 /** about how wide a label is: there is no canvas to measure on when a layout runs */
 export function textWidth(text: string, size: number): number {
   let w: number = 0;
-  for (const c of text) w += /[ijlt.,'()\-|fI ]/.test(c) ? 0.33 : /[mwMW]/.test(c) ? 0.86 : /[A-Z]/.test(c) ? 0.68 : 0.57;
+  for (const c of text) w += /[ijlt.,'()\-|fI ]/.test(c) ? 0.33 : /[mwMW]/.test(c) ? 0.86 : /[A-Z]/.test(c) ? 0.68 : 0.61;
   return w * size;
 }
 
