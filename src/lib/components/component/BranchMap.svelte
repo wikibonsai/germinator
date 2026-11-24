@@ -13,7 +13,7 @@
 </script>
 
 <!-- root first, the concept itself last -->
-<ol class="path" style="--wood: {palette.bark}; --tip: {palette.root}">
+<ol class="path" style="--tip: {palette.root}">
   {#each path as name, i}
     <li class:tip={i === path.length - 1}>
       {#if i === path.length - 1}<span>{spoken(name)}</span>
@@ -39,14 +39,12 @@
     color: var(--accent-text-color);
   }
 
-  /* the branch between two knots */
   li:not(:first-child)::before {
-    content: '';
-    width: 1.1rem;
-    height: 2px;
-    margin: 0 0.35rem;
-    border-radius: 1px;
-    background: var(--wood);
+    content: '>' / '';
+    margin: 0 0.45rem;
+    font-weight: 400;
+    color: var(--accent-text-color);
+    opacity: 0.6;
   }
 
   button { padding: 0; border: none; background: none; color: inherit; cursor: pointer; }
