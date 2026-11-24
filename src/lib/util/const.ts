@@ -5,9 +5,9 @@ export const ROUTE_ROOT          : string = '/';////
 // external urls
 // apps
 export const URL_WIKIBONSAI      : string = 'https://wikibonsai.io';
-export const URL_WIKIBONSAI_TREE : string = 'https://wikibonsai.io/tree';
+export const URL_WIKIBONSAI_TREE : string = 'https://tree.wikibonsai.io';
 export const URL_TENDR_CLI       : string = 'https://www.npmjs.com/package/tendr-cli';
-export const URL_VSCODE_PLUGIN   : string = 'https://marketplace.visualstudio.com/items?itemName=manunamz.vscode-tendr';
+export const URL_TEND            : string = 'https://tend.wikibonsai.io';
 // docs
 export const URL_DOCS_CITE       : string = 'https://github.com/wikibonsai/wikibonsai/tree/main/docs/CITE.md';
 export const URL_DOCS_DESIGN     : string = 'https://github.com/wikibonsai/wikibonsai/tree/main/docs/DESIGN.md';

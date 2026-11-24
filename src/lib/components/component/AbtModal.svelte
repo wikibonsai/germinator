@@ -6,7 +6,7 @@
     URL_TWT_WAY,
     URL_WIKIBONSAI,
     URL_WIKIBONSAI_TREE,
-    URL_VSCODE_PLUGIN,
+    URL_TEND,
   } from '$lib/util/const';
   import { portal } from '$lib/util/func';
   import { theme } from '$lib/util/store';
@@ -57,7 +57,7 @@
         <img id="img-way" src={imgWikiBonsaiWay} alt="wikibonsai way meme" />
       </a>
       <p>If you want to see a fuller knowledge bonsai you can see one <a href={URL_WIKIBONSAI_TREE}>here</a>.</p>
-      <p>If you want to work more with markdown, you can go <a href={URL_VSCODE_PLUGIN}>here</a>.</p>
+      <p>If you want to work more with markdown, you can go <a href={URL_TEND}>here</a>.</p>
     </div>
     <div class="modal-footer">
       <SocialBar />
