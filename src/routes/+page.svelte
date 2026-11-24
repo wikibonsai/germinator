@@ -3,11 +3,9 @@
   import type { Entry } from '$lib/entry/entry';
   import { afterNavigate } from '$app/navigation';
   import { browser } from '$app/environment';
-  import { readyOf } from '$lib/data/ready';
   import { readCase, recase } from '$lib/entry/case';
   import { readEntry, spoken } from '$lib/entry/entry';
-  import { modelOf, providerOf } from '$lib/llm/providers';
-  import { initOpts, isMarkdown, llm, mkdnFrmt, resultMkdn } from '$lib/util/store';
+  import { initOpts, isMarkdown, mkdnFrmt, resultMkdn } from '$lib/util/store';
   import BranchMap from '$lib/components/component/BranchMap.svelte'
   import Explainer from '$lib/components/component/Explainer.svelte';
   import Loader from "$lib/components/element/Loader.svelte";
@@ -28,8 +26,6 @@
   let loadingGerm: boolean = false;
   let problem: string = '';
 
-  $: provider = providerOf($llm.provider);
-  $: model = provider ? modelOf(provider, $llm.models[provider.id])?.label ?? '' : '';
   // the concept the entry on the page is for: the prompt may already hold another
   $: grown = spoken($resultMkdn.concept);
   // the markdown wears the case option; the pictures keep the plain names
@@ -95,7 +91,7 @@
       </section>
       <section class="panel tree">
         <TreeMap markdown={$resultMkdn.descendants} on:grow={(e) => prompt.grow(e.detail)} />
-        <p class="made">{readyOf($resultMkdn) ? 'a ready-made entry' : `grown by ${model}`}</p>
+        {#if $resultMkdn.grownBy}<p class="made">grown by {$resultMkdn.grownBy}</p>{/if}
       </section>
     </div>
   {/if}
@@ -159,7 +155,7 @@
   }
 
   h2 {
-    margin: 0.35rem 0 0;
+    margin: 0.9rem 0 0.4rem;
     font-size: 1.6rem;
     font-weight: 600;
     line-height: 1.2;
@@ -180,11 +176,20 @@
     margin-top: 0.75rem;
   }
 
+  .tree { position: relative; }
+
+  /* level with the tree's zoom buttons, at the other end */
   .made {
-    margin: 0.5rem 0 0;
+    position: absolute;
+    left: 1rem;
+    bottom: 0.9rem;
+    display: flex;
+    align-items: center;
+    height: 1.9rem;
+    margin: 0;
     color: var(--accent-text-color);
     font-size: 0.7rem;
-    text-align: right;
+    pointer-events: none;
   }
 
   .markdown {

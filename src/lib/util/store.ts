@@ -83,6 +83,7 @@ export const userConcept: Writable<string> = writable('');
 
 export const resultMkdn: Writable<Record<string, string>> = writable({
   concept: '',
+  grownBy: '',
   all: '',
   ancestors: '',
   descendants: '',
@@ -92,6 +93,7 @@ export const resultMkdn: Writable<Record<string, string>> = writable({
 export function resetMkdnResult(): void {
   resultMkdn.update(() => ({
     concept: '',
+    grownBy: '',
     all: '',
     ancestors: '',
     descendants: '',

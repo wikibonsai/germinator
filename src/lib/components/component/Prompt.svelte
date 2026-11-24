@@ -1,9 +1,11 @@
 <script lang='ts'>
+  import type { Provider } from '$lib/llm/providers';
   import type { EventDispatcher } from 'svelte';
   import { createEventDispatcher, onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import { spoken } from '$lib/entry/entry';
   import { READY } from '$lib/data/ready';
+  import { modelOf, providerOf } from '$lib/llm/providers';
   import { SEPARATOR_SHORT } from '$lib/util/const';
   import { llm, mkdnFrmt, resetMkdnResult, resultMkdn, userConcept } from '$lib/util/store';
 
@@ -37,7 +39,7 @@
   });
 
   // the entries grown so far, by concept in lower case: going back to one does not ask for it again
-  const grown: Map<string, Record<string, string>> = new Map(READY.map((r): [string, Record<string, string>] => [r.concept, r.markdown]));
+  const grown: Map<string, Record<string, string>> = new Map(READY.map((r): [string, Record<string, string>] => [r.concept.toLowerCase(), r.markdown]));
 
   export function grow(concept: string): void {
     const name: string = spoken(concept);
@@ -67,6 +69,8 @@
     if (busy || $userConcept.trim() === '') return;
     busy = true;
     const concept: string = $userConcept.trim();
+    const provider: Provider | undefined = providerOf($llm.provider);
+    const grownBy: string = provider ? modelOf(provider, $llm.models[provider.id])?.label ?? '' : '';
     dispatch('loading', true);
     dispatch('failed', '');
     resetMkdnResult();
@@ -98,7 +102,7 @@
       const { result } = await response.json();
       const results: string[] = result.replace(/```/g, '')
         .split(SEPARATOR_SHORT);
-      const next: Record<string, string> = { concept, all: '', ancestors: '', atom: '', descendants: '' };
+      const next: Record<string, string> = { concept, grownBy, all: '', ancestors: '', atom: '', descendants: '' };
       next.all = result.replace(/```/g, '')
                               .replace(new RegExp(SEPARATOR_SHORT, 'g'), '\n\n')
                               .trim();
