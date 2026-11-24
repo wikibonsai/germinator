@@ -1,7 +1,8 @@
 <script lang='ts'>
   import { createEventDispatcher } from 'svelte';
-  import { readAncestors, spoken } from '$lib/entry/entry';
-  import { PALETTES } from '$lib/entry/draw';
+  import { spoken } from '@wikibonsai/markgraphs/markdown';
+  import { webLook } from '@wikibonsai/markgraphs/look';
+  import { readAncestors } from '$lib/entry/entry';
   import { theme } from '$lib/util/store';
 
   const dispatch = createEventDispatcher<{ grow: string }>();
@@ -9,11 +10,11 @@
   export let markdown: string = '';
 
   $: path = readAncestors(markdown);
-  $: palette = PALETTES[$theme === 'dark' ? 'dark' : 'light'];
+  $: look = webLook($theme === 'dark' ? 'dark' : 'light');
 </script>
 
 <!-- root first, the concept itself last -->
-<ol class="path" style="--tip: {palette.root}">
+<ol class="path" style="--tip: {look.core}">
   {#each path as name, i}
     <li class:tip={i === path.length - 1}>
       {#if i === path.length - 1}<span>{spoken(name)}</span>

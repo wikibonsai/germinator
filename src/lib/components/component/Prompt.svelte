@@ -3,7 +3,7 @@
   import type { EventDispatcher } from 'svelte';
   import { createEventDispatcher, onMount } from 'svelte';
   import { goto } from '$app/navigation';
-  import { spoken } from '$lib/entry/entry';
+  import { spoken } from '@wikibonsai/markgraphs/markdown';
   import { READY } from '$lib/data/ready';
   import { modelOf, providerOf } from '$lib/llm/providers';
   import { SEPARATOR_SHORT } from '$lib/util/const';

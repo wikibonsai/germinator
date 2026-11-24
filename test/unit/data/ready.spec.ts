@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { Entry } from '../../../src/lib/entry/entry';
-import { readAncestors, readEntry, readTree, spoken } from '../../../src/lib/entry/entry';
+import type { Entry } from '@wikibonsai/markgraphs/markdown';
+import { readTree, spoken } from '@wikibonsai/markgraphs/markdown';
+import { readAncestors, readEntry } from '../../../src/lib/entry/entry';
 import { READY, readyOf } from '../../../src/lib/data/ready';
 
 describe('ready entries', () => {

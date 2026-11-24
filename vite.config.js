@@ -23,6 +23,8 @@ export default defineConfig({
   // to get 'gray-matter' working...
   // from: https://github.com/jonschlinkert/gray-matter/issues/143#issuecomment-1119218579
   optimizeDeps: {
+    // a hand placed build: served as it is, so a new build is never hidden by a cached bundle
+    exclude: ['@wikibonsai/markgraphs'],
     esbuildOptions: {
       // Node.js global to browser globalThis
       define: {

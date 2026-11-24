@@ -1,10 +1,11 @@
 <script lang='ts'>
   import type { PageData } from './$types'
-  import type { Entry } from '$lib/entry/entry';
+  import type { Entry } from '@wikibonsai/markgraphs/markdown';
   import { afterNavigate } from '$app/navigation';
   import { browser } from '$app/environment';
   import { readCase, recase } from '$lib/entry/case';
-  import { readEntry, spoken } from '$lib/entry/entry';
+  import { spoken } from '@wikibonsai/markgraphs/markdown';
+  import { readEntry } from '$lib/entry/entry';
   import { initOpts, isMarkdown, mkdnFrmt, resultMkdn } from '$lib/util/store';
   import BranchMap from '$lib/components/component/BranchMap.svelte'
   import Explainer from '$lib/components/component/Explainer.svelte';

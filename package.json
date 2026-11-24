@@ -37,7 +37,6 @@
 		"@types/node": "^22.0.0",
 		"@typescript-eslint/eslint-plugin": "^6.0.0",
 		"@typescript-eslint/parser": "^6.0.0",
-		"caml-mkdn": "^0.0.2",
 		"del-cli": "^5.0.0",
 		"eslint": "^8.56.0",
 		"eslint-config-prettier": "^9.1.0",
@@ -53,11 +52,12 @@
 		"typescript": "^5.0.0",
 		"unplugin-icons": "^0.18.5",
 		"vite": "^5.0.3",
-		"vitest": "^1.0.0",
-		"wikirefs": "^0.0.4"
+		"vitest": "^1.0.0"
 	},
 	"dependencies": {
 		"@wikibonsai/hue-styles": "^0.0.0",
-		"@wikibonsai/twine-utils": "^0.0.0"
+		"@wikibonsai/markgraphs": "^0.0.0",
+		"@wikibonsai/twine-utils": "^0.0.0",
+		"@wikibonsai/wikirefs": "^0.0.14"
 	}
 }
