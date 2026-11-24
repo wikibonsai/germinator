@@ -3,7 +3,7 @@
 
   // what the germinator is, shown until a concept is grown
 
-  const dispatch = createEventDispatcher<{ grow: string }>();
+  const dispatch = createEventDispatcher<{ grow: string; sample: void }>();
 
   interface Part { name: string; gives: string; detail: string }
 
@@ -37,7 +37,10 @@
       <button on:click={() => dispatch('grow', seed)}>{seed}</button>
     {/each}
   </p>
-  <slot />
+  <p class="sample">
+    Growing needs an API key from any of the providers in the options.
+    <button on:click={() => dispatch('sample')}>See a sample entry</button> without one.
+  </p>
 </section>
 
 <style>
@@ -112,6 +115,9 @@
     color: var(--link-color);
     cursor: pointer;
   }
+
+  .sample { margin: 1rem 0 0; color: var(--accent-text-color); font-size: 0.9rem; }
+  .sample button { padding: 0; border: none; background: none; color: var(--link-color); cursor: pointer; text-decoration: underline; }
 
   .seeds button:hover { border-color: var(--border-accent); color: var(--hover-color); }
 </style>

@@ -3,6 +3,7 @@
   import { createEventDispatcher, onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import { spoken } from '$lib/entry/entry';
+  import { SAMPLE, SAMPLE_CONCEPT } from '$lib/data/sample';
   import { SEPARATOR, SEPARATOR_SHORT } from '$lib/util/const';
   import { llm, mkdnFrmt, resetMkdnResult, resultMkdn, userConcept } from '$lib/util/store';
 
@@ -31,13 +32,12 @@
   onMount(async () => {
     placeholder = placeholders[Math.floor(Math.random() * placeholders.length)];
     if (text.length > 0) {
-      $userConcept = text;
-      goai();
+      grow(text);
     }
   });
 
   // the entries grown so far, by concept: going back to one does not ask for it again
-  const grown: Map<string, Record<string, string>> = new Map();
+  const grown: Map<string, Record<string, string>> = new Map([[SAMPLE_CONCEPT, SAMPLE]]);
 
   export function grow(concept: string): void {
     const name: string = spoken(concept);

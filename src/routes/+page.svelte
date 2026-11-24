@@ -3,6 +3,7 @@
   import type { Entry } from '$lib/entry/entry';
   import { afterNavigate } from '$app/navigation';
   import { browser } from '$app/environment';
+  import { SAMPLE, SAMPLE_CONCEPT } from '$lib/data/sample';
   import { readEntry, spoken } from '$lib/entry/entry';
   import { modelOf, providerOf } from '$lib/llm/providers';
   import { initOpts, isMarkdown, llm, resultMkdn, userConcept } from '$lib/util/store';
@@ -65,7 +66,7 @@
   {#if loadingGerm}
     <div class="wait"><Loader /></div>
   {:else if $resultMkdn.all === ''}
-    <Explainer on:grow={(e) => prompt.grow(e.detail)} />
+    <Explainer on:grow={(e) => prompt.grow(e.detail)} on:sample={() => prompt.grow(SAMPLE_CONCEPT)} />
   {:else if $isMarkdown}
     <div id="result" class="markdown">
       <pre class="panel">{$resultMkdn.ancestors}</pre>
@@ -89,7 +90,7 @@
       </section>
       <section class="panel tree">
         <TreeMap markdown={$resultMkdn.descendants} on:grow={(e) => prompt.grow(e.detail)} />
-        <p class="made">grown by {model}</p>
+        <p class="made">{$resultMkdn === SAMPLE ? 'a sample entry' : `grown by ${model}`}</p>
       </section>
     </div>
   {/if}
