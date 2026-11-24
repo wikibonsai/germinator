@@ -6,6 +6,7 @@
   import { readEntry } from '$lib/entry/entry';
   import WordAtomMap from '$lib/components/component/WordAtomMap.svelte';
   import BranchMap from '$lib/components/component/BranchMap.svelte'
+  import Explainer from '$lib/components/component/Explainer.svelte';
   import Loader from "$lib/components/element/Loader.svelte";
   import Logo from '$lib/components/element/Logo.svelte';
   import TreeMap from '$lib/components/component/TreeMap.svelte';
@@ -18,6 +19,7 @@
   // before the prompt mounts: a ?query= grows at once, with the saved options
   if (browser) initOpts();
 
+  let prompt: Prompt;
   let loadingGerm: boolean = false;
   let loadingPage: boolean = false;
 
@@ -41,10 +43,12 @@
         </h1>
         <Theme pin={true} />
       </div>
-      <Prompt bind:text={data.query} on:loading={load} />
+      <Prompt bind:this={prompt} bind:text={data.query} on:loading={load} />
       <ToolBar />
       {#if loadingGerm}
         <Loader />
+      {:else if $resultMkdn.all === ''}
+        <Explainer on:grow={(e) => prompt.grow(e.detail)} />
       {/if}
       <div id="result" class="result-box-background" class:monospace-text={$isMarkdown}>
         <!-- tldr -->

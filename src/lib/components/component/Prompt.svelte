@@ -33,7 +33,13 @@
     }
   });
 
+  export function grow(concept: string): void {
+    $userConcept = concept;
+    goai();
+  }
+
   async function goai() {
+    if ($userConcept.trim() === '') return;
     dispatch('loading', true);
     resetMkdnResult();
     try {
