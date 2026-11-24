@@ -60,8 +60,8 @@ export function initOpts(): void {
     indentKind: localStorage.getItem('indent') || '2 spaces',
     textKind: localStorage.getItem('text') || '[[wikitext]]',
     caseKind: localStorage.getItem('case') || 'lower',
-    whiteSpaceKind: localStorage.getItem('whitespace') || 'kabob-space',
-    attrKind: localStorage.getItem('attrs') || 'caml'
+    whiteSpaceKind: localStorage.getItem('whiteSpace') || 'kabob-space',
+    attrKind: localStorage.getItem('attr') || 'caml'
   }));
 }
 
