@@ -1,7 +1,7 @@
 import type { Writable } from 'svelte/store';
 import type { OptMkdn } from './types';
 import type { Provider } from '$lib/llm/providers';
-import { writable } from 'svelte/store';
+import { get, writable } from 'svelte/store';
 import { DEFAULT_PROVIDER, modelOf, providerOf, PROVIDERS } from '$lib/llm/providers';
 
 
@@ -23,6 +23,16 @@ function llmDefaults(): LLMChoice {
 }
 
 export const llm: Writable<LLMChoice> = writable(llmDefaults());
+
+/** keeps the provider, the models and the keys in this browser */
+export function saveLLM(): void {
+  const choice: LLMChoice = get(llm);
+  localStorage.setItem('provider', choice.provider);
+  for (const p of PROVIDERS) {
+    localStorage.setItem('model-' + p.id, choice.models[p.id]);
+    localStorage.setItem('api-key-' + p.id, choice.apiKeys[p.id].trim());
+  }
+}
 
 // colors
 

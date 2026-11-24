@@ -80,7 +80,7 @@
           opts: {
             provider: $llm.provider,
             model: $llm.models[$llm.provider],
-            apiKey: $llm.apiKeys[$llm.provider],
+            apiKey: $llm.apiKeys[$llm.provider].trim(),
             mkdn: {
               indent: $mkdnFrmt.indentKind,
               text: $mkdnFrmt.textKind,

@@ -2,7 +2,7 @@
   import type { Provider } from '$lib/llm/providers';
   import { providerOf, PROVIDERS } from '$lib/llm/providers';
   import { portal } from '$lib/util/func';
-  import { llm, mkdnFrmt } from '$lib/util/store';
+  import { llm, mkdnFrmt, saveLLM } from '$lib/util/store';
 
   export let isOpen: boolean = false;
 
@@ -86,12 +86,7 @@
 
   function saveOpts(): void {
     // llm
-    localStorage.setItem('provider', $llm.provider);
-    for (const p of PROVIDERS) {
-      localStorage.setItem('model-' + p.id, $llm.models[p.id]);
-      localStorage.setItem('api-key-' + p.id, $llm.apiKeys[p.id]);
-    }
-
+    saveLLM();
     // mkdn
     markdownFormats.forEach(format => {
       localStorage.setItem(format.key.replace('Kind', ''), $mkdnFrmt[format.key]);

@@ -1,6 +1,8 @@
 <script lang='ts'>
   import { createEventDispatcher } from 'svelte';
 
+  import KeyBox from './KeyBox.svelte';
+
   // what the germinator is, shown until a concept is grown
 
   const dispatch = createEventDispatcher<{ grow: string; sample: void }>();
@@ -31,6 +33,7 @@
       </li>
     {/each}
   </ul>
+  <KeyBox />
   <p class="seeds">
     <span>Try</span>
     {#each SEEDS as seed}
@@ -38,7 +41,6 @@
     {/each}
   </p>
   <p class="sample">
-    Growing needs an API key from any of the providers in the options.
     <button on:click={() => dispatch('sample')}>See a sample entry</button> without one.
   </p>
 </section>
