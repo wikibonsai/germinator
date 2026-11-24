@@ -4,9 +4,10 @@
   import { afterNavigate } from '$app/navigation';
   import { browser } from '$app/environment';
   import { readyOf } from '$lib/data/ready';
+  import { readCase, recase } from '$lib/entry/case';
   import { readEntry, spoken } from '$lib/entry/entry';
   import { modelOf, providerOf } from '$lib/llm/providers';
-  import { initOpts, isMarkdown, llm, resultMkdn } from '$lib/util/store';
+  import { initOpts, isMarkdown, llm, mkdnFrmt, resultMkdn } from '$lib/util/store';
   import BranchMap from '$lib/components/component/BranchMap.svelte'
   import Explainer from '$lib/components/component/Explainer.svelte';
   import Loader from "$lib/components/element/Loader.svelte";
@@ -31,6 +32,8 @@
   $: model = provider ? modelOf(provider, $llm.models[provider.id])?.label ?? '' : '';
   // the concept the entry on the page is for: the prompt may already hold another
   $: grown = spoken($resultMkdn.concept);
+  // the markdown wears the case option; the pictures keep the plain names
+  $: cased = (markdown: string): string => recase(markdown, readCase($mkdnFrmt.caseKind));
   $: read = readAtom($resultMkdn.atom);
 
   afterNavigate(({ type, to }): void => {
@@ -71,9 +74,9 @@
     <Explainer />
   {:else if $isMarkdown}
     <div id="result" class="markdown">
-      <pre class="panel">{$resultMkdn.ancestors}</pre>
-      <pre class="panel">{$resultMkdn.atom}</pre>
-      <pre class="panel">{$resultMkdn.descendants}</pre>
+      <pre class="panel">{cased($resultMkdn.ancestors)}</pre>
+      <pre class="panel">{cased($resultMkdn.atom)}</pre>
+      <pre class="panel">{cased($resultMkdn.descendants)}</pre>
     </div>
   {:else}
     <div id="result" class="entry">

@@ -1,5 +1,6 @@
 <script lang='ts'>
-  import { resultMkdn } from '$lib/util/store';
+  import { readCase, recase } from '$lib/entry/case';
+  import { mkdnFrmt, resultMkdn } from '$lib/util/store';
   import AbtBtn from '$lib/components/element/AbtBtn.svelte';
   import CpyBtn from '$lib/components/element/CpyBtn.svelte';
   import OptsBtn from '$lib/components/element/OptsBtn.svelte';
@@ -10,7 +11,7 @@
 
 <div class="toolbar-container">
   <RsltFrmtBtn />
-  <CpyBtn markdown={$resultMkdn.all} />
+  <CpyBtn markdown={recase($resultMkdn.all, readCase($mkdnFrmt.caseKind))} />
   <ShareBtn />
   <OptsBtn />
   <AbtBtn />
