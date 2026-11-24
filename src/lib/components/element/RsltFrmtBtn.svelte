@@ -20,5 +20,5 @@
         class="util-btn"
         title="Result Format"
         on:click={toggleRsltFrmt}>
-        <img id="resultFormatIcon" alt="Toggle Format" class="w-6 h-6" src={resultFormatIcon}>
+        <span id="resultFormatIcon" role="img" aria-label="Toggle Format" class="mask-icon" style="--icon: url('{resultFormatIcon}')"></span>
 </button>

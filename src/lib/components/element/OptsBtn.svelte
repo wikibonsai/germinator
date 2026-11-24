@@ -14,7 +14,7 @@
         class="util-btn"
         title="Options"
         on:click={toggleOptsMdl}>
-  <img id="optsIcon" alt="Format" class="w-6 h-6" src={optsIcon}>
+  <span id="optsIcon" role="img" aria-label="Format" class="mask-icon" style="--icon: url('{optsIcon}')"></span>
 </button>
 
 <OptionsModal bind:isOpen={isFrmtMdlOpen}></OptionsModal>

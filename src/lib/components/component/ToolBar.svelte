@@ -36,7 +36,7 @@
     padding: 0.35rem;
   }
 
-  .toolbar-container :global(.util-btn img),
+  .toolbar-container :global(.util-btn .mask-icon),
   .toolbar-container :global(.util-btn svg) {
     width: 1.15rem;
     height: 1.15rem;

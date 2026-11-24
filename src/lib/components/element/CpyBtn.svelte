@@ -71,5 +71,5 @@
         class="util-btn"
         title="Copy"
         on:click={copy}>
-  <img id="copyIcon" alt="Copy" class="w-6 h-6" src={copyIcon}>
+  <span id="copyIcon" role="img" aria-label="Copy" class="mask-icon" style="--icon: url('{copyIcon}')"></span>
 </button>
