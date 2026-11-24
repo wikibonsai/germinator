@@ -21,15 +21,15 @@ describe('layoutAtom', () => {
   const atom: AtomLayout = layoutAtom(ENTRY, 'the concept');
   const of = (kind: string): Cluster => atom.clusters.find((c: Cluster): boolean => c.kind === kind) as Cluster;
 
-  it('broader above, narrower below, alike left, unlike right', () => {
+  it('broader above, narrower below, unlike left, alike right', () => {
     const half: number = atom.core.height / 2;
     for (const n of of('hypernym').nodes) expect(n.y).toBeLessThan(-half);
     for (const n of of('hyponym').nodes) expect(n.y).toBeGreaterThan(half);
-    for (const kind of ['synonym', 'alias']) for (const n of of(kind).nodes) expect(n.x).toBeLessThan(-atom.core.width / 2);
-    for (const n of of('antonym').nodes) expect(n.x).toBeGreaterThan(atom.core.width / 2);
+    for (const kind of ['synonym', 'alias']) for (const n of of(kind).nodes) expect(n.x).toBeGreaterThan(atom.core.width / 2);
+    for (const n of of('antonym').nodes) expect(n.x).toBeLessThan(-atom.core.width / 2);
   });
 
-  it('an attribute it does not know goes right', () => expect(of('cousin').side).toBe('right'));
+  it('an attribute it does not know goes left', () => expect(of('cousin').side).toBe('left'));
 
   it('rows above and below clear the sides', () => {
     const ys: number[] = ['synonym', 'alias', 'antonym', 'cousin'].flatMap((k: string): number[] => of(k).nodes.map((n): number => n.y));

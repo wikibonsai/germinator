@@ -7,7 +7,7 @@
 
   const PARTS: Part[] = [
     { name: 'Dictionary', gives: 'What it means', detail: 'A short definition, and the other names the concept goes by.' },
-    { name: 'Thesaurus', gives: 'What it sits beside', detail: 'Broader ideas above it, narrower ones below, like ideas to the left and opposites to the right.' },
+    { name: 'Thesaurus', gives: 'What it sits beside', detail: 'Broader ideas above it, narrower ones below, opposites to the left and like ideas to the right.' },
     { name: 'Encyclopedia', gives: 'Where it belongs', detail: 'The path down to it from the root of knowledge, and the tree of concepts that grows out of it.' },
   ];
 </script>

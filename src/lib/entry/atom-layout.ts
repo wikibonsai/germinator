@@ -33,17 +33,17 @@ export interface AtomLayout {
   box: { x: number; y: number; width: number; height: number };
 }
 
-// broader above, narrower below, alike to the left, unlike to the right
+// broader above, narrower below, unlike to the left, alike to the right
 const SIDES: Record<string, Side> = {
   hypernym: 'above', holonym: 'above',
   hyponym: 'below', meronym: 'below',
-  synonym: 'left', alias: 'left',
-  antonym: 'right',
+  synonym: 'right', alias: 'right',
+  antonym: 'left',
 };
 const ORDER: string[] = ['hypernym', 'holonym', 'synonym', 'alias', 'antonym', 'hyponym', 'meronym'];
 const rank = (kind: string): number => (ORDER.indexOf(kind) + 1) || ORDER.length + 1;
 
-export const sideOf = (kind: string): Side => SIDES[kind] ?? 'right';
+export const sideOf = (kind: string): Side => SIDES[kind] ?? 'left';
 
 interface Slot { name: string; label: string; width: number }
 
