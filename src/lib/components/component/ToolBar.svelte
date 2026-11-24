@@ -3,6 +3,7 @@
   import AbtBtn from '$lib/components/element/AbtBtn.svelte';
   import CpyBtn from '$lib/components/element/CpyBtn.svelte';
   import OptsBtn from '$lib/components/element/OptsBtn.svelte';
+  import RepoBtn from '$lib/components/element/RepoBtn.svelte';
   import RsltFrmtBtn from '$lib/components/element/RsltFrmtBtn.svelte';
   import ShareBtn from '$lib/components/element/ShareBtn.svelte';
 </script>
@@ -13,6 +14,7 @@
   <ShareBtn />
   <OptsBtn />
   <AbtBtn />
+  <RepoBtn />
 </div>
 
 <style>
@@ -23,6 +25,7 @@
   }
 
   .toolbar-container :global(.util-btn) {
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     justify-content: center;
