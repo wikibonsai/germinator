@@ -32,6 +32,15 @@ export interface TreeLayout { nodes: PlacedNode[]; width: number; height: number
 
 const size = (node: TreeNode): number => node.children.reduce((n: number, kid: TreeNode): number => n + size(kid), 1);
 
+// one long name would shrink the whole tree to fit it
+const LONGEST: number = 30;
+const short = (label: string): string => label.length > LONGEST ? `${label.slice(0, LONGEST - 1).trimEnd()}…` : label;
+
+/** the branches off the root, shut */
+export function limbs(root: TreeNode): Set<string> {
+  return new Set(root.children.filter((kid: TreeNode): boolean => kid.children.length > 0).map((kid: TreeNode): string => kid.id));
+}
+
 /** the tips on show: one row each */
 export function tips(node: TreeNode, folded: Set<string>): number {
   if (node.children.length === 0 || folded.has(node.id)) return 1;
@@ -43,7 +52,7 @@ export function layoutTree(root: TreeNode, folded: Set<string>, rowHeight: numbe
   const nodes: PlacedNode[] = [];
   let row: number = 0;
   const walk = (node: TreeNode, parent: string | null, x: number, color: number): PlacedNode => {
-    const label: string = spoken(node.name);
+    const label: string = short(spoken(node.name));
     const leaf: boolean = node.children.length === 0;
     const shut: boolean = !leaf && folded.has(node.id);
     const font: number = node.depth === 0 ? ROOT_FONT : FONT;

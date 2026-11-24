@@ -227,6 +227,10 @@
     .tree { min-height: 0; }
   }
 
+  @media (max-width: 999px) {
+    .tree { height: 70vh; }
+  }
+
   @media (max-width: 767px) {
     h1 { display: none; }
     header :global(.prompt-container) { order: 3; flex-basis: 100%; max-width: none; }
