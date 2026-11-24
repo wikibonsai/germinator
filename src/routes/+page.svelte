@@ -206,6 +206,7 @@
   }
 
   .wait {
+    position: relative;
     display: grid;
     place-items: center;
     min-height: 60vh;
