@@ -1,98 +1,62 @@
-/* src: https://github.com/wikibonsai/jekyll-wikibonsai/blob/ddc978d53c2eb40f018060207a0760f6e2f42cb4/_data/themes.yml */
-
-/* base */
+/* the WikiBonsai brand palette (--wb-brand-*) comes from @wikibonsai/hue-styles/brand.css,
+   imported in +layout.svelte. these tokens map onto it, as wikibonsai.io's do. */
 
 :root {
-  /* dimensions */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
-  --toolbar-top-height: 40px; /* width should be 100vw minus the width of the side toolbar */
-  --toolbar-side-width: 40px; /* height should be 100vh */
+  --hover-color: var(--wb-brand-accent-hover);
+  --btn-color: var(--wb-brand-accent);
+  --btn-color--hover: var(--wb-brand-accent-hover);
 
-  /* depth (z-indices) */
-
-
-  /* colors */
-
-  --hover-color: #22c55e;
-  --btn-color: #22c55e;
-  --btn-color--hover: #16a34a;
-
-  /* light */
-  --text-color: #5c5962;
-  --accent-text-color: #918f96;
-  --background-color: #e4f3ea;
-  --background-accent-color: #b9d2c4;
-  --box-background: #fff;
-  --accent-color-light: #D1ECDC;
-  --accent-color-dark: #b6d1c1;
-  --textbox-color: #f7f6eb;
-  --link-color: #01946a;
-  --branch-light: #8C6239;
-  --branch-dark: #36290e;
-  --leaf: #31AF31;
-  --dirt: #f7f6eb;
-}
-
-/* default themes */
-
-html[data-theme='light'] {
-  --text-color: #5c5962;
-  --accent-text-color: #918f96;
-  --background-color: #e4f3ea;
-  --box-background: #fff;
-  --accent-color-light: #D1ECDC;
-  --accent-color-dark: #b6d1c1;
-  --textbox-color: #f7f6eb;
-  --link-color: #01946a;
-  --branch-light: #8C6239;
-  --branch-dark: #36290e;
-  --leaf: #31AF31;
-  --dirt: #f7f6eb;
+  --text-color: var(--wb-brand-text);
+  --accent-text-color: var(--wb-brand-text-dim);
+  --background-color: var(--wb-brand-bg);
+  --border-color: var(--wb-brand-line);
+  --border-accent: var(--wb-brand-line-accent);
+  --box-background: rgba(228, 245, 239, 0.9);
+  --accent-color-light: rgba(204, 251, 241, 0.55);
+  --accent-color-dark: rgba(13, 148, 136, 0.22);
+  --shadow-accent-soft: rgba(20, 184, 166, 0.18);
+  --textbox-color: var(--wb-brand-textbox);
+  --link-color: var(--wb-brand-link);
+  --branch-light: var(--wb-brand-branch);
+  --branch-dark: var(--wb-brand-branch-dark);
+  --leaf: var(--wb-brand-leaf);
+  --dirt: var(--wb-brand-dirt);
 }
 
 html[data-theme='dark'] {
-  --text-color: #e1e8e3;
-  --accent-text-color: #959f99;
-  --background-color: #27262b;
-  --background-accent-color: #323138;
-  --accent-color-light: #44434d;
-  --accent-color-dark: #313036;
-  --box-background: #44434d;
-  --textbox-color: #2f3038;
-  --link-color: #00CC92;
-  --branch-light: #2d565e;
-  --branch-dark: #1d1d1f;
-  --leaf: #31AF31;
-  --dirt: #2f3038;
+  --box-background: var(--wb-brand-panel-strong);
+  --accent-color-light: rgba(45, 212, 191, 0.12);
+  --accent-color-dark: rgba(72, 110, 102, 0.35);
+  --shadow-accent-soft: rgba(45, 212, 191, 0.14);
 }
 
-/* garden themes */
-
-html[data-theme='day-garden'] {
-  --text-color: #5c5962;
-  --accent-text-color: #918f96;
-  --background-color: #e4f3ea;
-  --box-background: #fff;
-  --accent-color-light: #D1ECDC;
-  --accent-color-dark: #b6d1c1;
-  --textbox-color: #f7f6eb;
-  --link-color: #01946a;
-  --branch-light: #8C6239;
-  --branch-dark: #36290e;
-  --leaf: #31AF31;
-  --dirt: #f7f6eb;
+html {
+  min-height: 100%;
+  background-color: var(--wb-brand-bg);
+  background-image:
+    radial-gradient(ellipse 88% 70% at 12% 8%, rgba(61, 189, 61, 0.08), transparent 55%),
+    radial-gradient(ellipse 74% 70% at 88% 14%, rgba(140, 98, 57, 0.06), transparent 52%),
+    linear-gradient(180deg, var(--wb-brand-bg) 0%, var(--wb-brand-bg-accent) 100%);
+  background-attachment: fixed;
 }
 
-html[data-theme='night-sky'] {
+html[data-theme='dark'] {
+  background-image:
+    radial-gradient(ellipse 120% 80% at 12% 8%, rgba(61, 189, 61, 0.08), transparent 52%),
+    radial-gradient(ellipse 90% 70% at 88% 18%, rgba(45, 86, 94, 0.11), transparent 48%),
+    linear-gradient(180deg, var(--wb-brand-bg) 0%, var(--wb-brand-bg-accent) 45%, var(--wb-brand-bg) 100%);
 }
 
 body {
-  background-color: var(--background-color);
+  margin: 0;
+  background: transparent;
   color: var(--text-color);
 }
 
 a {
-  color: var(--link-color) !important;
+  color: var(--link-color);
 }
 
 a:hover {
@@ -114,9 +78,10 @@ select {
 /*******/
 
 .btn {
-  background: var(--btn-color);
+  background: linear-gradient(135deg, var(--btn-color) 0%, #0d5c56 100%);
   color: white;
-  border-radius: 0.5rem;
+  border: 1px solid var(--border-accent);
+  border-radius: 0.75rem;
   padding: 0.5rem 1rem;
   margin: 0.5rem;
 }
@@ -133,16 +98,17 @@ select {
 
 .util-btn {
   min-width: 2.5rem;
-  border-color: var(--accent-color-dark);
-  border-radius: 0.25rem;
-  border-width: 1px;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  color: var(--accent-text-color);
   padding: 0.5rem;
   margin: 0.25rem;
 }
 
 .util-btn:hover {
   cursor: pointer;
-  border-color: var(--accent-color-light);
+  border-color: var(--border-accent);
+  color: var(--hover-color);
 }
 
 /* image buttons */
@@ -159,8 +125,8 @@ select {
 /* box */
 
 .box-border {
-  border-color: var(--accent-color-light);
-  border-width: 2px;
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
 }
 
 /* hide scrollbar */
