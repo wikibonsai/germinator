@@ -164,14 +164,12 @@
         {/if}
       {/each}
       {#each layout.nodes as n (n.id)}
-        <!-- svelte-ignore a11y-no-static-element-interactions -->
         <g class="node" class:knot={!n.leaf} on:pointerenter={() => hot = n.id} on:pointerleave={() => hot = null}>
           <rect x={n.x - 8} y={n.y - 12} width={n.end - n.x + 8} height="24" fill="transparent" />
           {#if n.leaf}
             <path d={LEAF} fill={n.band < 0 ? palette.root : palette.leaves[n.band]} transform="translate({n.x} {n.y}) scale(19)" />
             <text class="name" role="link" tabindex="0" on:click={() => grow(n)} on:keydown={(e) => growKey(e, n)} x={n.x + 22} y={n.y} font-size={n.depth === 0 ? ROOT_FONT : FONT}><title>{spoken(n.name)}</title>{n.label}</text>
           {:else}
-            <!-- svelte-ignore a11y-no-static-element-interactions -->
             <g class="fold" role="button" tabindex="0" aria-expanded={!n.folded} aria-label="{n.folded ? 'unfold' : 'fold'} {n.label}"
                on:click={() => fold(n)} on:keydown={(e) => onKey(e, n)}>
               <rect x={n.x - 10} y={n.y - 12} width="20" height="24" fill="transparent" />

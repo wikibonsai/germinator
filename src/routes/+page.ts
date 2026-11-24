@@ -9,4 +9,4 @@ export const load: PageLoad = async ({ parent, data }) => {
   return {
     query,
   };
-}
+};

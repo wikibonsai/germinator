@@ -1,6 +1,6 @@
-<script>
+<script lang='ts'>
   import { onMount } from 'svelte';
-  import { isMarkdown, resultMkdn, theme } from '$lib/util/store';
+  import { isMarkdown, theme } from '$lib/util/store';
 
   $: resultFormatIcon = $isMarkdown
                         ? `/img/icons/icons8-mind-map-30-${$theme}.png`
@@ -10,7 +10,7 @@
     $isMarkdown = (localStorage.getItem('is-markdown') === 'true');
   });
 
-  function toggleRsltFrmt() {
+  function toggleRsltFrmt(): void {
     $isMarkdown = !$isMarkdown;
     localStorage.setItem('is-markdown', String($isMarkdown));
   }

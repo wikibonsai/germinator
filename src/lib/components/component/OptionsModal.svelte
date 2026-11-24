@@ -321,13 +321,6 @@
     min-width: 80px;
   }
 
-  .dropdown-label-info {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 0.5rem;
-  }
-
   /* tabs */
 
   .tabs {

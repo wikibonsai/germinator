@@ -1,25 +1,17 @@
 <script lang='ts'>
   import {
-    URL_SOCIAL_GITHUB,
-    URL_SOCIAL_X,
     URL_TWT_NODE,
     URL_TWT_WAY,
-    URL_WIKIBONSAI,
     URL_WIKIBONSAI_TREE,
     URL_TEND,
   } from '$lib/util/const';
   import { portal } from '$lib/util/func';
-  import { theme } from '$lib/util/store';
-  import Logo from '$lib/components/element/Logo.svelte';
   import SocialBar from '$lib/components/component/SocialBar.svelte'
 
   export let isOpen: boolean = false;
   // const imgSemTree: string = '/img/waitbutwhy-neuralink-tree.png';
   const imgWikiBonsaiWay: string = '/img/wikibonsai-way-meme.png';
   const imgConceptNode: string = '/img/guilford-concept-node.png';
-
-  $: logoGitHub = `/img/social/github-mark-${$theme}.svg`;
-  $: logoX = `/img/social/x-${$theme}.png`;
 
   function closeModal(): void {
     isOpen = false;
@@ -149,36 +141,6 @@
     height: 100%;
     background-color: #1f2937;
     opacity: 0.5;
-  }
-
-  .modal-quote {
-    border-left: 0.25em solid var(--accent-color-light);
-    padding-left: 3rem;
-    margin: 1rem 1.5rem;
-    position: relative;
-  }
-
-  .modal-quote::before {
-    color: var(--accent-color-light);
-    font-family: 'Special Elite', cursive;
-    font-size: 50px;
-    content: '"';
-    position: absolute;
-    top: -1rem;
-    left: 0.5rem;
-  }
-
-  .modal-quote p {
-    margin: 0.75em;
-  }
-
-  .modal-quote cite {
-    font-style: italic;
-  }
-
-  .modal-text {
-    font-size: 0.9rem;
-    margin-top: 0.5rem;
   }
 
   .modal-footer {

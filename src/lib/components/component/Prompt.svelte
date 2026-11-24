@@ -4,7 +4,7 @@
   import { goto } from '$app/navigation';
   import { spoken } from '$lib/entry/entry';
   import { READY } from '$lib/data/ready';
-  import { SEPARATOR, SEPARATOR_SHORT } from '$lib/util/const';
+  import { SEPARATOR_SHORT } from '$lib/util/const';
   import { llm, mkdnFrmt, resetMkdnResult, resultMkdn, userConcept } from '$lib/util/store';
 
 
@@ -99,8 +99,6 @@
       const { result } = await response.json();
       const results: string[] = result.replace(/```/g, '')
         .split(SEPARATOR_SHORT);
-      // console.debug('result string: ', result);
-      // console.debug('result array: ', results);
       const next: Record<string, string> = { concept, all: '', ancestors: '', atom: '', descendants: '' };
       next.all = result.replace(/```/g, '')
                               .replace(new RegExp(SEPARATOR_SHORT, 'g'), '\n\n')

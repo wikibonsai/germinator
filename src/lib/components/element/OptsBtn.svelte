@@ -1,5 +1,5 @@
 <script lang='ts'>
-  import { isMarkdown, resultMkdn, theme } from '$lib/util/store';
+  import { theme } from '$lib/util/store';
   import OptionsModal from '$lib/components/component/OptionsModal.svelte';
 
   $: optsIcon   = `/img/icons/icons8-adjust-30-${$theme}.png`;
