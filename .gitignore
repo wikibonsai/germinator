@@ -1,5 +1,42 @@
+#! soil-deps
+
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# Yarn (Berry): provisioned by Corepack from packageManager; nothing under .yarn
+# is committed (no binary blob, no cache, no state).
+.yarn/*
+.pnp.*
+
+# Distribution
+dist/
+releases/
+
+# Test output
+.nyc_output/
+
+# Optional npm cache directory
+.npm
+
+# vim
+*.swp
+
+# macos
 .DS_Store
-node_modules
+
+# vscode
+.vscode/
+
+# intellij
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+#! /soil-deps
+
 /build
 /.svelte-kit
 /.netlify
@@ -9,3 +46,4 @@ node_modules
 !.env.example
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+/test-results
