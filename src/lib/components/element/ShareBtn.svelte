@@ -14,7 +14,7 @@
         alert('Shareable URL copied to clipboard');
       })
       .catch((err) => {
-        alert('Failed to copy shareable URL: ', err);
+        alert('Failed to copy shareable URL: ' + err);
       });
   }
 </script>

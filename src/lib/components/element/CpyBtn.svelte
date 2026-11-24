@@ -3,7 +3,6 @@
   import { isMarkdown, theme } from '$lib/util/store';
 
   export let markdown: string = '';
-  export let svg: SVGElement | null = null;
   let isCopied: boolean = false;
 
   $: copyIcon           = isCopied
@@ -33,14 +32,7 @@
       const blob = await htmlToImage.toBlob(element, {
         backgroundColor: 'transparent',
       });
-      ////
-      // graphs only
-      // find the graphs if they exist
-      // const graphElement = element.querySelector('.markmap svg, .word-atom-map svg, .branch-map svg');
-      // // Capture the element as a Blob
-      // const blob = await htmlToImage.toBlob(graphElement, {
-      //   backgroundColor: 'transparent',
-      // });
+      if (blob === null) throw new Error('the result could not be drawn');
       // copy the Blob to the clipboard
       await navigator.clipboard.write([
         new ClipboardItem({
