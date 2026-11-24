@@ -17,8 +17,8 @@
 
 <style>
   .sprout-loader {
-    width: 25px;
-    height: 25px;
+    width: 72px;
+    height: 72px;
     position: absolute;
     top: 50%;
     left: 50%;
