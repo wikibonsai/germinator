@@ -2,12 +2,15 @@
   import type { TreeNode } from '$lib/entry/entry';
   import type { PlacedNode, TreeLayout } from '$lib/entry/tree-layout';
   import type { Palette } from '$lib/entry/draw';
+  import { createEventDispatcher } from 'svelte';
   import { readTree } from '$lib/entry/entry';
   import { FONT, layoutTree, lineage, ROOT_FONT, ROW, tips } from '$lib/entry/tree-layout';
   import { LEAF, PALETTES, ribbon } from '$lib/entry/draw';
   import { theme } from '$lib/util/store';
 
   export let markdown: string = '';
+
+  const dispatch = createEventDispatcher<{ grow: string }>();
 
   let folded: Set<string> = new Set();
   let hot: string | null = null;
@@ -43,6 +46,15 @@
     folded = next;
   }
 
+  // the root is the entry already on the page
+  function grow(n: PlacedNode): void {
+    if (n.depth > 0) dispatch('grow', n.name);
+  }
+
+  function growKey(event: KeyboardEvent, n: PlacedNode): void {
+    if (event.key === 'Enter') grow(n);
+  }
+
   function onKey(event: KeyboardEvent, n: PlacedNode): void {
     if (event.key !== 'Enter' && event.key !== ' ') return;
     event.preventDefault();
@@ -68,7 +80,7 @@
           <rect x={n.x - 8} y={n.y - 12} width={n.end - n.x + 8} height="24" fill="transparent" />
           {#if n.leaf}
             <path d={LEAF} fill={n.band < 0 ? palette.root : palette.leaves[n.band]} transform="translate({n.x} {n.y}) scale(19)" />
-            <text x={n.x + 22} y={n.y} font-size={n.depth === 0 ? ROOT_FONT : FONT}>{n.label}</text>
+            <text class="name" role="link" tabindex="0" on:click={() => grow(n)} on:keydown={(e) => growKey(e, n)} x={n.x + 22} y={n.y} font-size={n.depth === 0 ? ROOT_FONT : FONT}>{n.label}</text>
           {:else}
             <!-- svelte-ignore a11y-no-static-element-interactions -->
             <g class="fold" role="button" tabindex="0" aria-expanded={!n.folded} aria-label="{n.folded ? 'unfold' : 'fold'} {n.label}"
@@ -81,7 +93,7 @@
                 <text class="holds" x={n.end + 4} y={n.y} font-size="10" style="fill: {wood(palette, n)}">+{n.holds}</text>
               {/if}
             </g>
-            <text x={n.x + 10} y={n.y - 11} font-size={n.depth === 0 ? ROOT_FONT : FONT} font-weight={n.depth === 0 ? 600 : 500}>{n.label}</text>
+            <text class="name" role="link" tabindex="0" on:click={() => grow(n)} on:keydown={(e) => growKey(e, n)} x={n.x + 10} y={n.y - 11} font-size={n.depth === 0 ? ROOT_FONT : FONT} font-weight={n.depth === 0 ? 600 : 500}>{n.label}</text>
           {/if}
         </g>
       {/each}
@@ -110,6 +122,8 @@
     dominant-baseline: central;
   }
 
+  .name { cursor: pointer; }
+  .name:hover, .name:focus-visible { text-decoration: underline; outline: none; }
   .fold { cursor: pointer; }
   .fold:focus-visible { outline: 2px solid var(--hover-color); border-radius: 4px; }
   .node:hover > text { fill: var(--hover-color); }

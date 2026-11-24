@@ -1,6 +1,8 @@
 <script lang='ts'>
   import type { EventDispatcher } from 'svelte';
   import { createEventDispatcher, onMount } from 'svelte';
+  import { goto } from '$app/navigation';
+  import { spoken } from '$lib/entry/entry';
   import { SEPARATOR, SEPARATOR_SHORT } from '$lib/util/const';
   import { llm, mkdnFrmt, resetMkdnResult, resultMkdn, userConcept } from '$lib/util/store';
 
@@ -34,14 +36,36 @@
     }
   });
 
+  // the entries grown so far, by concept: going back to one does not ask for it again
+  const grown: Map<string, Record<string, string>> = new Map();
+
   export function grow(concept: string): void {
-    $userConcept = concept;
-    goai();
+    const name: string = spoken(concept);
+    $userConcept = name;
+    const had: Record<string, string> | undefined = grown.get(name);
+    if (!had) { goai(); return; }
+    $resultMkdn = had;
+    visit(name);
+  }
+
+  /** the browser went to another entry, or back to the start */
+  export function show(concept: string): void {
+    if (concept !== '') { grow(concept); return; }
+    $userConcept = '';
+    resetMkdnResult();
+  }
+
+  // each entry its own address, so back and forward walk the concepts
+  function visit(concept: string): void {
+    if (new URL(location.href).searchParams.get('query') === concept) return;
+    goto(`?query=${encodeURIComponent(concept)}`, { keepFocus: true, noScroll: true })
+      .catch((e: Error): void => { dispatch('failed', e.message); });
   }
 
   async function goai() {
     if (busy || $userConcept.trim() === '') return;
     busy = true;
+    const concept: string = $userConcept.trim();
     dispatch('loading', true);
     dispatch('failed', '');
     resetMkdnResult();
@@ -52,7 +76,7 @@
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          userMessage: $userConcept,
+          userMessage: concept,
           opts: {
             provider: $llm.provider,
             model: $llm.models[$llm.provider],
@@ -76,12 +100,16 @@
         .split(SEPARATOR_SHORT);
       // console.debug('result string: ', result);
       // console.debug('result array: ', results);
-      $resultMkdn.all = result.replace(/```/g, '')
+      const next: Record<string, string> = { all: '', ancestors: '', atom: '', descendants: '' };
+      next.all = result.replace(/```/g, '')
                               .replace(new RegExp(SEPARATOR_SHORT, 'g'), '\n\n')
                               .trim();
-      $resultMkdn.ancestors = results[0] ? results[0].trim() : '';
-      $resultMkdn.atom = results[1] ? results[1].trim() : '';
-      $resultMkdn.descendants = results[2] ? results[2].trim() : '';
+      next.ancestors = results[0] ? results[0].trim() : '';
+      next.atom = results[1] ? results[1].trim() : '';
+      next.descendants = results[2] ? results[2].trim() : '';
+      $resultMkdn = next;
+      grown.set(concept, next);
+      visit(concept);
     } catch (e) {
       console.error('Problem getting result from LLM:', e);
       dispatch('failed', (e as Error).message);

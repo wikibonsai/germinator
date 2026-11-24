@@ -1,12 +1,19 @@
 <script lang='ts'>
   import type { AtomLayout, AtomNode, Cluster } from '$lib/entry/atom-layout';
   import type { Entry } from '$lib/entry/entry';
+  import { createEventDispatcher } from 'svelte';
   import { CORE_FONT, FONT, layoutAtom } from '$lib/entry/atom-layout';
   import { PALETTES } from '$lib/entry/draw';
   import { theme } from '$lib/util/store';
 
   export let entry: Entry;
   export let title: string = '';
+
+  const dispatch = createEventDispatcher<{ grow: string }>();
+
+  function onKey(event: KeyboardEvent, name: string): void {
+    if (event.key === 'Enter') dispatch('grow', name);
+  }
 
   // a kind of relation's color, in both themes
   const COLORS: Record<string, [string, string]> = {
@@ -55,7 +62,8 @@
       <circle cx={c.hub.x} cy={c.hub.y} r="4.5" fill="var(--wb-brand-bg)" stroke={color(c.kind)} stroke-width="2" />
       <text class="heading" x={c.heading.x} y={c.heading.y} text-anchor={c.heading.anchor} style="fill: {color(c.kind)}">{c.kind}</text>
       {#each c.nodes as n}
-        <g class="node">
+        <g class="node" role="link" tabindex="0" aria-label="grow {n.label}"
+           on:click={() => dispatch('grow', n.name)} on:keydown={(e) => onKey(e, n.name)}>
           <circle cx={n.x} cy={n.y} r="4" fill={color(c.kind)} />
           <text x={labelX(n)} y={labelY(c, n)} text-anchor={n.anchor} font-size={FONT}>{n.label}</text>
         </g>
@@ -90,6 +98,10 @@
     font-weight: 600;
     letter-spacing: 0.04em;
   }
+
+  .node { cursor: pointer; }
+  .node:hover text, .node:focus-visible text { fill: var(--hover-color); text-decoration: underline; }
+  .node:focus { outline: none; }
 
   .bond { fill: none; stroke-linecap: round; }
 </style>

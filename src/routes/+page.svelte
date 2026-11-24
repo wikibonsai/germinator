@@ -1,6 +1,7 @@
 <script lang='ts'>
   import type { PageData } from './$types'
   import type { Entry } from '$lib/entry/entry';
+  import { afterNavigate } from '$app/navigation';
   import { browser } from '$app/environment';
   import { readEntry, spoken } from '$lib/entry/entry';
   import { modelOf, providerOf } from '$lib/llm/providers';
@@ -30,6 +31,10 @@
   $: model = provider ? modelOf(provider, $llm.models[provider.id])?.label ?? '' : '';
   $: if ($resultMkdn.all !== '') { grown = spoken($userConcept); }
   $: read = readAtom($resultMkdn.atom);
+
+  afterNavigate(({ type, to }): void => {
+    if (type === 'popstate') prompt.show(to?.url.searchParams.get('query') ?? '');
+  });
 
   // an atom that does not parse is still shown as its markdown
   function readAtom(markdown: string): { entry: Entry | null; why: string } {
@@ -70,12 +75,12 @@
   {:else}
     <div id="result" class="entry">
       <section class="panel word">
-        <BranchMap markdown={$resultMkdn.ancestors} />
+        <BranchMap markdown={$resultMkdn.ancestors} on:grow={(e) => prompt.grow(e.detail)} />
         <h2>{read.entry?.title || grown}</h2>
         {#if read.entry?.tldr}<p class="tldr">{read.entry.tldr}</p>{/if}
         <div class="atom">
           {#if read.entry}
-            <WordAtomMap entry={read.entry} title={grown} />
+            <WordAtomMap entry={read.entry} title={grown} on:grow={(e) => prompt.grow(e.detail)} />
           {:else}
             <p class="problem">This atom could not be read ({read.why}):</p>
             <pre>{$resultMkdn.atom}</pre>
@@ -83,7 +88,7 @@
         </div>
       </section>
       <section class="panel tree">
-        <TreeMap markdown={$resultMkdn.descendants} />
+        <TreeMap markdown={$resultMkdn.descendants} on:grow={(e) => prompt.grow(e.detail)} />
         <p class="made">grown by {model}</p>
       </section>
     </div>

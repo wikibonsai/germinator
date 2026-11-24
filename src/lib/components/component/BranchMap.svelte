@@ -1,7 +1,10 @@
 <script lang='ts'>
+  import { createEventDispatcher } from 'svelte';
   import { readAncestors, spoken } from '$lib/entry/entry';
   import { PALETTES } from '$lib/entry/draw';
   import { theme } from '$lib/util/store';
+
+  const dispatch = createEventDispatcher<{ grow: string }>();
 
   export let markdown: string = '';
 
@@ -12,7 +15,10 @@
 <!-- root first, the concept itself last -->
 <ol class="path" style="--wood: {palette.bark}; --tip: {palette.root}">
   {#each path as name, i}
-    <li class:tip={i === path.length - 1}><span>{spoken(name)}</span></li>
+    <li class:tip={i === path.length - 1}>
+      {#if i === path.length - 1}<span>{spoken(name)}</span>
+      {:else}<button on:click={() => dispatch('grow', name)}>{spoken(name)}</button>{/if}
+    </li>
   {/each}
 </ol>
 
@@ -42,6 +48,9 @@
     border-radius: 1px;
     background: var(--wood);
   }
+
+  button { padding: 0; border: none; background: none; color: inherit; cursor: pointer; }
+  button:hover { color: var(--hover-color); text-decoration: underline; }
 
   .tip { color: var(--tip); font-weight: 600; }
 </style>
