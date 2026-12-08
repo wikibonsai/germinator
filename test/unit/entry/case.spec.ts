@@ -68,7 +68,7 @@ describe('formatPrompt', () => {
   });
 
   it('asks for the case in plain text', () => {
-    expect(ask('plain-text', 'Train-Case')).toContain('\'Semantic-Tree\'');
+    expect(ask('plain-text', 'Train-Case')).toContain('\'Knowledge-Tree\'');
   });
 
 });

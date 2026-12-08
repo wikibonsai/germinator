@@ -9,7 +9,6 @@
   import SocialBar from '$lib/components/component/SocialBar.svelte'
 
   export let isOpen: boolean = false;
-  // const imgSemTree: string = '/img/waitbutwhy-neuralink-tree.png';
   const imgWikiBonsaiWay: string = '/img/wikibonsai-way-meme.png';
   const imgConceptNode: string = '/img/guilford-concept-node.png';
 

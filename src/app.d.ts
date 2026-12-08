@@ -8,7 +8,7 @@ declare global {
     // interface PageState {}
     // interface Platform {}
 
-    // 'bonsai tree' / 'semantic tree'
+    // 'bonsai tree' / 'knowledge tree'
     // for the url '/tree/name-of-tree'
     interface Tree {
       fname: string;     // the filename (basename) of the markdown file

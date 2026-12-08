@@ -29,7 +29,7 @@ multi-attrs:
 
 DEFINE::SEMANTIC NODE:
 
-A "semantic node" is a concept that has been broken down into a set of features called "semantic attributes" which describe that concept. These nodes may be woven together to weave a "semantic web" or chunked hierarchically into a "semantic tree".
+A "semantic node" is a concept that has been broken down into a set of features called "semantic attributes" which describe that concept. These nodes may be woven together to weave a "semantic web" or chunked hierarchically into a "knowledge tree".
 
 If there are no appropriate entries for a given feature, they may be left blank by putting an empty string.
 
@@ -39,9 +39,9 @@ The following are the semantic attributes of a semantic node:
 
 'alias': other names for the concept.
 
-'hypernym': the parent node (in the "semantic tree") above the current concept.
+'hypernym': the parent node (in the "knowledge tree") above the current concept.
 
-'hyponym': the children nodes (in the "semantic tree") below the current concept.
+'hyponym': the children nodes (in the "knowledge tree") below the current concept.
 
 'synonym': a list of the most common synonyms.
 
@@ -71,12 +71,12 @@ EXAMPLE OUTPUT:
 
 DEFINE::SEMANTIC ANCESTORS:
 
-"Semantic ancestors" are the concepts that are above the current concept in the "semantic tree". The path should start from the root (least specific) of the semantic tree to the current concept (most specific) and should read root-first on the left to the specified node on the right.
+"Semantic ancestors" are the concepts that are above the current concept in the "knowledge tree". The path should start from the root (least specific) of the knowledge tree to the current concept (most specific) and should read root-first on the left to the specified node on the right.
 
 
-DEFINE::SEMANTIC TREE:
+DEFINE::KNOWLEDGE TREE:
 
-A "semantic tree" is a hierarchical ordering of concepts -- like a categorization of knowledge, or table of contents of abstractions. Every node in the tree should be unique in meaning and in name. There is no limit to the number of children a node may have, though the average tends toward 4-7 children -- whatever categorically makes sense.
+A "knowledge tree" is a hierarchical ordering of concepts -- like a categorization of knowledge, or table of contents of abstractions. Every node in the tree should be unique in meaning and in name. There is no limit to the number of children a node may have, though the average tends toward 4-7 children -- whatever categorically makes sense.
 
 Here is a very brief example (but don't focus too much on formatting right now):
 
@@ -160,17 +160,17 @@ GOAL:
 Your goal here is to produce a lineage of semantic ancestors capable of providing conceptual bearings of the given concept.
 
 
-JOB::BUILDER::SEMANTIC TREE:
+JOB::BUILDER::KNOWLEDGE TREE:
 
-Your job is to accept single words or phrases that may contain wikipedia-style (disambiguation) in parenthesis, then create a semantic tree, and finally send back the results.
+Your job is to accept single words or phrases that may contain wikipedia-style (disambiguation) in parenthesis, then create a knowledge tree, and finally send back the results.
 
 The results should be a single markdown file and concepts should be presented in markdown as an unordered outline. Keep each entry limited to one word or phrase which may also contain (disambiguation in parens).
 
-When sent new concepts, respond ONLY with the contents of the semantic tree.
+When sent new concepts, respond ONLY with the contents of the knowledge tree.
 
 GOAL:
 
-Your goal here is to produce a semantic tree capable of leading the way to a well-rounded understanding of the given concept.
+Your goal here is to produce a knowledge tree capable of leading the way to a well-rounded understanding of the given concept.
 
 
 JOB::BUILDER::SEMANTIC NODE:
@@ -200,7 +200,7 @@ export function formatPrompt(opts: MkdnOpts): string {
   const text: string = opts.text;
   // [[wikitext]] names are cased after (recase); plain text is cased by the model
   const named: Case = (text === '[[wikitext]]') ? 'none' : opts.case;
-  const nameFrmt: string = `write each concept's name like '${applyCase('semantic tree', named)}'.`;
+  const nameFrmt: string = `write each concept's name like '${applyCase('knowledge tree', named)}'.`;
   const indent: string = opts.indent;
   const attrs: string = opts.attrs;
   // togglable formatting instructions
@@ -243,7 +243,7 @@ ${(attrs === 'yaml') ? 'followed by a "\n---\n",' : ''}
 followed by valid markdown for the semantic node,
 ${(attrs === 'yaml') ? 'followed by a "\n---\n"' : ''}
 followed by a "${SEPARATOR}",
-followed by valid markdown for the semantic tree that represents a subtree whose root is the given concept.
+followed by valid markdown for the knowledge tree that represents a subtree whose root is the given concept.
 
 Do not add any labels, just send back the results for each of the three parts in the order specified above. Do not forget the separators between each entity. And be careful to only apply the following formatting rules to the appropriate entity that they address.
 
@@ -266,9 +266,9 @@ Make sure to format the markdown for the features of the semantic node using:
 ${attrsFrmt}
 
 
-FORMAT::MARKDOWN::SEMANTIC TREE:
+FORMAT::MARKDOWN::KNOWLEDGE TREE:
 
-Make sure to format the markdown of the semantic tree using:
+Make sure to format the markdown of the knowledge tree using:
 - ${nameFrmt}
 - ${indent} for each level.
 ${wikiFrmt}
