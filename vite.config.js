@@ -18,7 +18,9 @@ export default defineConfig({
     }
   },
   test: {
-    include: ['test/unit/**/*.spec.ts']
+    include: ['test/unit/**/*.spec.ts'],
+    // logs the suite preamble once, before any test file runs
+    globalSetup: ['test/before.ts']
   },
   // to get 'gray-matter' working...
   // from: https://github.com/jonschlinkert/gray-matter/issues/143#issuecomment-1119218579
