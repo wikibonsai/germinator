@@ -9,10 +9,10 @@ export const URL_WIKIBONSAI_TREE : string = 'https://tree.wikibonsai.io';
 export const URL_TENDR_CLI       : string = 'https://www.npmjs.com/package/tendr-cli';
 export const URL_TEND            : string = 'https://tend.wikibonsai.io';
 // docs
-export const URL_DOCS_CITE       : string = 'https://github.com/wikibonsai/wikibonsai/tree/main/docs/CITE.md';
-export const URL_DOCS_DESIGN     : string = 'https://github.com/wikibonsai/wikibonsai/tree/main/docs/DESIGN.md';
-export const URL_DOCS_PHILOSOPHY : string = 'https://github.com/wikibonsai/wikibonsai/tree/main/docs/PHILOSOPHY.md';
-export const URL_DOCS_USE        : string = 'https://github.com/wikibonsai/wikibonsai/tree/main/docs/USE.md';
+export const URL_DOCS_CITE       : string = 'https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/CITE.md';
+export const URL_DOCS_DESIGN     : string = 'https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/DESIGN.md';
+export const URL_DOCS_PHILOSOPHY : string = 'https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/PHILOSOPHY.md';
+export const URL_DOCS_USE        : string = 'https://github.com/wikibonsai/wikibonsai/tree/main/_content/lore/USE.md';
 // repos
 export const URL_REPO_WIKIBONSAI : string = 'https://github.com/wikibonsai/wikibonsai';
 export const URL_REPO_GERMINATOR : string = 'https://github.com/wikibonsai/germinator';
