@@ -13,6 +13,14 @@
 		"type": "git",
 		"url": "https://github.com/wikibonsai/germinator"
 	},
+	"resolutions": {
+		"@wikibonsai/caml": "portal:../../base/caml",
+		"@wikibonsai/hue-styles": "portal:../../base/hue-styles",
+		"@wikibonsai/kernel-contract": "portal:../../base/kernel-contract",
+		"@wikibonsai/markgraphs": "portal:../../base/markgraphs",
+		"@wikibonsai/twine-utils": "portal:../../base/twine-utils",
+		"@wikibonsai/wikirefs": "portal:../../base/wikirefs"
+	},
 	"scripts": {
 		"clean": "del-cli .svelte-kit .netlify build",
 		"dev": "vite dev",
@@ -29,6 +37,7 @@
 		"doc": "doc",
 		"test:e2e": "playwright test"
 	},
+	"packageManager": "yarn@4.18.1",
 	"devDependencies": {
 		"@esbuild-plugins/node-globals-polyfill": "^0.2.3",
 		"@eslint/js": "^9.15.0",
@@ -39,11 +48,10 @@
 		"@sveltejs/kit": "^2.5.0",
 		"@sveltejs/vite-plugin-svelte": "^3.0.2",
 		"@types/node": "^22.0.0",
-		"@wikibonsai/soil-kit": "^0.0.0",
+		"@wikibonsai/soil-kit": "portal:../../base/soil-kit/ts",
 		"del-cli": "^5.0.0",
 		"eslint": "^9.15.0",
-		"eslint-plugin-svelte": "^2.46.0",
-		"globals": "^15.0.0",
+		"globals": "^14.0.0",
 		"gray-matter": "^4.0.3",
 		"html-to-image": "^1.11.11",
 		"svelte": "^4.2.10",
