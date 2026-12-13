@@ -15,7 +15,7 @@
 
 <!-- root first, the concept itself last -->
 <ol class="path" style="--tip: {look.core}">
-  {#each path as name, i}
+  {#each path as name, i (name)}
     <li class:tip={i === path.length - 1}>
       {#if i === path.length - 1}<span>{spoken(name)}</span>
       {:else}<button on:click={() => dispatch('grow', name)}>{spoken(name)}</button>{/if}
