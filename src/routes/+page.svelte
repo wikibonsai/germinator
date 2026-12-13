@@ -48,7 +48,7 @@
 </script>
 
 <header>
-  <Logo size={'small'} />
+  <Logo size="small" />
   <h1>Germinator</h1>
   <Prompt bind:this={prompt} bind:text={data.query}
           on:loading={(e) => loadingGerm = e.detail}
