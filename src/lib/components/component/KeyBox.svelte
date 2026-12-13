@@ -26,7 +26,7 @@
   {/key}
   <p>
     {saved ? 'Saved in this browser.' : 'Growing a new concept needs a key.'}
-    <a href={picked.keyUrl} target="_blank" rel="noreferrer">Get one from {picked.name}.</a>
+    <a href={picked.keyUrl} target="_blank" rel="external noreferrer">Get one from {picked.name}.</a>
     It is sent through this site's server to {picked.name} with each concept, so use one you can revoke.
   </p>
 </section>

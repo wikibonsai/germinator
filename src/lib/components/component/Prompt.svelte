@@ -3,10 +3,11 @@
   import type { EventDispatcher } from 'svelte';
   import { createEventDispatcher, onMount } from 'svelte';
   import { goto } from '$app/navigation';
+  import { resolve } from '$app/paths';
   import { spoken } from '@wikibonsai/markgraphs/markdown';
   import { READY } from '$lib/data/ready';
   import { modelOf, providerOf } from '$lib/llm/providers';
-  import { SEPARATOR_SHORT } from '$lib/util/const';
+  import { ROUTE_ROOT, SEPARATOR_SHORT } from '$lib/util/const';
   import { llm, mkdnFrmt, resetMkdnResult, resultMkdn, userConcept } from '$lib/util/store';
 
 
@@ -61,7 +62,7 @@
   // each entry its own address, so back and forward walk the concepts
   function visit(concept: string): void {
     if (new URL(location.href).searchParams.get('query') === concept) return;
-    goto(`?query=${encodeURIComponent(concept)}`, { keepFocus: true, noScroll: true })
+    goto(resolve(`${ROUTE_ROOT}?query=${encodeURIComponent(concept)}`), { keepFocus: true, noScroll: true })
       .catch((e: Error): void => { dispatch('failed', e.message); });
   }
 

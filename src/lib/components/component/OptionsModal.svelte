@@ -167,7 +167,7 @@
             {/key}
           </div>
           <p class="note">
-            <a href={picked.keyUrl} target="_blank" rel="noreferrer">Get a key from {picked.name}.</a>
+            <a href={picked.keyUrl} target="_blank" rel="external noreferrer">Get a key from {picked.name}.</a>
             It is kept in this browser and sent through this site's server to {picked.name} with each concept.
             Putting API keys in boxes is generally a bad idea: make one for this, and revoke it after.
           </p>

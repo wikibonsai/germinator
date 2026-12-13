@@ -1,7 +1,9 @@
+import type { Pathname } from '$app/types';
+
 // urls
 
 // local routes
-export const ROUTE_ROOT          : string = '/';////
+export const ROUTE_ROOT          : Pathname = '/';////
 // external urls
 // apps
 export const URL_WIKIBONSAI      : string = 'https://wikibonsai.io';

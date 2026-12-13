@@ -8,10 +8,10 @@
 
 <div class="social-bar-container">
   <div class="social-links">
-    <a href={URL_SOCIAL_GITHUB} class="social-link img-btn" aria-label="GitHub">
+    <a href={URL_SOCIAL_GITHUB} rel="external" class="social-link img-btn" aria-label="GitHub">
       <img src={logoGitHub} class="social-icon" alt="GitHub">
     </a>
-    <a href={URL_SOCIAL_X} class="social-link img-btn" aria-label="X">
+    <a href={URL_SOCIAL_X} rel="external" class="social-link img-btn" aria-label="X">
       <img src={logoX} class="social-icon" alt="X">
     </a>
   </div>

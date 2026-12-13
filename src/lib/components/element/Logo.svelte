@@ -20,7 +20,7 @@
 </script>
 
 <div class="logo-container">
-  <a href={logoUrl}>
+  <a href={logoUrl} rel="external">
     <img id="logo"
         src={logo}
         style={`width: ${dimensions.width}; height: ${dimensions.height};`}

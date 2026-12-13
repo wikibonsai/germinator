@@ -40,15 +40,15 @@
     <p class="modal-title">About</p>
     <div class="modal-body">
       <p>If you were to view a concept up close, it might look like this:</p>
-      <a class="modal-img" href={URL_TWT_NODE}>
+      <a class="modal-img" href={URL_TWT_NODE} rel="external">
         <img id="img-node" src={imgConceptNode} alt="guilford concept node diagram" />
       </a>
       <p>And if you took a step back, many concepts might look like this:</p>
-      <a class="modal-img" href={URL_TWT_WAY}>
+      <a class="modal-img" href={URL_TWT_WAY} rel="external">
         <img id="img-way" src={imgWikiBonsaiWay} alt="wikibonsai way meme" />
       </a>
-      <p>If you want to see a fuller knowledge bonsai you can see one <a href={URL_WIKIBONSAI_TREE}>here</a>.</p>
-      <p>If you want to work more with markdown, you can go <a href={URL_TEND}>here</a>.</p>
+      <p>If you want to see a fuller knowledge bonsai you can see one <a href={URL_WIKIBONSAI_TREE} rel="external">here</a>.</p>
+      <p>If you want to work more with markdown, you can go <a href={URL_TEND} rel="external">here</a>.</p>
     </div>
     <div class="modal-footer">
       <SocialBar />

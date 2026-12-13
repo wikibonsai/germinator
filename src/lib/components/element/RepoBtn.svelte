@@ -7,7 +7,7 @@
    class="util-btn"
    href={URL_REPO_GERMINATOR}
    target="_blank"
-   rel="noreferrer"
+   rel="external noreferrer"
    title="GitHub"
    aria-label="Germinator on GitHub">
   <GitHubIcon class="w-6 h-6" />
