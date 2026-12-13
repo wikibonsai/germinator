@@ -20,7 +20,7 @@
   </p>
   <KeyBox />
   <ul class="parts">
-    {#each PARTS as part}
+    {#each PARTS as part (part.name)}
       <li>
         <span class="name">{part.name}</span>
         <strong>{part.gives}</strong>

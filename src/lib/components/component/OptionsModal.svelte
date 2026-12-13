@@ -127,11 +127,11 @@
       </div>
       {#if activeTab === 'markdown'}
         <form class="dropdown-container">
-          {#each markdownFormats as format}
+          {#each markdownFormats as format (format.key)}
             <div class="dropdown-label">
               <span>{format.name}</span>
               <select id="{format.key}Select" bind:value={$mkdnFrmt[format.key]}>
-                {#each format.options as option}
+                {#each format.options as option (option.value)}
                   <option value={option.value}>{option.label || option.value}</option>
                 {/each}
               </select>
@@ -143,7 +143,7 @@
           <div class="dropdown-label">
             <span>Provider</span>
             <select id="providerSelect" bind:value={$llm.provider}>
-              {#each PROVIDERS as provider}
+              {#each PROVIDERS as provider (provider.id)}
                 <option value={provider.id}>{provider.name}</option>
               {/each}
             </select>
@@ -151,7 +151,7 @@
           <div class="dropdown-label">
             <span>Model</span>
             <select id="modelSelect" bind:value={$llm.models[picked.id]}>
-              {#each picked.models as model}
+              {#each picked.models as model (model.id)}
                 <option value={model.id}>{model.label}</option>
               {/each}
             </select>
