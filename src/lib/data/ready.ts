@@ -16,1297 +16,1297 @@ export const READY: Ready[] = [
   ready(
     'machine learning',
     '[[knowledge]] > [[science]] > [[computer science]] > [[artificial intelligence]] > [[machine learning]]',
-    `: title    :: Machine Learning
-: alias    :: [[ML]]
-: hypernym :: [[artificial intelligence]]
-: hyponym  ::
-             - [[supervised learning]]
-             - [[unsupervised learning]]
-             - [[self-supervised learning]]
-             - [[semi-supervised learning]]
-             - [[reinforcement learning]]
-             - [[deep learning]]
-: synonym  ::
-             - [[statistical learning]]
-             - [[predictive modeling]]
-             - [[pattern recognition]]
-             - [[data-driven learning]]
-: antonym  ::
-             - [[rule-based systems]]
-             - [[symbolic AI]]
-             - [[expert systems]]
-             - [[hand-coded programming]]
-: tldr     :: "Machine learning is the branch of artificial intelligence in which algorithms improve at a task by learning patterns from data rather than following explicitly written rules. It spans supervised, unsupervised, self-supervised and reinforcement learning, and deep neural networks are its dominant modern form."`,
-    `- [[machine learning]]
-  - [[learning paradigms]]
-    - [[supervised learning]]
-      - [[classification]]
-      - [[regression]]
-    - [[unsupervised learning]]
-      - [[clustering]]
-      - [[dimensionality reduction]]
-      - [[anomaly detection]]
-    - [[self-supervised learning]]
-      - [[contrastive learning]]
-      - [[masked modeling]]
-      - [[next token prediction]]
-    - [[semi-supervised learning]]
-    - [[reinforcement learning]]
-      - [[value-based methods]]
-      - [[policy gradient methods]]
-      - [[model-based reinforcement learning]]
-  - [[models and algorithms]]
-    - [[linear models]]
-      - [[linear regression]]
-      - [[logistic regression]]
-      - [[regularized regression]]
-    - [[tree-based models]]
-      - [[decision trees]]
-      - [[random forests]]
-      - [[gradient boosting]]
-    - [[kernel methods]]
-      - [[support vector machines]]
-      - [[gaussian processes]]
-    - [[probabilistic models]]
-      - [[naive bayes]]
-      - [[bayesian networks]]
-    - [[neural networks]]
-      - [[deep learning]]
-      - [[convolutional neural networks]]
-      - [[recurrent neural networks]]
-      - [[transformers]]
-    - [[ensemble methods]]
-      - [[bagging]]
-      - [[boosting]]
-  - [[data and features]]
-    - [[data collection]]
-    - [[data cleaning]]
-    - [[feature engineering]]
-      - [[feature selection]]
-      - [[feature scaling]]
-    - [[train validation test split]]
-  - [[training and optimization]]
-    - [[loss functions]]
-      - [[mean squared error]]
-      - [[cross-entropy loss]]
-    - [[gradient descent]]
-      - [[stochastic gradient descent]]
-      - [[Adam optimizer]]
-    - [[regularization]]
-      - [[L1 and L2 penalties]]
-      - [[dropout]]
-      - [[early stopping]]
-    - [[hyperparameter tuning]]
-      - [[grid search]]
-    - [[transfer learning]]
-      - [[pretraining]]
-      - [[fine-tuning]]
-  - [[evaluation]]
-    - [[generalization]]
-      - [[overfitting]]
-      - [[underfitting]]
-      - [[bias-variance tradeoff]]
-    - [[cross-validation]]
-    - [[classification metrics]]
-      - [[accuracy]]
-      - [[precision and recall]]
-      - [[F1 score]]
-      - [[ROC AUC]]
-    - [[regression metrics]]
-      - [[root mean squared error]]
-      - [[R squared]]
-  - [[theory]]
-    - [[statistical learning theory]]
-    - [[no free lunch theorem]]
-    - [[inductive bias]]
-    - [[scaling laws]]
-    - [[double descent]]
-  - [[deployment and practice]]
-    - [[MLOps]]
-    - [[model serving]]
-    - [[monitoring and drift]]
-    - [[interpretability]]
-    - [[fairness and bias]]
-    - [[privacy-preserving learning]]`,
+    ': title    :: Machine Learning\n'
+  + ': alias    :: [[ML]]\n'
+  + ': hypernym :: [[artificial intelligence]]\n'
+  + ': hyponym  ::\n'
+  + '             - [[supervised learning]]\n'
+  + '             - [[unsupervised learning]]\n'
+  + '             - [[self-supervised learning]]\n'
+  + '             - [[semi-supervised learning]]\n'
+  + '             - [[reinforcement learning]]\n'
+  + '             - [[deep learning]]\n'
+  + ': synonym  ::\n'
+  + '             - [[statistical learning]]\n'
+  + '             - [[predictive modeling]]\n'
+  + '             - [[pattern recognition]]\n'
+  + '             - [[data-driven learning]]\n'
+  + ': antonym  ::\n'
+  + '             - [[rule-based systems]]\n'
+  + '             - [[symbolic AI]]\n'
+  + '             - [[expert systems]]\n'
+  + '             - [[hand-coded programming]]\n'
+  + ': tldr     :: "Machine learning is the branch of artificial intelligence in which algorithms improve at a task by learning patterns from data rather than following explicitly written rules. It spans supervised, unsupervised, self-supervised and reinforcement learning, and deep neural networks are its dominant modern form."',
+    '- [[machine learning]]\n'
+  + '  - [[learning paradigms]]\n'
+  + '    - [[supervised learning]]\n'
+  + '      - [[classification]]\n'
+  + '      - [[regression]]\n'
+  + '    - [[unsupervised learning]]\n'
+  + '      - [[clustering]]\n'
+  + '      - [[dimensionality reduction]]\n'
+  + '      - [[anomaly detection]]\n'
+  + '    - [[self-supervised learning]]\n'
+  + '      - [[contrastive learning]]\n'
+  + '      - [[masked modeling]]\n'
+  + '      - [[next token prediction]]\n'
+  + '    - [[semi-supervised learning]]\n'
+  + '    - [[reinforcement learning]]\n'
+  + '      - [[value-based methods]]\n'
+  + '      - [[policy gradient methods]]\n'
+  + '      - [[model-based reinforcement learning]]\n'
+  + '  - [[models and algorithms]]\n'
+  + '    - [[linear models]]\n'
+  + '      - [[linear regression]]\n'
+  + '      - [[logistic regression]]\n'
+  + '      - [[regularized regression]]\n'
+  + '    - [[tree-based models]]\n'
+  + '      - [[decision trees]]\n'
+  + '      - [[random forests]]\n'
+  + '      - [[gradient boosting]]\n'
+  + '    - [[kernel methods]]\n'
+  + '      - [[support vector machines]]\n'
+  + '      - [[gaussian processes]]\n'
+  + '    - [[probabilistic models]]\n'
+  + '      - [[naive bayes]]\n'
+  + '      - [[bayesian networks]]\n'
+  + '    - [[neural networks]]\n'
+  + '      - [[deep learning]]\n'
+  + '      - [[convolutional neural networks]]\n'
+  + '      - [[recurrent neural networks]]\n'
+  + '      - [[transformers]]\n'
+  + '    - [[ensemble methods]]\n'
+  + '      - [[bagging]]\n'
+  + '      - [[boosting]]\n'
+  + '  - [[data and features]]\n'
+  + '    - [[data collection]]\n'
+  + '    - [[data cleaning]]\n'
+  + '    - [[feature engineering]]\n'
+  + '      - [[feature selection]]\n'
+  + '      - [[feature scaling]]\n'
+  + '    - [[train validation test split]]\n'
+  + '  - [[training and optimization]]\n'
+  + '    - [[loss functions]]\n'
+  + '      - [[mean squared error]]\n'
+  + '      - [[cross-entropy loss]]\n'
+  + '    - [[gradient descent]]\n'
+  + '      - [[stochastic gradient descent]]\n'
+  + '      - [[Adam optimizer]]\n'
+  + '    - [[regularization]]\n'
+  + '      - [[L1 and L2 penalties]]\n'
+  + '      - [[dropout]]\n'
+  + '      - [[early stopping]]\n'
+  + '    - [[hyperparameter tuning]]\n'
+  + '      - [[grid search]]\n'
+  + '    - [[transfer learning]]\n'
+  + '      - [[pretraining]]\n'
+  + '      - [[fine-tuning]]\n'
+  + '  - [[evaluation]]\n'
+  + '    - [[generalization]]\n'
+  + '      - [[overfitting]]\n'
+  + '      - [[underfitting]]\n'
+  + '      - [[bias-variance tradeoff]]\n'
+  + '    - [[cross-validation]]\n'
+  + '    - [[classification metrics]]\n'
+  + '      - [[accuracy]]\n'
+  + '      - [[precision and recall]]\n'
+  + '      - [[F1 score]]\n'
+  + '      - [[ROC AUC]]\n'
+  + '    - [[regression metrics]]\n'
+  + '      - [[root mean squared error]]\n'
+  + '      - [[R squared]]\n'
+  + '  - [[theory]]\n'
+  + '    - [[statistical learning theory]]\n'
+  + '    - [[no free lunch theorem]]\n'
+  + '    - [[inductive bias]]\n'
+  + '    - [[scaling laws]]\n'
+  + '    - [[double descent]]\n'
+  + '  - [[deployment and practice]]\n'
+  + '    - [[MLOps]]\n'
+  + '    - [[model serving]]\n'
+  + '    - [[monitoring and drift]]\n'
+  + '    - [[interpretability]]\n'
+  + '    - [[fairness and bias]]\n'
+  + '    - [[privacy-preserving learning]]',
   ),
   ready(
     'neural network',
     '[[knowledge]] > [[science]] > [[computer science]] > [[artificial intelligence]] > [[machine learning]] > [[neural network]]',
-    `: title    :: Neural Network
-: alias    ::
-             - [[ANN]]
-             - [[artificial neural network]]
-             - [[neural net]]
-: hypernym :: [[machine learning]]
-: hyponym  ::
-             - [[perceptron]]
-             - [[multilayer perceptron]]
-             - [[convolutional neural network]]
-             - [[recurrent neural network]]
-             - [[transformer]]
-             - [[autoencoder]]
-             - [[graph neural network]]
-: synonym  ::
-             - [[connectionist model]]
-             - [[parallel distributed processing]]
-             - [[deep learning model]]
-             - [[differentiable model]]
-: antonym  ::
-             - [[symbolic AI]]
-             - [[decision tree]]
-             - [[linear model]]
-             - [[rule-based system]]
-             - [[biological neural network]]
-: tldr     :: "A neural network is a machine learning model made of layers of simple units that compute weighted sums followed by nonlinear activations, trained by adjusting the weights with gradient descent and backpropagation. Deep networks with many layers are the basis of modern deep learning, including convolutional networks and transformers."`,
-    `- [[neural network]]
-  - [[building blocks]]
-    - [[artificial neuron]]
-      - [[weights]]
-      - [[bias term]]
-      - [[weighted sum]]
-    - [[activation functions]]
-      - [[sigmoid]]
-      - [[tanh]]
-      - [[ReLU]]
-      - [[GELU]]
-      - [[softmax]]
-    - [[layers]]
-      - [[input layer]]
-      - [[hidden layers]]
-      - [[output layer]]
-      - [[dense layer]]
-    - [[parameters]]
-    - [[hyperparameters]]
-  - [[architectures]]
-    - [[perceptron]]
-    - [[multilayer perceptron]]
-    - [[convolutional neural network]]
-      - [[convolution]]
-      - [[pooling]]
-      - [[ResNet]]
-    - [[recurrent neural network]]
-      - [[LSTM]]
-      - [[GRU]]
-    - [[transformer]]
-      - [[self-attention]]
-      - [[positional encoding]]
-    - [[autoencoder]]
-      - [[variational autoencoder]]
-    - [[generative adversarial network]]
-    - [[graph neural network]]
-    - [[diffusion model]]
-    - [[mixture of experts]]
-    - [[state space model]]
-  - [[training]]
-    - [[forward propagation]]
-    - [[loss function]]
-      - [[mean squared error]]
-      - [[cross-entropy]]
-    - [[backpropagation]]
-      - [[chain rule]]
-      - [[automatic differentiation]]
-      - [[computational graph]]
-    - [[gradient descent]]
-      - [[stochastic gradient descent]]
-      - [[momentum]]
-      - [[Adam]]
-      - [[learning rate schedule]]
-    - [[weight initialization]]
-      - [[Xavier initialization]]
-      - [[He initialization]]
-    - [[batching]]
-      - [[mini-batch]]
-      - [[epoch]]
-  - [[regularization and generalization]]
-    - [[overfitting]]
-    - [[dropout]]
-    - [[weight decay]]
-    - [[batch normalization]]
-    - [[layer normalization]]
-    - [[early stopping]]
-    - [[data augmentation]]
-  - [[training challenges]]
-    - [[vanishing gradients]]
-    - [[exploding gradients]]
-    - [[gradient clipping]]
-    - [[residual connections]]
-    - [[local minima and saddle points]]
-    - [[catastrophic forgetting]]
-  - [[theory]]
-    - [[universal approximation theorem]]
-    - [[depth versus width]]
-    - [[loss landscape]]
-    - [[lottery ticket hypothesis]]
-    - [[neural scaling laws]]
-    - [[double descent]]
-  - [[hardware and software]]
-    - [[GPU]]
-    - [[TPU]]
-    - [[PyTorch]]
-    - [[JAX]]
-    - [[mixed precision training]]
-    - [[distributed training]]
-  - [[history]]
-    - [[McCulloch Pitts neuron]]
-    - [[connectionism]]
-    - [[AI winter]]
-    - [[AlexNet]]
-    - [[deep learning era]]`,
+    ': title    :: Neural Network\n'
+  + ': alias    ::\n'
+  + '             - [[ANN]]\n'
+  + '             - [[artificial neural network]]\n'
+  + '             - [[neural net]]\n'
+  + ': hypernym :: [[machine learning]]\n'
+  + ': hyponym  ::\n'
+  + '             - [[perceptron]]\n'
+  + '             - [[multilayer perceptron]]\n'
+  + '             - [[convolutional neural network]]\n'
+  + '             - [[recurrent neural network]]\n'
+  + '             - [[transformer]]\n'
+  + '             - [[autoencoder]]\n'
+  + '             - [[graph neural network]]\n'
+  + ': synonym  ::\n'
+  + '             - [[connectionist model]]\n'
+  + '             - [[parallel distributed processing]]\n'
+  + '             - [[deep learning model]]\n'
+  + '             - [[differentiable model]]\n'
+  + ': antonym  ::\n'
+  + '             - [[symbolic AI]]\n'
+  + '             - [[decision tree]]\n'
+  + '             - [[linear model]]\n'
+  + '             - [[rule-based system]]\n'
+  + '             - [[biological neural network]]\n'
+  + ': tldr     :: "A neural network is a machine learning model made of layers of simple units that compute weighted sums followed by nonlinear activations, trained by adjusting the weights with gradient descent and backpropagation. Deep networks with many layers are the basis of modern deep learning, including convolutional networks and transformers."',
+    '- [[neural network]]\n'
+  + '  - [[building blocks]]\n'
+  + '    - [[artificial neuron]]\n'
+  + '      - [[weights]]\n'
+  + '      - [[bias term]]\n'
+  + '      - [[weighted sum]]\n'
+  + '    - [[activation functions]]\n'
+  + '      - [[sigmoid]]\n'
+  + '      - [[tanh]]\n'
+  + '      - [[ReLU]]\n'
+  + '      - [[GELU]]\n'
+  + '      - [[softmax]]\n'
+  + '    - [[layers]]\n'
+  + '      - [[input layer]]\n'
+  + '      - [[hidden layers]]\n'
+  + '      - [[output layer]]\n'
+  + '      - [[dense layer]]\n'
+  + '    - [[parameters]]\n'
+  + '    - [[hyperparameters]]\n'
+  + '  - [[architectures]]\n'
+  + '    - [[perceptron]]\n'
+  + '    - [[multilayer perceptron]]\n'
+  + '    - [[convolutional neural network]]\n'
+  + '      - [[convolution]]\n'
+  + '      - [[pooling]]\n'
+  + '      - [[ResNet]]\n'
+  + '    - [[recurrent neural network]]\n'
+  + '      - [[LSTM]]\n'
+  + '      - [[GRU]]\n'
+  + '    - [[transformer]]\n'
+  + '      - [[self-attention]]\n'
+  + '      - [[positional encoding]]\n'
+  + '    - [[autoencoder]]\n'
+  + '      - [[variational autoencoder]]\n'
+  + '    - [[generative adversarial network]]\n'
+  + '    - [[graph neural network]]\n'
+  + '    - [[diffusion model]]\n'
+  + '    - [[mixture of experts]]\n'
+  + '    - [[state space model]]\n'
+  + '  - [[training]]\n'
+  + '    - [[forward propagation]]\n'
+  + '    - [[loss function]]\n'
+  + '      - [[mean squared error]]\n'
+  + '      - [[cross-entropy]]\n'
+  + '    - [[backpropagation]]\n'
+  + '      - [[chain rule]]\n'
+  + '      - [[automatic differentiation]]\n'
+  + '      - [[computational graph]]\n'
+  + '    - [[gradient descent]]\n'
+  + '      - [[stochastic gradient descent]]\n'
+  + '      - [[momentum]]\n'
+  + '      - [[Adam]]\n'
+  + '      - [[learning rate schedule]]\n'
+  + '    - [[weight initialization]]\n'
+  + '      - [[Xavier initialization]]\n'
+  + '      - [[He initialization]]\n'
+  + '    - [[batching]]\n'
+  + '      - [[mini-batch]]\n'
+  + '      - [[epoch]]\n'
+  + '  - [[regularization and generalization]]\n'
+  + '    - [[overfitting]]\n'
+  + '    - [[dropout]]\n'
+  + '    - [[weight decay]]\n'
+  + '    - [[batch normalization]]\n'
+  + '    - [[layer normalization]]\n'
+  + '    - [[early stopping]]\n'
+  + '    - [[data augmentation]]\n'
+  + '  - [[training challenges]]\n'
+  + '    - [[vanishing gradients]]\n'
+  + '    - [[exploding gradients]]\n'
+  + '    - [[gradient clipping]]\n'
+  + '    - [[residual connections]]\n'
+  + '    - [[local minima and saddle points]]\n'
+  + '    - [[catastrophic forgetting]]\n'
+  + '  - [[theory]]\n'
+  + '    - [[universal approximation theorem]]\n'
+  + '    - [[depth versus width]]\n'
+  + '    - [[loss landscape]]\n'
+  + '    - [[lottery ticket hypothesis]]\n'
+  + '    - [[neural scaling laws]]\n'
+  + '    - [[double descent]]\n'
+  + '  - [[hardware and software]]\n'
+  + '    - [[GPU]]\n'
+  + '    - [[TPU]]\n'
+  + '    - [[PyTorch]]\n'
+  + '    - [[JAX]]\n'
+  + '    - [[mixed precision training]]\n'
+  + '    - [[distributed training]]\n'
+  + '  - [[history]]\n'
+  + '    - [[McCulloch Pitts neuron]]\n'
+  + '    - [[connectionism]]\n'
+  + '    - [[AI winter]]\n'
+  + '    - [[AlexNet]]\n'
+  + '    - [[deep learning era]]',
   ),
   ready(
     'transformer (machine learning)',
     '[[knowledge]] > [[science]] > [[computer science]] > [[artificial intelligence]] > [[machine learning]] > [[deep learning]] > [[neural network architectures]] > [[transformer (machine learning)]]',
-    `: title    :: Transformer
-: alias    ::
-             - [[transformer architecture]]
-             - [[transformer model]]
-             - [[attention-based model]]
-: hypernym :: [[neural network architectures]]
-: hyponym  ::
-             - [[encoder-only transformer]]
-             - [[decoder-only transformer]]
-             - [[encoder-decoder transformer]]
-             - [[vision transformer]]
-             - [[mixture of experts transformer]]
-             - [[diffusion transformer]]
-: synonym  ::
-             - [[attention model]]
-             - [[self-attention network]]
-             - [[sequence model]]
-: antonym  ::
-             - [[recurrent neural network]]
-             - [[convolutional neural network]]
-             - [[state space model]]
-             - [[n-gram model]]
-: tldr     :: "The transformer is a neural network architecture, introduced in 2017, that processes sequences in parallel using self-attention to let every position weigh every other position. It is the foundation of large language models and most modern vision, speech and multimodal systems."`,
-    `- [[transformer (machine learning)]]
-  - [[origins]]
-    - [[attention is all you need]]
-    - [[sequence to sequence models]]
-    - [[recurrent neural networks]]
-    - [[Bahdanau attention]]
-  - [[attention mechanism]]
-    - [[self-attention]]
-      - [[queries keys and values]]
-      - [[scaled dot-product attention]]
-      - [[attention weights]]
-      - [[softmax]]
-    - [[multi-head attention]]
-    - [[cross-attention]]
-    - [[causal masking]]
-    - [[efficient attention]]
-      - [[flash attention]]
-      - [[sparse attention]]
-      - [[linear attention]]
-      - [[grouped query attention]]
-      - [[multi-head latent attention]]
-      - [[sliding window attention]]
-  - [[architecture components]]
-    - [[token embeddings]]
-    - [[positional encoding]]
-      - [[sinusoidal encoding]]
-      - [[learned positional embeddings]]
-      - [[rotary position embedding]]
-      - [[ALiBi]]
-    - [[feed-forward network]]
-      - [[GELU]]
-      - [[SwiGLU]]
-    - [[residual connections]]
-    - [[layer normalization]]
-      - [[pre-norm]]
-      - [[RMSNorm]]
-    - [[transformer block]]
-    - [[output head]]
-    - [[key-value cache]]
-  - [[architecture variants]]
-    - [[encoder-only]]
-      - [[BERT]]
-      - [[RoBERTa]]
-    - [[decoder-only]]
-      - [[GPT]]
-      - [[Llama]]
-      - [[Claude]]
-    - [[encoder-decoder]]
-      - [[T5]]
-      - [[BART]]
-    - [[vision transformer]]
-    - [[mixture of experts]]
-    - [[multimodal transformers]]
-    - [[diffusion transformer]]
-  - [[training]]
-    - [[pretraining objectives]]
-      - [[next token prediction]]
-      - [[masked language modeling]]
-      - [[span corruption]]
-    - [[teacher forcing]]
-    - [[optimization]]
-      - [[AdamW]]
-      - [[learning rate warmup]]
-      - [[gradient clipping]]
-    - [[scaling laws]]
-    - [[fine-tuning]]
-    - [[distributed training]]
-      - [[data parallelism]]
-      - [[tensor parallelism]]
-      - [[pipeline parallelism]]
-  - [[inference]]
-    - [[autoregressive decoding]]
-    - [[decoding strategies]]
-      - [[greedy decoding]]
-      - [[beam search]]
-      - [[nucleus sampling]]
-      - [[temperature]]
-    - [[speculative decoding]]
-    - [[quantization]]
-    - [[context length]]
-  - [[properties and analysis]]
-    - [[parallelism]]
-    - [[quadratic complexity]]
-    - [[in-context learning]]
-    - [[induction heads]]
-    - [[mechanistic interpretability]]
-    - [[attention sinks]]
-  - [[alternatives]]
-    - [[state space models]]
-    - [[Mamba]]
-    - [[RWKV]]
-    - [[hybrid architectures]]`,
+    ': title    :: Transformer\n'
+  + ': alias    ::\n'
+  + '             - [[transformer architecture]]\n'
+  + '             - [[transformer model]]\n'
+  + '             - [[attention-based model]]\n'
+  + ': hypernym :: [[neural network architectures]]\n'
+  + ': hyponym  ::\n'
+  + '             - [[encoder-only transformer]]\n'
+  + '             - [[decoder-only transformer]]\n'
+  + '             - [[encoder-decoder transformer]]\n'
+  + '             - [[vision transformer]]\n'
+  + '             - [[mixture of experts transformer]]\n'
+  + '             - [[diffusion transformer]]\n'
+  + ': synonym  ::\n'
+  + '             - [[attention model]]\n'
+  + '             - [[self-attention network]]\n'
+  + '             - [[sequence model]]\n'
+  + ': antonym  ::\n'
+  + '             - [[recurrent neural network]]\n'
+  + '             - [[convolutional neural network]]\n'
+  + '             - [[state space model]]\n'
+  + '             - [[n-gram model]]\n'
+  + ': tldr     :: "The transformer is a neural network architecture, introduced in 2017, that processes sequences in parallel using self-attention to let every position weigh every other position. It is the foundation of large language models and most modern vision, speech and multimodal systems."',
+    '- [[transformer (machine learning)]]\n'
+  + '  - [[origins]]\n'
+  + '    - [[attention is all you need]]\n'
+  + '    - [[sequence to sequence models]]\n'
+  + '    - [[recurrent neural networks]]\n'
+  + '    - [[Bahdanau attention]]\n'
+  + '  - [[attention mechanism]]\n'
+  + '    - [[self-attention]]\n'
+  + '      - [[queries keys and values]]\n'
+  + '      - [[scaled dot-product attention]]\n'
+  + '      - [[attention weights]]\n'
+  + '      - [[softmax]]\n'
+  + '    - [[multi-head attention]]\n'
+  + '    - [[cross-attention]]\n'
+  + '    - [[causal masking]]\n'
+  + '    - [[efficient attention]]\n'
+  + '      - [[flash attention]]\n'
+  + '      - [[sparse attention]]\n'
+  + '      - [[linear attention]]\n'
+  + '      - [[grouped query attention]]\n'
+  + '      - [[multi-head latent attention]]\n'
+  + '      - [[sliding window attention]]\n'
+  + '  - [[architecture components]]\n'
+  + '    - [[token embeddings]]\n'
+  + '    - [[positional encoding]]\n'
+  + '      - [[sinusoidal encoding]]\n'
+  + '      - [[learned positional embeddings]]\n'
+  + '      - [[rotary position embedding]]\n'
+  + '      - [[ALiBi]]\n'
+  + '    - [[feed-forward network]]\n'
+  + '      - [[GELU]]\n'
+  + '      - [[SwiGLU]]\n'
+  + '    - [[residual connections]]\n'
+  + '    - [[layer normalization]]\n'
+  + '      - [[pre-norm]]\n'
+  + '      - [[RMSNorm]]\n'
+  + '    - [[transformer block]]\n'
+  + '    - [[output head]]\n'
+  + '    - [[key-value cache]]\n'
+  + '  - [[architecture variants]]\n'
+  + '    - [[encoder-only]]\n'
+  + '      - [[BERT]]\n'
+  + '      - [[RoBERTa]]\n'
+  + '    - [[decoder-only]]\n'
+  + '      - [[GPT]]\n'
+  + '      - [[Llama]]\n'
+  + '      - [[Claude]]\n'
+  + '    - [[encoder-decoder]]\n'
+  + '      - [[T5]]\n'
+  + '      - [[BART]]\n'
+  + '    - [[vision transformer]]\n'
+  + '    - [[mixture of experts]]\n'
+  + '    - [[multimodal transformers]]\n'
+  + '    - [[diffusion transformer]]\n'
+  + '  - [[training]]\n'
+  + '    - [[pretraining objectives]]\n'
+  + '      - [[next token prediction]]\n'
+  + '      - [[masked language modeling]]\n'
+  + '      - [[span corruption]]\n'
+  + '    - [[teacher forcing]]\n'
+  + '    - [[optimization]]\n'
+  + '      - [[AdamW]]\n'
+  + '      - [[learning rate warmup]]\n'
+  + '      - [[gradient clipping]]\n'
+  + '    - [[scaling laws]]\n'
+  + '    - [[fine-tuning]]\n'
+  + '    - [[distributed training]]\n'
+  + '      - [[data parallelism]]\n'
+  + '      - [[tensor parallelism]]\n'
+  + '      - [[pipeline parallelism]]\n'
+  + '  - [[inference]]\n'
+  + '    - [[autoregressive decoding]]\n'
+  + '    - [[decoding strategies]]\n'
+  + '      - [[greedy decoding]]\n'
+  + '      - [[beam search]]\n'
+  + '      - [[nucleus sampling]]\n'
+  + '      - [[temperature]]\n'
+  + '    - [[speculative decoding]]\n'
+  + '    - [[quantization]]\n'
+  + '    - [[context length]]\n'
+  + '  - [[properties and analysis]]\n'
+  + '    - [[parallelism]]\n'
+  + '    - [[quadratic complexity]]\n'
+  + '    - [[in-context learning]]\n'
+  + '    - [[induction heads]]\n'
+  + '    - [[mechanistic interpretability]]\n'
+  + '    - [[attention sinks]]\n'
+  + '  - [[alternatives]]\n'
+  + '    - [[state space models]]\n'
+  + '    - [[Mamba]]\n'
+  + '    - [[RWKV]]\n'
+  + '    - [[hybrid architectures]]',
   ),
   ready(
     'large language model',
     '[[knowledge]] > [[science]] > [[computer science]] > [[artificial intelligence]] > [[machine learning]] > [[deep learning]] > [[language model]] > [[large language model]]',
-    `: title    :: Large Language Model
-: alias    ::
-             - [[LLM]]
-             - [[foundation model]]
-             - [[frontier model]]
-: hypernym :: [[language model]]
-: hyponym  ::
-             - [[base model]]
-             - [[instruction-tuned model]]
-             - [[chat model]]
-             - [[reasoning model]]
-             - [[multimodal model]]
-             - [[mixture of experts model]]
-             - [[small language model]]
-: synonym  ::
-             - [[generative language model]]
-             - [[neural language model]]
-             - [[transformer language model]]
-             - [[generative pretrained transformer]]
-: antonym  ::
-             - [[n-gram model]]
-             - [[rule-based NLP]]
-             - [[small language model]]
-             - [[symbolic AI]]
-             - [[narrow AI]]
-: tldr     :: "A large language model is a transformer neural network with billions of parameters, pretrained on vast text corpora to predict the next token and then post-trained to follow instructions and converse. LLMs such as GPT, Claude, Gemini and Llama can write, reason, code and use tools, and they power most current AI assistants and agents."`,
-    `- [[large language model]]
-  - [[foundations]]
-    - [[language modeling]]
-      - [[next token prediction]]
-      - [[probability distribution over tokens]]
-      - [[perplexity]]
-    - [[transformer architecture]]
-      - [[self-attention]]
-      - [[decoder-only]]
-      - [[mixture of experts]]
-    - [[tokenization]]
-      - [[byte pair encoding]]
-      - [[vocabulary]]
-    - [[embeddings]]
-    - [[scaling laws]]
-      - [[Chinchilla scaling]]
-  - [[training pipeline]]
-    - [[pretraining]]
-      - [[web scale corpora]]
-      - [[data curation]]
-      - [[deduplication]]
-      - [[synthetic data]]
-    - [[post-training]]
-      - [[supervised fine-tuning]]
-      - [[reinforcement learning from human feedback]]
-      - [[direct preference optimization]]
-      - [[constitutional AI]]
-      - [[reinforcement learning with verifiable rewards]]
-    - [[parameter-efficient fine-tuning]]
-      - [[LoRA]]
-    - [[distillation]]
-  - [[capabilities]]
-    - [[in-context learning]]
-      - [[zero-shot]]
-      - [[few-shot]]
-    - [[instruction following]]
-    - [[reasoning]]
-      - [[chain of thought]]
-      - [[extended thinking]]
-      - [[test-time compute]]
-    - [[code generation]]
-    - [[tool use]]
-    - [[multimodality]]
-      - [[vision language models]]
-      - [[speech and audio]]
-  - [[inference and deployment]]
-    - [[decoding]]
-      - [[sampling]]
-      - [[temperature]]
-      - [[top-p]]
-    - [[context window]]
-    - [[KV cache]]
-    - [[quantization]]
-    - [[speculative decoding]]
-    - [[serving]]
-      - [[batching]]
-      - [[inference APIs]]
-  - [[using LLMs]]
-    - [[prompt engineering]]
-      - [[system prompt]]
-      - [[few-shot prompting]]
-    - [[retrieval augmented generation]]
-    - [[agents]]
-      - [[function calling]]
-      - [[Model Context Protocol]]
-  - [[limitations and risks]]
-    - [[hallucination]]
-    - [[bias]]
-    - [[knowledge cutoff]]
-    - [[prompt injection]]
-    - [[jailbreaking]]
-    - [[memorization and privacy]]
-  - [[evaluation]]
-    - [[benchmarks]]
-      - [[MMLU]]
-      - [[HumanEval]]
-      - [[GPQA]]
-      - [[SWE-bench]]
-    - [[human preference evaluation]]
-      - [[Chatbot Arena]]
-    - [[LLM as a judge]]
-    - [[red teaming]]
-  - [[alignment and safety]]
-    - [[AI alignment]]
-    - [[interpretability]]
-    - [[responsible scaling policies]]
-  - [[notable models]]
-    - [[GPT series]]
-    - [[Claude]]
-    - [[Gemini]]
-    - [[Llama]]
-    - [[DeepSeek]]`,
+    ': title    :: Large Language Model\n'
+  + ': alias    ::\n'
+  + '             - [[LLM]]\n'
+  + '             - [[foundation model]]\n'
+  + '             - [[frontier model]]\n'
+  + ': hypernym :: [[language model]]\n'
+  + ': hyponym  ::\n'
+  + '             - [[base model]]\n'
+  + '             - [[instruction-tuned model]]\n'
+  + '             - [[chat model]]\n'
+  + '             - [[reasoning model]]\n'
+  + '             - [[multimodal model]]\n'
+  + '             - [[mixture of experts model]]\n'
+  + '             - [[small language model]]\n'
+  + ': synonym  ::\n'
+  + '             - [[generative language model]]\n'
+  + '             - [[neural language model]]\n'
+  + '             - [[transformer language model]]\n'
+  + '             - [[generative pretrained transformer]]\n'
+  + ': antonym  ::\n'
+  + '             - [[n-gram model]]\n'
+  + '             - [[rule-based NLP]]\n'
+  + '             - [[small language model]]\n'
+  + '             - [[symbolic AI]]\n'
+  + '             - [[narrow AI]]\n'
+  + ': tldr     :: "A large language model is a transformer neural network with billions of parameters, pretrained on vast text corpora to predict the next token and then post-trained to follow instructions and converse. LLMs such as GPT, Claude, Gemini and Llama can write, reason, code and use tools, and they power most current AI assistants and agents."',
+    '- [[large language model]]\n'
+  + '  - [[foundations]]\n'
+  + '    - [[language modeling]]\n'
+  + '      - [[next token prediction]]\n'
+  + '      - [[probability distribution over tokens]]\n'
+  + '      - [[perplexity]]\n'
+  + '    - [[transformer architecture]]\n'
+  + '      - [[self-attention]]\n'
+  + '      - [[decoder-only]]\n'
+  + '      - [[mixture of experts]]\n'
+  + '    - [[tokenization]]\n'
+  + '      - [[byte pair encoding]]\n'
+  + '      - [[vocabulary]]\n'
+  + '    - [[embeddings]]\n'
+  + '    - [[scaling laws]]\n'
+  + '      - [[Chinchilla scaling]]\n'
+  + '  - [[training pipeline]]\n'
+  + '    - [[pretraining]]\n'
+  + '      - [[web scale corpora]]\n'
+  + '      - [[data curation]]\n'
+  + '      - [[deduplication]]\n'
+  + '      - [[synthetic data]]\n'
+  + '    - [[post-training]]\n'
+  + '      - [[supervised fine-tuning]]\n'
+  + '      - [[reinforcement learning from human feedback]]\n'
+  + '      - [[direct preference optimization]]\n'
+  + '      - [[constitutional AI]]\n'
+  + '      - [[reinforcement learning with verifiable rewards]]\n'
+  + '    - [[parameter-efficient fine-tuning]]\n'
+  + '      - [[LoRA]]\n'
+  + '    - [[distillation]]\n'
+  + '  - [[capabilities]]\n'
+  + '    - [[in-context learning]]\n'
+  + '      - [[zero-shot]]\n'
+  + '      - [[few-shot]]\n'
+  + '    - [[instruction following]]\n'
+  + '    - [[reasoning]]\n'
+  + '      - [[chain of thought]]\n'
+  + '      - [[extended thinking]]\n'
+  + '      - [[test-time compute]]\n'
+  + '    - [[code generation]]\n'
+  + '    - [[tool use]]\n'
+  + '    - [[multimodality]]\n'
+  + '      - [[vision language models]]\n'
+  + '      - [[speech and audio]]\n'
+  + '  - [[inference and deployment]]\n'
+  + '    - [[decoding]]\n'
+  + '      - [[sampling]]\n'
+  + '      - [[temperature]]\n'
+  + '      - [[top-p]]\n'
+  + '    - [[context window]]\n'
+  + '    - [[KV cache]]\n'
+  + '    - [[quantization]]\n'
+  + '    - [[speculative decoding]]\n'
+  + '    - [[serving]]\n'
+  + '      - [[batching]]\n'
+  + '      - [[inference APIs]]\n'
+  + '  - [[using LLMs]]\n'
+  + '    - [[prompt engineering]]\n'
+  + '      - [[system prompt]]\n'
+  + '      - [[few-shot prompting]]\n'
+  + '    - [[retrieval augmented generation]]\n'
+  + '    - [[agents]]\n'
+  + '      - [[function calling]]\n'
+  + '      - [[Model Context Protocol]]\n'
+  + '  - [[limitations and risks]]\n'
+  + '    - [[hallucination]]\n'
+  + '    - [[bias]]\n'
+  + '    - [[knowledge cutoff]]\n'
+  + '    - [[prompt injection]]\n'
+  + '    - [[jailbreaking]]\n'
+  + '    - [[memorization and privacy]]\n'
+  + '  - [[evaluation]]\n'
+  + '    - [[benchmarks]]\n'
+  + '      - [[MMLU]]\n'
+  + '      - [[HumanEval]]\n'
+  + '      - [[GPQA]]\n'
+  + '      - [[SWE-bench]]\n'
+  + '    - [[human preference evaluation]]\n'
+  + '      - [[Chatbot Arena]]\n'
+  + '    - [[LLM as a judge]]\n'
+  + '    - [[red teaming]]\n'
+  + '  - [[alignment and safety]]\n'
+  + '    - [[AI alignment]]\n'
+  + '    - [[interpretability]]\n'
+  + '    - [[responsible scaling policies]]\n'
+  + '  - [[notable models]]\n'
+  + '    - [[GPT series]]\n'
+  + '    - [[Claude]]\n'
+  + '    - [[Gemini]]\n'
+  + '    - [[Llama]]\n'
+  + '    - [[DeepSeek]]',
   ),
   ready(
     'token (language model)',
     '[[knowledge]] > [[science]] > [[computer science]] > [[artificial intelligence]] > [[natural language processing]] > [[text representation]] > [[tokenization]] > [[token (language model)]]',
-    `: title    :: Token
-: alias    ::
-             - [[subword unit]]
-             - [[text token]]
-             - [[language model token]]
-: hypernym :: [[tokenization]]
-: hyponym  ::
-             - [[word token]]
-             - [[subword token]]
-             - [[character token]]
-             - [[byte token]]
-             - [[special token]]
-             - [[image token]]
-             - [[audio token]]
-: synonym  ::
-             - [[lexical unit]]
-             - [[subword]]
-             - [[text unit]]
-             - [[vocabulary item]]
-: antonym  ::
-             - [[character]]
-             - [[word]]
-             - [[sentence]]
-             - [[raw bytes]]
-             - [[continuous embedding]]
-: tldr     :: "A token is the basic unit of text a language model reads and writes, usually a word or a fragment of a word produced by a tokenizer such as byte pair encoding and mapped to an integer ID. Context windows, pricing and generation speed are all measured in tokens."`,
-    `- [[token (language model)]]
-  - [[token types]]
-    - [[word tokens]]
-    - [[subword tokens]]
-    - [[character tokens]]
-    - [[byte tokens]]
-    - [[special tokens]]
-      - [[beginning of sequence]]
-      - [[end of sequence]]
-      - [[padding token]]
-      - [[unknown token]]
-      - [[mask token]]
-      - [[chat template tokens]]
-    - [[multimodal tokens]]
-      - [[image patches]]
-      - [[audio codec tokens]]
-      - [[video tokens]]
-  - [[tokenization algorithms]]
-    - [[byte pair encoding]]
-      - [[merge rules]]
-      - [[byte-level BPE]]
-    - [[WordPiece]]
-    - [[Unigram language model]]
-    - [[SentencePiece]]
-    - [[tiktoken]]
-    - [[whitespace tokenization]]
-    - [[tokenizer-free models]]
-      - [[byte latent transformer]]
-      - [[ByT5]]
-  - [[vocabulary]]
-    - [[vocabulary size]]
-    - [[token IDs]]
-    - [[out of vocabulary]]
-    - [[pretokenization]]
-    - [[text normalization]]
-      - [[Unicode normalization]]
-      - [[lowercasing]]
-    - [[detokenization]]
-  - [[tokens inside the model]]
-    - [[token embeddings]]
-      - [[embedding matrix]]
-      - [[tied embeddings]]
-    - [[positional information]]
-    - [[logits]]
-    - [[softmax over vocabulary]]
-    - [[next token prediction]]
-    - [[sampling]]
-  - [[tokens as a unit of measure]]
-    - [[context window]]
-    - [[token limits]]
-    - [[tokens per second]]
-    - [[token pricing]]
-    - [[input tokens]]
-    - [[output tokens]]
-    - [[cached tokens]]
-    - [[token counting]]
-  - [[tokens in reasoning]]
-    - [[thinking tokens]]
-    - [[chain of thought]]
-    - [[token budget]]
-  - [[issues and quirks]]
-    - [[tokenization fertility]]
-    - [[multilingual inefficiency]]
-    - [[number tokenization]]
-    - [[glitch tokens]]
-    - [[character-level tasks]]
-      - [[counting letters]]
-      - [[spelling]]
-    - [[token boundary effects]]
-    - [[tokenizer mismatch]]
-  - [[linguistic context]]
-    - [[morphemes]]
-    - [[words]]
-    - [[n-grams]]
-    - [[lemmatization]]`,
+    ': title    :: Token\n'
+  + ': alias    ::\n'
+  + '             - [[subword unit]]\n'
+  + '             - [[text token]]\n'
+  + '             - [[language model token]]\n'
+  + ': hypernym :: [[tokenization]]\n'
+  + ': hyponym  ::\n'
+  + '             - [[word token]]\n'
+  + '             - [[subword token]]\n'
+  + '             - [[character token]]\n'
+  + '             - [[byte token]]\n'
+  + '             - [[special token]]\n'
+  + '             - [[image token]]\n'
+  + '             - [[audio token]]\n'
+  + ': synonym  ::\n'
+  + '             - [[lexical unit]]\n'
+  + '             - [[subword]]\n'
+  + '             - [[text unit]]\n'
+  + '             - [[vocabulary item]]\n'
+  + ': antonym  ::\n'
+  + '             - [[character]]\n'
+  + '             - [[word]]\n'
+  + '             - [[sentence]]\n'
+  + '             - [[raw bytes]]\n'
+  + '             - [[continuous embedding]]\n'
+  + ': tldr     :: "A token is the basic unit of text a language model reads and writes, usually a word or a fragment of a word produced by a tokenizer such as byte pair encoding and mapped to an integer ID. Context windows, pricing and generation speed are all measured in tokens."',
+    '- [[token (language model)]]\n'
+  + '  - [[token types]]\n'
+  + '    - [[word tokens]]\n'
+  + '    - [[subword tokens]]\n'
+  + '    - [[character tokens]]\n'
+  + '    - [[byte tokens]]\n'
+  + '    - [[special tokens]]\n'
+  + '      - [[beginning of sequence]]\n'
+  + '      - [[end of sequence]]\n'
+  + '      - [[padding token]]\n'
+  + '      - [[unknown token]]\n'
+  + '      - [[mask token]]\n'
+  + '      - [[chat template tokens]]\n'
+  + '    - [[multimodal tokens]]\n'
+  + '      - [[image patches]]\n'
+  + '      - [[audio codec tokens]]\n'
+  + '      - [[video tokens]]\n'
+  + '  - [[tokenization algorithms]]\n'
+  + '    - [[byte pair encoding]]\n'
+  + '      - [[merge rules]]\n'
+  + '      - [[byte-level BPE]]\n'
+  + '    - [[WordPiece]]\n'
+  + '    - [[Unigram language model]]\n'
+  + '    - [[SentencePiece]]\n'
+  + '    - [[tiktoken]]\n'
+  + '    - [[whitespace tokenization]]\n'
+  + '    - [[tokenizer-free models]]\n'
+  + '      - [[byte latent transformer]]\n'
+  + '      - [[ByT5]]\n'
+  + '  - [[vocabulary]]\n'
+  + '    - [[vocabulary size]]\n'
+  + '    - [[token IDs]]\n'
+  + '    - [[out of vocabulary]]\n'
+  + '    - [[pretokenization]]\n'
+  + '    - [[text normalization]]\n'
+  + '      - [[Unicode normalization]]\n'
+  + '      - [[lowercasing]]\n'
+  + '    - [[detokenization]]\n'
+  + '  - [[tokens inside the model]]\n'
+  + '    - [[token embeddings]]\n'
+  + '      - [[embedding matrix]]\n'
+  + '      - [[tied embeddings]]\n'
+  + '    - [[positional information]]\n'
+  + '    - [[logits]]\n'
+  + '    - [[softmax over vocabulary]]\n'
+  + '    - [[next token prediction]]\n'
+  + '    - [[sampling]]\n'
+  + '  - [[tokens as a unit of measure]]\n'
+  + '    - [[context window]]\n'
+  + '    - [[token limits]]\n'
+  + '    - [[tokens per second]]\n'
+  + '    - [[token pricing]]\n'
+  + '    - [[input tokens]]\n'
+  + '    - [[output tokens]]\n'
+  + '    - [[cached tokens]]\n'
+  + '    - [[token counting]]\n'
+  + '  - [[tokens in reasoning]]\n'
+  + '    - [[thinking tokens]]\n'
+  + '    - [[chain of thought]]\n'
+  + '    - [[token budget]]\n'
+  + '  - [[issues and quirks]]\n'
+  + '    - [[tokenization fertility]]\n'
+  + '    - [[multilingual inefficiency]]\n'
+  + '    - [[number tokenization]]\n'
+  + '    - [[glitch tokens]]\n'
+  + '    - [[character-level tasks]]\n'
+  + '      - [[counting letters]]\n'
+  + '      - [[spelling]]\n'
+  + '    - [[token boundary effects]]\n'
+  + '    - [[tokenizer mismatch]]\n'
+  + '  - [[linguistic context]]\n'
+  + '    - [[morphemes]]\n'
+  + '    - [[words]]\n'
+  + '    - [[n-grams]]\n'
+  + '    - [[lemmatization]]',
   ),
   ready(
     'embedding (machine learning)',
     '[[knowledge]] > [[science]] > [[computer science]] > [[artificial intelligence]] > [[machine learning]] > [[representation learning]] > [[embedding (machine learning)]]',
-    `: title    :: Embedding
-: alias    ::
-             - [[vector embedding]]
-             - [[embedding vector]]
-             - [[learned representation]]
-: hypernym :: [[representation learning]]
-: hyponym  ::
-             - [[word embedding]]
-             - [[sentence embedding]]
-             - [[token embedding]]
-             - [[image embedding]]
-             - [[graph embedding]]
-             - [[multimodal embedding]]
-             - [[entity embedding]]
-: synonym  ::
-             - [[dense vector representation]]
-             - [[distributed representation]]
-             - [[latent representation]]
-             - [[feature vector]]
-: antonym  ::
-             - [[one-hot encoding]]
-             - [[sparse representation]]
-             - [[bag of words]]
-             - [[symbolic representation]]
-             - [[hand-crafted features]]
-: tldr     :: "An embedding is a learned mapping of a discrete item such as a word, token, image or user into a dense vector in a continuous space, placed so that similar items lie close together. Embeddings power semantic search, retrieval augmented generation, recommendation and the input layer of every neural language model."`,
-    `- [[embedding (machine learning)]]
-  - [[core idea]]
-    - [[vector space]]
-      - [[dimensionality]]
-      - [[latent space]]
-    - [[distributional hypothesis]]
-    - [[distributed representation]]
-    - [[semantic similarity]]
-    - [[one-hot encoding]]
-    - [[manifold hypothesis]]
-  - [[kinds of embeddings]]
-    - [[word embeddings]]
-      - [[word2vec]]
-      - [[GloVe]]
-      - [[fastText]]
-    - [[contextual embeddings]]
-      - [[ELMo]]
-      - [[BERT embeddings]]
-    - [[sentence and document embeddings]]
-      - [[Sentence-BERT]]
-      - [[text embedding models]]
-    - [[token embeddings]]
-      - [[embedding layer]]
-      - [[positional embeddings]]
-    - [[image embeddings]]
-    - [[multimodal embeddings]]
-      - [[CLIP]]
-    - [[graph embeddings]]
-      - [[node2vec]]
-    - [[entity embeddings]]
-      - [[categorical feature embeddings]]
-      - [[user and item embeddings]]
-    - [[code embeddings]]
-    - [[audio embeddings]]
-  - [[learning embeddings]]
-    - [[contrastive learning]]
-      - [[InfoNCE loss]]
-      - [[triplet loss]]
-      - [[hard negatives]]
-    - [[skip-gram]]
-    - [[continuous bag of words]]
-    - [[negative sampling]]
-    - [[matrix factorization]]
-    - [[autoencoders]]
-    - [[Matryoshka embeddings]]
-    - [[fine-tuning embedding models]]
-  - [[measuring similarity]]
-    - [[cosine similarity]]
-    - [[dot product]]
-    - [[euclidean distance]]
-    - [[vector normalization]]
-    - [[vector arithmetic]]
-      - [[word analogies]]
-  - [[storing and searching]]
-    - [[vector databases]]
-      - [[FAISS]]
-      - [[pgvector]]
-    - [[approximate nearest neighbor search]]
-      - [[HNSW]]
-      - [[inverted file index]]
-      - [[product quantization]]
-    - [[hybrid search]]
-  - [[applications]]
-    - [[semantic search]]
-    - [[retrieval augmented generation]]
-    - [[recommendation systems]]
-    - [[clustering]]
-    - [[classification]]
-    - [[deduplication]]
-    - [[anomaly detection]]
-  - [[analysis and visualization]]
-    - [[dimensionality reduction]]
-      - [[PCA]]
-      - [[t-SNE]]
-      - [[UMAP]]
-    - [[probing]]
-    - [[anisotropy]]
-    - [[embedding bias]]
-  - [[interpretability]]
-    - [[superposition]]
-    - [[sparse autoencoders]]
-    - [[monosemantic features]]
-    - [[linear representation hypothesis]]`,
+    ': title    :: Embedding\n'
+  + ': alias    ::\n'
+  + '             - [[vector embedding]]\n'
+  + '             - [[embedding vector]]\n'
+  + '             - [[learned representation]]\n'
+  + ': hypernym :: [[representation learning]]\n'
+  + ': hyponym  ::\n'
+  + '             - [[word embedding]]\n'
+  + '             - [[sentence embedding]]\n'
+  + '             - [[token embedding]]\n'
+  + '             - [[image embedding]]\n'
+  + '             - [[graph embedding]]\n'
+  + '             - [[multimodal embedding]]\n'
+  + '             - [[entity embedding]]\n'
+  + ': synonym  ::\n'
+  + '             - [[dense vector representation]]\n'
+  + '             - [[distributed representation]]\n'
+  + '             - [[latent representation]]\n'
+  + '             - [[feature vector]]\n'
+  + ': antonym  ::\n'
+  + '             - [[one-hot encoding]]\n'
+  + '             - [[sparse representation]]\n'
+  + '             - [[bag of words]]\n'
+  + '             - [[symbolic representation]]\n'
+  + '             - [[hand-crafted features]]\n'
+  + ': tldr     :: "An embedding is a learned mapping of a discrete item such as a word, token, image or user into a dense vector in a continuous space, placed so that similar items lie close together. Embeddings power semantic search, retrieval augmented generation, recommendation and the input layer of every neural language model."',
+    '- [[embedding (machine learning)]]\n'
+  + '  - [[core idea]]\n'
+  + '    - [[vector space]]\n'
+  + '      - [[dimensionality]]\n'
+  + '      - [[latent space]]\n'
+  + '    - [[distributional hypothesis]]\n'
+  + '    - [[distributed representation]]\n'
+  + '    - [[semantic similarity]]\n'
+  + '    - [[one-hot encoding]]\n'
+  + '    - [[manifold hypothesis]]\n'
+  + '  - [[kinds of embeddings]]\n'
+  + '    - [[word embeddings]]\n'
+  + '      - [[word2vec]]\n'
+  + '      - [[GloVe]]\n'
+  + '      - [[fastText]]\n'
+  + '    - [[contextual embeddings]]\n'
+  + '      - [[ELMo]]\n'
+  + '      - [[BERT embeddings]]\n'
+  + '    - [[sentence and document embeddings]]\n'
+  + '      - [[Sentence-BERT]]\n'
+  + '      - [[text embedding models]]\n'
+  + '    - [[token embeddings]]\n'
+  + '      - [[embedding layer]]\n'
+  + '      - [[positional embeddings]]\n'
+  + '    - [[image embeddings]]\n'
+  + '    - [[multimodal embeddings]]\n'
+  + '      - [[CLIP]]\n'
+  + '    - [[graph embeddings]]\n'
+  + '      - [[node2vec]]\n'
+  + '    - [[entity embeddings]]\n'
+  + '      - [[categorical feature embeddings]]\n'
+  + '      - [[user and item embeddings]]\n'
+  + '    - [[code embeddings]]\n'
+  + '    - [[audio embeddings]]\n'
+  + '  - [[learning embeddings]]\n'
+  + '    - [[contrastive learning]]\n'
+  + '      - [[InfoNCE loss]]\n'
+  + '      - [[triplet loss]]\n'
+  + '      - [[hard negatives]]\n'
+  + '    - [[skip-gram]]\n'
+  + '    - [[continuous bag of words]]\n'
+  + '    - [[negative sampling]]\n'
+  + '    - [[matrix factorization]]\n'
+  + '    - [[autoencoders]]\n'
+  + '    - [[Matryoshka embeddings]]\n'
+  + '    - [[fine-tuning embedding models]]\n'
+  + '  - [[measuring similarity]]\n'
+  + '    - [[cosine similarity]]\n'
+  + '    - [[dot product]]\n'
+  + '    - [[euclidean distance]]\n'
+  + '    - [[vector normalization]]\n'
+  + '    - [[vector arithmetic]]\n'
+  + '      - [[word analogies]]\n'
+  + '  - [[storing and searching]]\n'
+  + '    - [[vector databases]]\n'
+  + '      - [[FAISS]]\n'
+  + '      - [[pgvector]]\n'
+  + '    - [[approximate nearest neighbor search]]\n'
+  + '      - [[HNSW]]\n'
+  + '      - [[inverted file index]]\n'
+  + '      - [[product quantization]]\n'
+  + '    - [[hybrid search]]\n'
+  + '  - [[applications]]\n'
+  + '    - [[semantic search]]\n'
+  + '    - [[retrieval augmented generation]]\n'
+  + '    - [[recommendation systems]]\n'
+  + '    - [[clustering]]\n'
+  + '    - [[classification]]\n'
+  + '    - [[deduplication]]\n'
+  + '    - [[anomaly detection]]\n'
+  + '  - [[analysis and visualization]]\n'
+  + '    - [[dimensionality reduction]]\n'
+  + '      - [[PCA]]\n'
+  + '      - [[t-SNE]]\n'
+  + '      - [[UMAP]]\n'
+  + '    - [[probing]]\n'
+  + '    - [[anisotropy]]\n'
+  + '    - [[embedding bias]]\n'
+  + '  - [[interpretability]]\n'
+  + '    - [[superposition]]\n'
+  + '    - [[sparse autoencoders]]\n'
+  + '    - [[monosemantic features]]\n'
+  + '    - [[linear representation hypothesis]]',
   ),
   ready(
     'context window',
     '[[knowledge]] > [[science]] > [[computer science]] > [[artificial intelligence]] > [[machine learning]] > [[large language model]] > [[inference]] > [[context window]]',
-    `: title    :: Context Window
-: alias    ::
-             - [[context length]]
-             - [[context size]]
-             - [[context limit]]
-: hypernym :: [[inference]]
-: hyponym  ::
-             - [[input context]]
-             - [[output tokens]]
-             - [[system prompt]]
-             - [[conversation history]]
-             - [[retrieved context]]
-             - [[tool results]]
-: synonym  ::
-             - [[context length]]
-             - [[sequence length]]
-             - [[attention span]]
-             - [[working memory]]
-: antonym  ::
-             - [[long-term memory]]
-             - [[parametric knowledge]]
-             - [[training data]]
-             - [[external storage]]
-             - [[unbounded memory]]
-: tldr     :: "The context window is the maximum number of tokens a language model can attend to at once, covering the prompt, conversation history, retrieved documents, tool results and the model's own output. It acts as the model's working memory, and managing what goes into it is central to prompting, retrieval and agent design."`,
-    `- [[context window]]
-  - [[definition and measurement]]
-    - [[tokens]]
-    - [[maximum sequence length]]
-    - [[input tokens]]
-    - [[output tokens]]
-    - [[effective context length]]
-    - [[context utilization]]
-  - [[contents of the context]]
-    - [[system prompt]]
-    - [[user messages]]
-    - [[assistant messages]]
-    - [[conversation history]]
-    - [[few-shot examples]]
-    - [[retrieved documents]]
-    - [[tool definitions]]
-    - [[tool results]]
-    - [[multimodal inputs]]
-    - [[thinking tokens]]
-  - [[technical foundations]]
-    - [[self-attention]]
-      - [[quadratic complexity]]
-    - [[positional encoding]]
-      - [[rotary position embedding]]
-      - [[ALiBi]]
-    - [[KV cache]]
-      - [[memory footprint]]
-    - [[training context length]]
-  - [[extending context]]
-    - [[long-context training]]
-    - [[position interpolation]]
-      - [[YaRN]]
-      - [[NTK-aware scaling]]
-    - [[efficient attention]]
-      - [[flash attention]]
-      - [[sliding window attention]]
-      - [[sparse attention]]
-      - [[ring attention]]
-    - [[state space models]]
-    - [[context compression]]
-    - [[million token contexts]]
-  - [[limitations]]
-    - [[lost in the middle]]
-    - [[context rot]]
-    - [[retrieval degradation]]
-    - [[attention dilution]]
-    - [[cost scaling]]
-    - [[latency]]
-    - [[truncation]]
-  - [[context management]]
-    - [[prompt engineering]]
-    - [[context engineering]]
-    - [[summarization]]
-    - [[sliding window history]]
-    - [[retrieval augmented generation]]
-    - [[prompt caching]]
-    - [[context compaction]]
-    - [[memory systems]]
-      - [[external memory]]
-      - [[scratchpads]]
-      - [[memory files]]
-    - [[chunking]]
-  - [[in agents]]
-    - [[agent loops]]
-    - [[tool call accumulation]]
-    - [[subagents]]
-    - [[context budget]]
-  - [[evaluation]]
-    - [[needle in a haystack test]]
-    - [[RULER]]
-    - [[LongBench]]
-    - [[multi-needle retrieval]]
-  - [[contrast with memory]]
-    - [[parametric knowledge]]
-    - [[in-context learning]]
-    - [[fine-tuning]]
-    - [[long-term memory]]`,
+    ': title    :: Context Window\n'
+  + ': alias    ::\n'
+  + '             - [[context length]]\n'
+  + '             - [[context size]]\n'
+  + '             - [[context limit]]\n'
+  + ': hypernym :: [[inference]]\n'
+  + ': hyponym  ::\n'
+  + '             - [[input context]]\n'
+  + '             - [[output tokens]]\n'
+  + '             - [[system prompt]]\n'
+  + '             - [[conversation history]]\n'
+  + '             - [[retrieved context]]\n'
+  + '             - [[tool results]]\n'
+  + ': synonym  ::\n'
+  + '             - [[context length]]\n'
+  + '             - [[sequence length]]\n'
+  + '             - [[attention span]]\n'
+  + '             - [[working memory]]\n'
+  + ': antonym  ::\n'
+  + '             - [[long-term memory]]\n'
+  + '             - [[parametric knowledge]]\n'
+  + '             - [[training data]]\n'
+  + '             - [[external storage]]\n'
+  + '             - [[unbounded memory]]\n'
+  + ': tldr     :: "The context window is the maximum number of tokens a language model can attend to at once, covering the prompt, conversation history, retrieved documents, tool results and the model\'s own output. It acts as the model\'s working memory, and managing what goes into it is central to prompting, retrieval and agent design."',
+    '- [[context window]]\n'
+  + '  - [[definition and measurement]]\n'
+  + '    - [[tokens]]\n'
+  + '    - [[maximum sequence length]]\n'
+  + '    - [[input tokens]]\n'
+  + '    - [[output tokens]]\n'
+  + '    - [[effective context length]]\n'
+  + '    - [[context utilization]]\n'
+  + '  - [[contents of the context]]\n'
+  + '    - [[system prompt]]\n'
+  + '    - [[user messages]]\n'
+  + '    - [[assistant messages]]\n'
+  + '    - [[conversation history]]\n'
+  + '    - [[few-shot examples]]\n'
+  + '    - [[retrieved documents]]\n'
+  + '    - [[tool definitions]]\n'
+  + '    - [[tool results]]\n'
+  + '    - [[multimodal inputs]]\n'
+  + '    - [[thinking tokens]]\n'
+  + '  - [[technical foundations]]\n'
+  + '    - [[self-attention]]\n'
+  + '      - [[quadratic complexity]]\n'
+  + '    - [[positional encoding]]\n'
+  + '      - [[rotary position embedding]]\n'
+  + '      - [[ALiBi]]\n'
+  + '    - [[KV cache]]\n'
+  + '      - [[memory footprint]]\n'
+  + '    - [[training context length]]\n'
+  + '  - [[extending context]]\n'
+  + '    - [[long-context training]]\n'
+  + '    - [[position interpolation]]\n'
+  + '      - [[YaRN]]\n'
+  + '      - [[NTK-aware scaling]]\n'
+  + '    - [[efficient attention]]\n'
+  + '      - [[flash attention]]\n'
+  + '      - [[sliding window attention]]\n'
+  + '      - [[sparse attention]]\n'
+  + '      - [[ring attention]]\n'
+  + '    - [[state space models]]\n'
+  + '    - [[context compression]]\n'
+  + '    - [[million token contexts]]\n'
+  + '  - [[limitations]]\n'
+  + '    - [[lost in the middle]]\n'
+  + '    - [[context rot]]\n'
+  + '    - [[retrieval degradation]]\n'
+  + '    - [[attention dilution]]\n'
+  + '    - [[cost scaling]]\n'
+  + '    - [[latency]]\n'
+  + '    - [[truncation]]\n'
+  + '  - [[context management]]\n'
+  + '    - [[prompt engineering]]\n'
+  + '    - [[context engineering]]\n'
+  + '    - [[summarization]]\n'
+  + '    - [[sliding window history]]\n'
+  + '    - [[retrieval augmented generation]]\n'
+  + '    - [[prompt caching]]\n'
+  + '    - [[context compaction]]\n'
+  + '    - [[memory systems]]\n'
+  + '      - [[external memory]]\n'
+  + '      - [[scratchpads]]\n'
+  + '      - [[memory files]]\n'
+  + '    - [[chunking]]\n'
+  + '  - [[in agents]]\n'
+  + '    - [[agent loops]]\n'
+  + '    - [[tool call accumulation]]\n'
+  + '    - [[subagents]]\n'
+  + '    - [[context budget]]\n'
+  + '  - [[evaluation]]\n'
+  + '    - [[needle in a haystack test]]\n'
+  + '    - [[RULER]]\n'
+  + '    - [[LongBench]]\n'
+  + '    - [[multi-needle retrieval]]\n'
+  + '  - [[contrast with memory]]\n'
+  + '    - [[parametric knowledge]]\n'
+  + '    - [[in-context learning]]\n'
+  + '    - [[fine-tuning]]\n'
+  + '    - [[long-term memory]]',
   ),
   ready(
     'retrieval augmented generation',
     '[[knowledge]] > [[science]] > [[computer science]] > [[artificial intelligence]] > [[machine learning]] > [[large language model]] > [[grounding techniques]] > [[retrieval augmented generation]]',
-    `: title    :: Retrieval Augmented Generation
-: alias    :: [[RAG]]
-: hypernym :: [[grounding techniques]]
-: hyponym  ::
-             - [[naive RAG]]
-             - [[advanced RAG]]
-             - [[modular RAG]]
-             - [[agentic RAG]]
-             - [[graph RAG]]
-             - [[multimodal RAG]]
-             - [[long-context RAG]]
-: synonym  ::
-             - [[retrieval-based generation]]
-             - [[knowledge-grounded generation]]
-             - [[open-book question answering]]
-             - [[in-context retrieval]]
-: antonym  ::
-             - [[closed-book generation]]
-             - [[parametric knowledge]]
-             - [[fine-tuning]]
-             - [[long context stuffing]]
-             - [[memorization]]
-: tldr     :: "Retrieval augmented generation is a technique where a language model's prompt is enriched with documents fetched from an external knowledge source, so answers are grounded in up-to-date, private or citable information instead of only the model's training data. A typical pipeline chunks and embeds documents, retrieves the most relevant ones for a query, and feeds them to the model to generate a grounded response."`,
-    `- [[retrieval augmented generation]]
-  - [[motivation]]
-    - [[hallucination reduction]]
-    - [[knowledge cutoff]]
-    - [[private data access]]
-    - [[citations and provenance]]
-    - [[parametric versus non-parametric knowledge]]
-    - [[cost versus fine-tuning]]
-  - [[pipeline stages]]
-    - [[ingestion]]
-      - [[document loading]]
-      - [[parsing]]
-      - [[chunking]]
-      - [[metadata extraction]]
-    - [[indexing]]
-      - [[embedding]]
-      - [[vector index]]
-      - [[inverted index]]
-    - [[retrieval]]
-      - [[query embedding]]
-      - [[top-k search]]
-      - [[reranking]]
-    - [[augmentation]]
-    - [[generation]]
-      - [[grounded answer]]
-      - [[citation]]
-  - [[chunking strategies]]
-    - [[fixed-size chunking]]
-    - [[recursive chunking]]
-    - [[semantic chunking]]
-    - [[document-aware chunking]]
-    - [[chunk overlap]]
-    - [[contextual retrieval]]
-  - [[retrieval methods]]
-    - [[dense retrieval]]
-      - [[bi-encoders]]
-      - [[embedding models]]
-    - [[sparse retrieval]]
-      - [[BM25]]
-      - [[TF-IDF]]
-    - [[hybrid search]]
-      - [[reciprocal rank fusion]]
-    - [[late interaction]]
-      - [[ColBERT]]
-    - [[rerankers]]
-      - [[cross-encoders]]
-    - [[approximate nearest neighbor]]
-      - [[HNSW]]
-  - [[query handling]]
-    - [[query rewriting]]
-    - [[query expansion]]
-    - [[HyDE]]
-    - [[query decomposition]]
-    - [[multi-query retrieval]]
-    - [[routing]]
-  - [[architectures]]
-    - [[naive RAG]]
-    - [[advanced RAG]]
-    - [[modular RAG]]
-    - [[agentic RAG]]
-      - [[iterative retrieval]]
-      - [[self-RAG]]
-    - [[graph RAG]]
-      - [[knowledge graphs]]
-    - [[multimodal RAG]]
-    - [[long-context RAG]]
-  - [[infrastructure]]
-    - [[vector databases]]
-      - [[Pinecone]]
-      - [[pgvector]]
-    - [[frameworks]]
-      - [[LangChain]]
-      - [[LlamaIndex]]
-    - [[Model Context Protocol]]
-    - [[agentic search]]
-  - [[evaluation]]
-    - [[retrieval metrics]]
-      - [[recall at k]]
-      - [[mean reciprocal rank]]
-      - [[NDCG]]
-    - [[generation metrics]]
-      - [[faithfulness]]
-      - [[answer relevance]]
-      - [[groundedness]]
-    - [[RAGAS]]
-    - [[LLM as a judge]]
-  - [[challenges]]
-    - [[retrieval failure]]
-    - [[lost in the middle]]
-    - [[stale indexes]]
-    - [[prompt injection via documents]]
-    - [[access control]]
-    - [[latency]]
-    - [[context window limits]]`,
+    ': title    :: Retrieval Augmented Generation\n'
+  + ': alias    :: [[RAG]]\n'
+  + ': hypernym :: [[grounding techniques]]\n'
+  + ': hyponym  ::\n'
+  + '             - [[naive RAG]]\n'
+  + '             - [[advanced RAG]]\n'
+  + '             - [[modular RAG]]\n'
+  + '             - [[agentic RAG]]\n'
+  + '             - [[graph RAG]]\n'
+  + '             - [[multimodal RAG]]\n'
+  + '             - [[long-context RAG]]\n'
+  + ': synonym  ::\n'
+  + '             - [[retrieval-based generation]]\n'
+  + '             - [[knowledge-grounded generation]]\n'
+  + '             - [[open-book question answering]]\n'
+  + '             - [[in-context retrieval]]\n'
+  + ': antonym  ::\n'
+  + '             - [[closed-book generation]]\n'
+  + '             - [[parametric knowledge]]\n'
+  + '             - [[fine-tuning]]\n'
+  + '             - [[long context stuffing]]\n'
+  + '             - [[memorization]]\n'
+  + ': tldr     :: "Retrieval augmented generation is a technique where a language model\'s prompt is enriched with documents fetched from an external knowledge source, so answers are grounded in up-to-date, private or citable information instead of only the model\'s training data. A typical pipeline chunks and embeds documents, retrieves the most relevant ones for a query, and feeds them to the model to generate a grounded response."',
+    '- [[retrieval augmented generation]]\n'
+  + '  - [[motivation]]\n'
+  + '    - [[hallucination reduction]]\n'
+  + '    - [[knowledge cutoff]]\n'
+  + '    - [[private data access]]\n'
+  + '    - [[citations and provenance]]\n'
+  + '    - [[parametric versus non-parametric knowledge]]\n'
+  + '    - [[cost versus fine-tuning]]\n'
+  + '  - [[pipeline stages]]\n'
+  + '    - [[ingestion]]\n'
+  + '      - [[document loading]]\n'
+  + '      - [[parsing]]\n'
+  + '      - [[chunking]]\n'
+  + '      - [[metadata extraction]]\n'
+  + '    - [[indexing]]\n'
+  + '      - [[embedding]]\n'
+  + '      - [[vector index]]\n'
+  + '      - [[inverted index]]\n'
+  + '    - [[retrieval]]\n'
+  + '      - [[query embedding]]\n'
+  + '      - [[top-k search]]\n'
+  + '      - [[reranking]]\n'
+  + '    - [[augmentation]]\n'
+  + '    - [[generation]]\n'
+  + '      - [[grounded answer]]\n'
+  + '      - [[citation]]\n'
+  + '  - [[chunking strategies]]\n'
+  + '    - [[fixed-size chunking]]\n'
+  + '    - [[recursive chunking]]\n'
+  + '    - [[semantic chunking]]\n'
+  + '    - [[document-aware chunking]]\n'
+  + '    - [[chunk overlap]]\n'
+  + '    - [[contextual retrieval]]\n'
+  + '  - [[retrieval methods]]\n'
+  + '    - [[dense retrieval]]\n'
+  + '      - [[bi-encoders]]\n'
+  + '      - [[embedding models]]\n'
+  + '    - [[sparse retrieval]]\n'
+  + '      - [[BM25]]\n'
+  + '      - [[TF-IDF]]\n'
+  + '    - [[hybrid search]]\n'
+  + '      - [[reciprocal rank fusion]]\n'
+  + '    - [[late interaction]]\n'
+  + '      - [[ColBERT]]\n'
+  + '    - [[rerankers]]\n'
+  + '      - [[cross-encoders]]\n'
+  + '    - [[approximate nearest neighbor]]\n'
+  + '      - [[HNSW]]\n'
+  + '  - [[query handling]]\n'
+  + '    - [[query rewriting]]\n'
+  + '    - [[query expansion]]\n'
+  + '    - [[HyDE]]\n'
+  + '    - [[query decomposition]]\n'
+  + '    - [[multi-query retrieval]]\n'
+  + '    - [[routing]]\n'
+  + '  - [[architectures]]\n'
+  + '    - [[naive RAG]]\n'
+  + '    - [[advanced RAG]]\n'
+  + '    - [[modular RAG]]\n'
+  + '    - [[agentic RAG]]\n'
+  + '      - [[iterative retrieval]]\n'
+  + '      - [[self-RAG]]\n'
+  + '    - [[graph RAG]]\n'
+  + '      - [[knowledge graphs]]\n'
+  + '    - [[multimodal RAG]]\n'
+  + '    - [[long-context RAG]]\n'
+  + '  - [[infrastructure]]\n'
+  + '    - [[vector databases]]\n'
+  + '      - [[Pinecone]]\n'
+  + '      - [[pgvector]]\n'
+  + '    - [[frameworks]]\n'
+  + '      - [[LangChain]]\n'
+  + '      - [[LlamaIndex]]\n'
+  + '    - [[Model Context Protocol]]\n'
+  + '    - [[agentic search]]\n'
+  + '  - [[evaluation]]\n'
+  + '    - [[retrieval metrics]]\n'
+  + '      - [[recall at k]]\n'
+  + '      - [[mean reciprocal rank]]\n'
+  + '      - [[NDCG]]\n'
+  + '    - [[generation metrics]]\n'
+  + '      - [[faithfulness]]\n'
+  + '      - [[answer relevance]]\n'
+  + '      - [[groundedness]]\n'
+  + '    - [[RAGAS]]\n'
+  + '    - [[LLM as a judge]]\n'
+  + '  - [[challenges]]\n'
+  + '    - [[retrieval failure]]\n'
+  + '    - [[lost in the middle]]\n'
+  + '    - [[stale indexes]]\n'
+  + '    - [[prompt injection via documents]]\n'
+  + '    - [[access control]]\n'
+  + '    - [[latency]]\n'
+  + '    - [[context window limits]]',
   ),
   ready(
     'hallucination (AI)',
     '[[knowledge]] > [[science]] > [[computer science]] > [[artificial intelligence]] > [[machine learning]] > [[model failure modes]] > [[hallucination (AI)]]',
-    `: title    :: Hallucination
-: alias    ::
-             - [[AI hallucination]]
-             - [[confabulation]]
-             - [[fabrication]]
-: hypernym :: [[model failure modes]]
-: hyponym  ::
-             - [[factuality hallucination]]
-             - [[faithfulness hallucination]]
-             - [[intrinsic hallucination]]
-             - [[extrinsic hallucination]]
-             - [[fabricated citations]]
-             - [[code hallucination]]
-             - [[object hallucination]]
-: synonym  ::
-             - [[confabulation]]
-             - [[fabrication]]
-             - [[ungrounded output]]
-             - [[factual inconsistency]]
-: antonym  ::
-             - [[groundedness]]
-             - [[faithfulness]]
-             - [[factual accuracy]]
-             - [[calibration]]
-             - [[truthfulness]]
-             - [[abstention]]
-: tldr     :: "Hallucination is when an AI model, most often a language model, produces fluent and confident output that is false, fabricated or unsupported by its sources, such as invented citations, nonexistent APIs or wrong facts. It arises from the statistical nature of next token prediction and training incentives to guess, and is mitigated with retrieval, tool use, calibration and training that rewards honesty and abstention."`,
-    `- [[hallucination (AI)]]
-  - [[definition and taxonomy]]
-    - [[factuality hallucination]]
-      - [[factual contradiction]]
-      - [[factual fabrication]]
-    - [[faithfulness hallucination]]
-      - [[instruction inconsistency]]
-      - [[context inconsistency]]
-      - [[logical inconsistency]]
-    - [[intrinsic hallucination]]
-    - [[extrinsic hallucination]]
-    - [[confabulation]]
-    - [[terminology debate]]
-  - [[manifestations]]
-    - [[fabricated citations]]
-    - [[invented people and events]]
-    - [[fake URLs]]
-    - [[nonexistent APIs and packages]]
-    - [[wrong arithmetic]]
-    - [[unfaithful summaries]]
-    - [[sycophantic agreement]]
-    - [[object hallucination in vision models]]
-  - [[causes]]
-    - [[training data]]
-      - [[noisy data]]
-      - [[outdated data]]
-      - [[knowledge gaps]]
-      - [[long-tail facts]]
-    - [[training objective]]
-      - [[next token prediction]]
-      - [[exposure bias]]
-      - [[reward for guessing]]
-    - [[inference]]
-      - [[sampling randomness]]
-      - [[temperature]]
-      - [[snowballing errors]]
-    - [[alignment pressure]]
-      - [[sycophancy]]
-      - [[overconfidence]]
-    - [[tokenization artifacts]]
-    - [[statistical inevitability]]
-  - [[detection]]
-    - [[uncertainty estimation]]
-      - [[token probabilities]]
-      - [[semantic entropy]]
-    - [[self-consistency checks]]
-    - [[fact checking]]
-      - [[retrieval-based verification]]
-      - [[knowledge graph verification]]
-    - [[LLM as a judge]]
-    - [[internal state probes]]
-    - [[human review]]
-  - [[mitigation]]
-    - [[retrieval augmented generation]]
-    - [[grounding]]
-      - [[citations]]
-      - [[source attribution]]
-    - [[tool use]]
-      - [[calculators]]
-      - [[code execution]]
-      - [[web search]]
-    - [[training interventions]]
-      - [[RLHF for honesty]]
-      - [[rewarding abstention]]
-      - [[factuality fine-tuning]]
-    - [[prompting]]
-      - [[chain of thought]]
-      - [[asking for uncertainty]]
-      - [[I don't know responses]]
-    - [[decoding methods]]
-      - [[contrastive decoding]]
-      - [[DoLa]]
-    - [[confidence calibration]]
-  - [[evaluation]]
-    - [[TruthfulQA]]
-    - [[HaluEval]]
-    - [[SimpleQA]]
-    - [[FActScore]]
-    - [[FEVER]]
-    - [[hallucination leaderboards]]
-  - [[impacts]]
-    - [[misinformation]]
-    - [[legal cases]]
-    - [[medical risk]]
-    - [[trust erosion]]
-    - [[package hallucination attacks]]
-  - [[related concepts]]
-    - [[honesty]]
-    - [[epistemic humility]]
-    - [[deception]]
-    - [[bullshit (philosophy)]]
-    - [[truthfulness]]`,
+    ': title    :: Hallucination\n'
+  + ': alias    ::\n'
+  + '             - [[AI hallucination]]\n'
+  + '             - [[confabulation]]\n'
+  + '             - [[fabrication]]\n'
+  + ': hypernym :: [[model failure modes]]\n'
+  + ': hyponym  ::\n'
+  + '             - [[factuality hallucination]]\n'
+  + '             - [[faithfulness hallucination]]\n'
+  + '             - [[intrinsic hallucination]]\n'
+  + '             - [[extrinsic hallucination]]\n'
+  + '             - [[fabricated citations]]\n'
+  + '             - [[code hallucination]]\n'
+  + '             - [[object hallucination]]\n'
+  + ': synonym  ::\n'
+  + '             - [[confabulation]]\n'
+  + '             - [[fabrication]]\n'
+  + '             - [[ungrounded output]]\n'
+  + '             - [[factual inconsistency]]\n'
+  + ': antonym  ::\n'
+  + '             - [[groundedness]]\n'
+  + '             - [[faithfulness]]\n'
+  + '             - [[factual accuracy]]\n'
+  + '             - [[calibration]]\n'
+  + '             - [[truthfulness]]\n'
+  + '             - [[abstention]]\n'
+  + ': tldr     :: "Hallucination is when an AI model, most often a language model, produces fluent and confident output that is false, fabricated or unsupported by its sources, such as invented citations, nonexistent APIs or wrong facts. It arises from the statistical nature of next token prediction and training incentives to guess, and is mitigated with retrieval, tool use, calibration and training that rewards honesty and abstention."',
+    '- [[hallucination (AI)]]\n'
+  + '  - [[definition and taxonomy]]\n'
+  + '    - [[factuality hallucination]]\n'
+  + '      - [[factual contradiction]]\n'
+  + '      - [[factual fabrication]]\n'
+  + '    - [[faithfulness hallucination]]\n'
+  + '      - [[instruction inconsistency]]\n'
+  + '      - [[context inconsistency]]\n'
+  + '      - [[logical inconsistency]]\n'
+  + '    - [[intrinsic hallucination]]\n'
+  + '    - [[extrinsic hallucination]]\n'
+  + '    - [[confabulation]]\n'
+  + '    - [[terminology debate]]\n'
+  + '  - [[manifestations]]\n'
+  + '    - [[fabricated citations]]\n'
+  + '    - [[invented people and events]]\n'
+  + '    - [[fake URLs]]\n'
+  + '    - [[nonexistent APIs and packages]]\n'
+  + '    - [[wrong arithmetic]]\n'
+  + '    - [[unfaithful summaries]]\n'
+  + '    - [[sycophantic agreement]]\n'
+  + '    - [[object hallucination in vision models]]\n'
+  + '  - [[causes]]\n'
+  + '    - [[training data]]\n'
+  + '      - [[noisy data]]\n'
+  + '      - [[outdated data]]\n'
+  + '      - [[knowledge gaps]]\n'
+  + '      - [[long-tail facts]]\n'
+  + '    - [[training objective]]\n'
+  + '      - [[next token prediction]]\n'
+  + '      - [[exposure bias]]\n'
+  + '      - [[reward for guessing]]\n'
+  + '    - [[inference]]\n'
+  + '      - [[sampling randomness]]\n'
+  + '      - [[temperature]]\n'
+  + '      - [[snowballing errors]]\n'
+  + '    - [[alignment pressure]]\n'
+  + '      - [[sycophancy]]\n'
+  + '      - [[overconfidence]]\n'
+  + '    - [[tokenization artifacts]]\n'
+  + '    - [[statistical inevitability]]\n'
+  + '  - [[detection]]\n'
+  + '    - [[uncertainty estimation]]\n'
+  + '      - [[token probabilities]]\n'
+  + '      - [[semantic entropy]]\n'
+  + '    - [[self-consistency checks]]\n'
+  + '    - [[fact checking]]\n'
+  + '      - [[retrieval-based verification]]\n'
+  + '      - [[knowledge graph verification]]\n'
+  + '    - [[LLM as a judge]]\n'
+  + '    - [[internal state probes]]\n'
+  + '    - [[human review]]\n'
+  + '  - [[mitigation]]\n'
+  + '    - [[retrieval augmented generation]]\n'
+  + '    - [[grounding]]\n'
+  + '      - [[citations]]\n'
+  + '      - [[source attribution]]\n'
+  + '    - [[tool use]]\n'
+  + '      - [[calculators]]\n'
+  + '      - [[code execution]]\n'
+  + '      - [[web search]]\n'
+  + '    - [[training interventions]]\n'
+  + '      - [[RLHF for honesty]]\n'
+  + '      - [[rewarding abstention]]\n'
+  + '      - [[factuality fine-tuning]]\n'
+  + '    - [[prompting]]\n'
+  + '      - [[chain of thought]]\n'
+  + '      - [[asking for uncertainty]]\n'
+  + "      - [[I don't know responses]]\n"
+  + '    - [[decoding methods]]\n'
+  + '      - [[contrastive decoding]]\n'
+  + '      - [[DoLa]]\n'
+  + '    - [[confidence calibration]]\n'
+  + '  - [[evaluation]]\n'
+  + '    - [[TruthfulQA]]\n'
+  + '    - [[HaluEval]]\n'
+  + '    - [[SimpleQA]]\n'
+  + '    - [[FActScore]]\n'
+  + '    - [[FEVER]]\n'
+  + '    - [[hallucination leaderboards]]\n'
+  + '  - [[impacts]]\n'
+  + '    - [[misinformation]]\n'
+  + '    - [[legal cases]]\n'
+  + '    - [[medical risk]]\n'
+  + '    - [[trust erosion]]\n'
+  + '    - [[package hallucination attacks]]\n'
+  + '  - [[related concepts]]\n'
+  + '    - [[honesty]]\n'
+  + '    - [[epistemic humility]]\n'
+  + '    - [[deception]]\n'
+  + '    - [[bullshit (philosophy)]]\n'
+  + '    - [[truthfulness]]',
   ),
   ready(
     'AI agent',
     '[[knowledge]] > [[science]] > [[computer science]] > [[artificial intelligence]] > [[intelligent agents]] > [[AI agent]]',
-    `: title    :: AI Agent
-: alias    ::
-             - [[agentic AI]]
-             - [[LLM agent]]
-             - [[autonomous agent]]
-: hypernym :: [[intelligent agents]]
-: hyponym  ::
-             - [[coding agent]]
-             - [[research agent]]
-             - [[browser agent]]
-             - [[computer-use agent]]
-             - [[conversational agent]]
-             - [[multi-agent system]]
-             - [[embodied agent]]
-: synonym  ::
-             - [[autonomous agent]]
-             - [[software agent]]
-             - [[agentic system]]
-             - [[LLM agent]]
-: antonym  ::
-             - [[chatbot]]
-             - [[static workflow]]
-             - [[single-turn completion]]
-             - [[human operator]]
-             - [[passive tool]]
-: tldr     :: "An AI agent is a system that perceives its environment, reasons about goals and takes actions over multiple steps with some autonomy; in current practice it is usually a large language model running in a loop that calls tools, reads results and keeps going until a task is done. Agents range from coding and research assistants to browser and computer-use systems and coordinated multi-agent teams."`,
-    `- [[AI agent]]
-  - [[foundations]]
-    - [[intelligent agent]]
-      - [[perception]]
-      - [[action]]
-      - [[environment]]
-      - [[goal]]
-    - [[autonomy]]
-    - [[rational agent]]
-    - [[classical agent types]]
-      - [[reflex agents]]
-      - [[model-based agents]]
-      - [[goal-based agents]]
-      - [[utility-based agents]]
-  - [[LLM agent architecture]]
-    - [[language model core]]
-    - [[agent loop]]
-      - [[observe]]
-      - [[think]]
-      - [[act]]
-    - [[tool use]]
-      - [[function calling]]
-      - [[tool definitions]]
-      - [[Model Context Protocol]]
-    - [[memory]]
-      - [[context window]]
-      - [[short-term memory]]
-      - [[long-term memory]]
-      - [[episodic memory]]
-    - [[planning]]
-      - [[task decomposition]]
-      - [[ReAct]]
-      - [[tree search]]
-      - [[reflection]]
-    - [[system prompt]]
-    - [[harness]]
-  - [[capabilities and tools]]
-    - [[web search]]
-    - [[code execution]]
-    - [[file system access]]
-    - [[browser automation]]
-    - [[computer use]]
-    - [[API calls]]
-    - [[retrieval augmented generation]]
-  - [[agent types by task]]
-    - [[coding agents]]
-      - [[Claude Code]]
-      - [[Codex]]
-      - [[Cursor]]
-    - [[research agents]]
-    - [[customer support agents]]
-    - [[browser agents]]
-    - [[personal assistants]]
-    - [[embodied agents]]
-      - [[robotics]]
-  - [[multi-agent systems]]
-    - [[orchestrator and subagents]]
-    - [[agent communication]]
-      - [[agent to agent protocol]]
-    - [[role specialization]]
-    - [[debate]]
-    - [[swarms]]
-  - [[workflows versus agents]]
-    - [[prompt chaining]]
-    - [[routing]]
-    - [[parallelization]]
-    - [[evaluator optimizer]]
-    - [[autonomous loops]]
-  - [[training agents]]
-    - [[reinforcement learning]]
-      - [[reward models]]
-      - [[verifiable rewards]]
-    - [[agentic fine-tuning]]
-    - [[environments and simulators]]
-    - [[self-play]]
-  - [[evaluation]]
-    - [[SWE-bench]]
-    - [[WebArena]]
-    - [[GAIA]]
-    - [[tau-bench]]
-    - [[OSWorld]]
-    - [[trajectory evaluation]]
-  - [[safety and control]]
-    - [[permissions]]
-    - [[sandboxing]]
-    - [[human in the loop]]
-    - [[prompt injection]]
-    - [[reward hacking]]
-    - [[agentic misalignment]]
-    - [[observability]]
-      - [[tracing]]
-      - [[logging]]`,
+    ': title    :: AI Agent\n'
+  + ': alias    ::\n'
+  + '             - [[agentic AI]]\n'
+  + '             - [[LLM agent]]\n'
+  + '             - [[autonomous agent]]\n'
+  + ': hypernym :: [[intelligent agents]]\n'
+  + ': hyponym  ::\n'
+  + '             - [[coding agent]]\n'
+  + '             - [[research agent]]\n'
+  + '             - [[browser agent]]\n'
+  + '             - [[computer-use agent]]\n'
+  + '             - [[conversational agent]]\n'
+  + '             - [[multi-agent system]]\n'
+  + '             - [[embodied agent]]\n'
+  + ': synonym  ::\n'
+  + '             - [[autonomous agent]]\n'
+  + '             - [[software agent]]\n'
+  + '             - [[agentic system]]\n'
+  + '             - [[LLM agent]]\n'
+  + ': antonym  ::\n'
+  + '             - [[chatbot]]\n'
+  + '             - [[static workflow]]\n'
+  + '             - [[single-turn completion]]\n'
+  + '             - [[human operator]]\n'
+  + '             - [[passive tool]]\n'
+  + ': tldr     :: "An AI agent is a system that perceives its environment, reasons about goals and takes actions over multiple steps with some autonomy; in current practice it is usually a large language model running in a loop that calls tools, reads results and keeps going until a task is done. Agents range from coding and research assistants to browser and computer-use systems and coordinated multi-agent teams."',
+    '- [[AI agent]]\n'
+  + '  - [[foundations]]\n'
+  + '    - [[intelligent agent]]\n'
+  + '      - [[perception]]\n'
+  + '      - [[action]]\n'
+  + '      - [[environment]]\n'
+  + '      - [[goal]]\n'
+  + '    - [[autonomy]]\n'
+  + '    - [[rational agent]]\n'
+  + '    - [[classical agent types]]\n'
+  + '      - [[reflex agents]]\n'
+  + '      - [[model-based agents]]\n'
+  + '      - [[goal-based agents]]\n'
+  + '      - [[utility-based agents]]\n'
+  + '  - [[LLM agent architecture]]\n'
+  + '    - [[language model core]]\n'
+  + '    - [[agent loop]]\n'
+  + '      - [[observe]]\n'
+  + '      - [[think]]\n'
+  + '      - [[act]]\n'
+  + '    - [[tool use]]\n'
+  + '      - [[function calling]]\n'
+  + '      - [[tool definitions]]\n'
+  + '      - [[Model Context Protocol]]\n'
+  + '    - [[memory]]\n'
+  + '      - [[context window]]\n'
+  + '      - [[short-term memory]]\n'
+  + '      - [[long-term memory]]\n'
+  + '      - [[episodic memory]]\n'
+  + '    - [[planning]]\n'
+  + '      - [[task decomposition]]\n'
+  + '      - [[ReAct]]\n'
+  + '      - [[tree search]]\n'
+  + '      - [[reflection]]\n'
+  + '    - [[system prompt]]\n'
+  + '    - [[harness]]\n'
+  + '  - [[capabilities and tools]]\n'
+  + '    - [[web search]]\n'
+  + '    - [[code execution]]\n'
+  + '    - [[file system access]]\n'
+  + '    - [[browser automation]]\n'
+  + '    - [[computer use]]\n'
+  + '    - [[API calls]]\n'
+  + '    - [[retrieval augmented generation]]\n'
+  + '  - [[agent types by task]]\n'
+  + '    - [[coding agents]]\n'
+  + '      - [[Claude Code]]\n'
+  + '      - [[Codex]]\n'
+  + '      - [[Cursor]]\n'
+  + '    - [[research agents]]\n'
+  + '    - [[customer support agents]]\n'
+  + '    - [[browser agents]]\n'
+  + '    - [[personal assistants]]\n'
+  + '    - [[embodied agents]]\n'
+  + '      - [[robotics]]\n'
+  + '  - [[multi-agent systems]]\n'
+  + '    - [[orchestrator and subagents]]\n'
+  + '    - [[agent communication]]\n'
+  + '      - [[agent to agent protocol]]\n'
+  + '    - [[role specialization]]\n'
+  + '    - [[debate]]\n'
+  + '    - [[swarms]]\n'
+  + '  - [[workflows versus agents]]\n'
+  + '    - [[prompt chaining]]\n'
+  + '    - [[routing]]\n'
+  + '    - [[parallelization]]\n'
+  + '    - [[evaluator optimizer]]\n'
+  + '    - [[autonomous loops]]\n'
+  + '  - [[training agents]]\n'
+  + '    - [[reinforcement learning]]\n'
+  + '      - [[reward models]]\n'
+  + '      - [[verifiable rewards]]\n'
+  + '    - [[agentic fine-tuning]]\n'
+  + '    - [[environments and simulators]]\n'
+  + '    - [[self-play]]\n'
+  + '  - [[evaluation]]\n'
+  + '    - [[SWE-bench]]\n'
+  + '    - [[WebArena]]\n'
+  + '    - [[GAIA]]\n'
+  + '    - [[tau-bench]]\n'
+  + '    - [[OSWorld]]\n'
+  + '    - [[trajectory evaluation]]\n'
+  + '  - [[safety and control]]\n'
+  + '    - [[permissions]]\n'
+  + '    - [[sandboxing]]\n'
+  + '    - [[human in the loop]]\n'
+  + '    - [[prompt injection]]\n'
+  + '    - [[reward hacking]]\n'
+  + '    - [[agentic misalignment]]\n'
+  + '    - [[observability]]\n'
+  + '      - [[tracing]]\n'
+  + '      - [[logging]]',
   ),
   ready(
     'AI alignment',
     '[[knowledge]] > [[science]] > [[computer science]] > [[artificial intelligence]] > [[AI safety]] > [[AI alignment]]',
-    `: title    :: AI Alignment
-: alias    ::
-             - [[alignment problem]]
-             - [[value alignment]]
-             - [[alignment]]
-: hypernym :: [[AI safety]]
-: hyponym  ::
-             - [[outer alignment]]
-             - [[inner alignment]]
-             - [[intent alignment]]
-             - [[value alignment]]
-             - [[scalable oversight]]
-             - [[corrigibility]]
-             - [[honesty]]
-: synonym  ::
-             - [[value alignment]]
-             - [[AI control]]
-             - [[beneficial AI]]
-             - [[friendly AI]]
-: antonym  ::
-             - [[misalignment]]
-             - [[reward hacking]]
-             - [[deceptive alignment]]
-             - [[goal misgeneralization]]
-             - [[specification gaming]]
-             - [[rogue AI]]
-: tldr     :: "AI alignment is the research field concerned with making AI systems reliably pursue the goals and values their designers and users intend, and with keeping them honest, harmless and correctable as they grow more capable. It covers both the technical methods, such as reinforcement learning from human feedback, constitutional AI, scalable oversight and interpretability, and the theory of how and why powerful optimizers can end up misaligned."`,
-    `- [[AI alignment]]
-  - [[the problem]]
-    - [[specification problem]]
-      - [[outer alignment]]
-      - [[inner alignment]]
-    - [[orthogonality thesis]]
-    - [[instrumental convergence]]
-      - [[power seeking]]
-      - [[self-preservation]]
-    - [[Goodhart's law]]
-    - [[principal-agent problem]]
-    - [[value loading problem]]
-  - [[failure modes]]
-    - [[reward hacking]]
-      - [[specification gaming]]
-    - [[goal misgeneralization]]
-    - [[deceptive alignment]]
-      - [[alignment faking]]
-      - [[scheming]]
-    - [[sycophancy]]
-    - [[sandbagging]]
-    - [[agentic misalignment]]
-    - [[emergent misalignment]]
-    - [[jailbreaks]]
-  - [[alignment targets]]
-    - [[intent alignment]]
-    - [[value alignment]]
-      - [[human values]]
-      - [[moral uncertainty]]
-      - [[pluralism]]
-    - [[honesty]]
-    - [[harmlessness]]
-    - [[helpfulness]]
-    - [[corrigibility]]
-    - [[coherent extrapolated volition]]
-  - [[techniques]]
-    - [[reinforcement learning from human feedback]]
-      - [[reward models]]
-      - [[preference data]]
-    - [[direct preference optimization]]
-    - [[constitutional AI]]
-      - [[RLAIF]]
-      - [[model spec]]
-    - [[scalable oversight]]
-      - [[debate]]
-      - [[recursive reward modeling]]
-      - [[iterated amplification]]
-      - [[weak to strong generalization]]
-    - [[interpretability]]
-      - [[mechanistic interpretability]]
-      - [[sparse autoencoders]]
-      - [[probing]]
-    - [[red teaming]]
-    - [[adversarial training]]
-    - [[AI control]]
-      - [[monitoring]]
-      - [[sandboxing]]
-    - [[character training]]
-  - [[evaluation]]
-    - [[dangerous capability evals]]
-    - [[alignment evals]]
-    - [[honesty benchmarks]]
-    - [[model organisms of misalignment]]
-    - [[chain of thought monitoring]]
-    - [[alignment audits]]
-  - [[governance]]
-    - [[responsible scaling policy]]
-    - [[preparedness framework]]
-    - [[frontier safety frameworks]]
-    - [[AI regulation]]
-      - [[EU AI Act]]
-    - [[international coordination]]
-    - [[compute governance]]
-  - [[philosophy and theory]]
-    - [[superintelligence]]
-    - [[AI takeoff]]
-    - [[existential risk]]
-    - [[agent foundations]]
-    - [[embedded agency]]
-    - [[model welfare]]
-  - [[organizations and people]]
-    - [[Anthropic]]
-    - [[OpenAI]]
-    - [[Google DeepMind]]
-    - [[MIRI]]
-    - [[Alignment Research Center]]
-    - [[Nick Bostrom]]
-    - [[Stuart Russell]]
-  - [[related fields]]
-    - [[AI ethics]]
-    - [[machine ethics]]
-    - [[robustness]]
-    - [[cooperative AI]]`,
+    ': title    :: AI Alignment\n'
+  + ': alias    ::\n'
+  + '             - [[alignment problem]]\n'
+  + '             - [[value alignment]]\n'
+  + '             - [[alignment]]\n'
+  + ': hypernym :: [[AI safety]]\n'
+  + ': hyponym  ::\n'
+  + '             - [[outer alignment]]\n'
+  + '             - [[inner alignment]]\n'
+  + '             - [[intent alignment]]\n'
+  + '             - [[value alignment]]\n'
+  + '             - [[scalable oversight]]\n'
+  + '             - [[corrigibility]]\n'
+  + '             - [[honesty]]\n'
+  + ': synonym  ::\n'
+  + '             - [[value alignment]]\n'
+  + '             - [[AI control]]\n'
+  + '             - [[beneficial AI]]\n'
+  + '             - [[friendly AI]]\n'
+  + ': antonym  ::\n'
+  + '             - [[misalignment]]\n'
+  + '             - [[reward hacking]]\n'
+  + '             - [[deceptive alignment]]\n'
+  + '             - [[goal misgeneralization]]\n'
+  + '             - [[specification gaming]]\n'
+  + '             - [[rogue AI]]\n'
+  + ': tldr     :: "AI alignment is the research field concerned with making AI systems reliably pursue the goals and values their designers and users intend, and with keeping them honest, harmless and correctable as they grow more capable. It covers both the technical methods, such as reinforcement learning from human feedback, constitutional AI, scalable oversight and interpretability, and the theory of how and why powerful optimizers can end up misaligned."',
+    '- [[AI alignment]]\n'
+  + '  - [[the problem]]\n'
+  + '    - [[specification problem]]\n'
+  + '      - [[outer alignment]]\n'
+  + '      - [[inner alignment]]\n'
+  + '    - [[orthogonality thesis]]\n'
+  + '    - [[instrumental convergence]]\n'
+  + '      - [[power seeking]]\n'
+  + '      - [[self-preservation]]\n'
+  + "    - [[Goodhart's law]]\n"
+  + '    - [[principal-agent problem]]\n'
+  + '    - [[value loading problem]]\n'
+  + '  - [[failure modes]]\n'
+  + '    - [[reward hacking]]\n'
+  + '      - [[specification gaming]]\n'
+  + '    - [[goal misgeneralization]]\n'
+  + '    - [[deceptive alignment]]\n'
+  + '      - [[alignment faking]]\n'
+  + '      - [[scheming]]\n'
+  + '    - [[sycophancy]]\n'
+  + '    - [[sandbagging]]\n'
+  + '    - [[agentic misalignment]]\n'
+  + '    - [[emergent misalignment]]\n'
+  + '    - [[jailbreaks]]\n'
+  + '  - [[alignment targets]]\n'
+  + '    - [[intent alignment]]\n'
+  + '    - [[value alignment]]\n'
+  + '      - [[human values]]\n'
+  + '      - [[moral uncertainty]]\n'
+  + '      - [[pluralism]]\n'
+  + '    - [[honesty]]\n'
+  + '    - [[harmlessness]]\n'
+  + '    - [[helpfulness]]\n'
+  + '    - [[corrigibility]]\n'
+  + '    - [[coherent extrapolated volition]]\n'
+  + '  - [[techniques]]\n'
+  + '    - [[reinforcement learning from human feedback]]\n'
+  + '      - [[reward models]]\n'
+  + '      - [[preference data]]\n'
+  + '    - [[direct preference optimization]]\n'
+  + '    - [[constitutional AI]]\n'
+  + '      - [[RLAIF]]\n'
+  + '      - [[model spec]]\n'
+  + '    - [[scalable oversight]]\n'
+  + '      - [[debate]]\n'
+  + '      - [[recursive reward modeling]]\n'
+  + '      - [[iterated amplification]]\n'
+  + '      - [[weak to strong generalization]]\n'
+  + '    - [[interpretability]]\n'
+  + '      - [[mechanistic interpretability]]\n'
+  + '      - [[sparse autoencoders]]\n'
+  + '      - [[probing]]\n'
+  + '    - [[red teaming]]\n'
+  + '    - [[adversarial training]]\n'
+  + '    - [[AI control]]\n'
+  + '      - [[monitoring]]\n'
+  + '      - [[sandboxing]]\n'
+  + '    - [[character training]]\n'
+  + '  - [[evaluation]]\n'
+  + '    - [[dangerous capability evals]]\n'
+  + '    - [[alignment evals]]\n'
+  + '    - [[honesty benchmarks]]\n'
+  + '    - [[model organisms of misalignment]]\n'
+  + '    - [[chain of thought monitoring]]\n'
+  + '    - [[alignment audits]]\n'
+  + '  - [[governance]]\n'
+  + '    - [[responsible scaling policy]]\n'
+  + '    - [[preparedness framework]]\n'
+  + '    - [[frontier safety frameworks]]\n'
+  + '    - [[AI regulation]]\n'
+  + '      - [[EU AI Act]]\n'
+  + '    - [[international coordination]]\n'
+  + '    - [[compute governance]]\n'
+  + '  - [[philosophy and theory]]\n'
+  + '    - [[superintelligence]]\n'
+  + '    - [[AI takeoff]]\n'
+  + '    - [[existential risk]]\n'
+  + '    - [[agent foundations]]\n'
+  + '    - [[embedded agency]]\n'
+  + '    - [[model welfare]]\n'
+  + '  - [[organizations and people]]\n'
+  + '    - [[Anthropic]]\n'
+  + '    - [[OpenAI]]\n'
+  + '    - [[Google DeepMind]]\n'
+  + '    - [[MIRI]]\n'
+  + '    - [[Alignment Research Center]]\n'
+  + '    - [[Nick Bostrom]]\n'
+  + '    - [[Stuart Russell]]\n'
+  + '  - [[related fields]]\n'
+  + '    - [[AI ethics]]\n'
+  + '    - [[machine ethics]]\n'
+  + '    - [[robustness]]\n'
+  + '    - [[cooperative AI]]',
   ),
 ];
 

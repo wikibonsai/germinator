@@ -5,25 +5,24 @@ import { readAncestors, readEntry } from '../../../src/lib/entry/entry';
 const relation = (entry: Entry, kind: string): string[] | undefined =>
   entry.relations.find((r): boolean => r.kind === kind)?.concepts;
 
-const CAML: string = `: title    :: Machine Learning
-: alias    :: ML
-: hypernym :: [[ai]]
-: hyponym  ::
-             - [[supervised-learning]]
-             - [[unsupervised-learning]]
-: antonym  :: ''
-: tldr     :: "A branch of AI: data in, predictions out."
-`;
-const YAML: string = `---
-title: Machine Learning
-alias: ML
-hypernym: "[[ai]]"
-hyponym:
-  - "[[supervised-learning]]"
-  - "[[unsupervised-learning]]"
-antonym: ''
-tldr: "A branch of AI: data in, predictions out."
----`;
+const CAML: string = ': title    :: Machine Learning\n'
+                   + ': alias    :: ML\n'
+                   + ': hypernym :: [[ai]]\n'
+                   + ': hyponym  ::\n'
+                   + '             - [[supervised-learning]]\n'
+                   + '             - [[unsupervised-learning]]\n'
+                   + ": antonym  :: ''\n"
+                   + ': tldr     :: "A branch of AI: data in, predictions out."\n';
+const YAML: string = '---\n'
+                   + 'title: Machine Learning\n'
+                   + 'alias: ML\n'
+                   + 'hypernym: "[[ai]]"\n'
+                   + 'hyponym:\n'
+                   + '  - "[[supervised-learning]]"\n'
+                   + '  - "[[unsupervised-learning]]"\n'
+                   + "antonym: ''\n"
+                   + 'tldr: "A branch of AI: data in, predictions out."\n'
+                   + '---';
 
 describe('readEntry', () => {
 
@@ -51,7 +50,9 @@ describe('readEntry', () => {
   });
 
   it('broken yaml throws', () => {
-    expect(() => readEntry('---\na: [b\n---')).toThrow();
+    expect(() => readEntry('---\n'
+                         + 'a: [b\n'
+                         + '---')).toThrow();
   });
 
 });

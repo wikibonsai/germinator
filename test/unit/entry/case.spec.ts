@@ -39,7 +39,9 @@ describe('recase', () => {
   });
 
   it('a recased entry still reads', () => {
-    const entry: string = ': hyponym ::\n          - [[Big Cat]]\n          - [[Dog]]\n';
+    const entry: string = ': hyponym ::\n'
+                        + '          - [[Big Cat]]\n'
+                        + '          - [[Dog]]\n';
     expect(readEntry(recase(entry, 'Macro_Case')).relations[0].concepts).toEqual(['BIG_CAT', 'DOG']);
   });
 
