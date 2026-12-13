@@ -1,5 +1,6 @@
 <script lang='ts'>
   import type { PageData } from './$types'
+  import type { Case } from '@wikibonsai/twine-utils';
   import type { Entry } from '@wikibonsai/markgraphs/markdown';
   import { afterNavigate } from '$app/navigation';
   import { browser } from '$app/environment';
@@ -30,7 +31,8 @@
   // the concept the entry on the page is for: the prompt may already hold another
   $: grown = spoken($resultMkdn.concept);
   // the markdown wears the case option; the pictures keep the plain names
-  $: cased = (markdown: string): string => recase(markdown, readCase($mkdnFrmt.caseKind));
+  let caseOption: Case;
+  $: caseOption = readCase($mkdnFrmt.caseKind);
   $: read = readAtom($resultMkdn.atom);
 
   afterNavigate(({ type, to }): void => {
@@ -71,9 +73,9 @@
     <Explainer />
   {:else if $isMarkdown}
     <div id="result" class="markdown">
-      <pre class="panel">{cased($resultMkdn.ancestors)}</pre>
-      <pre class="panel">{cased($resultMkdn.atom)}</pre>
-      <pre class="panel">{cased($resultMkdn.descendants)}</pre>
+      <pre class="panel">{recase($resultMkdn.ancestors, caseOption)}</pre>
+      <pre class="panel">{recase($resultMkdn.atom, caseOption)}</pre>
+      <pre class="panel">{recase($resultMkdn.descendants, caseOption)}</pre>
     </div>
   {:else}
     <div id="result" class="entry">
