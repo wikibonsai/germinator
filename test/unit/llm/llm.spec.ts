@@ -83,8 +83,10 @@ describe('readError', () => {
 
 describe('germinate', () => {
 
-  afterEach(() => vi.unstubAllGlobals());
-  const answer = (body: string, status: number): void => vi.stubGlobal('fetch', vi.fn(async (): Promise<Response> => new Response(body, { status })));
+  afterEach((): void => { vi.unstubAllGlobals(); });
+  const answer = (body: string, status: number): void => {
+    vi.stubGlobal('fetch', vi.fn(async (): Promise<Response> => new Response(body, { status })));
+  };
   it('answers', async () => {
     answer(JSON.stringify({ choices: [{ message: { content: 'hi' } }] }), 200);
     expect(await germinate('x', opts)).toBe('hi');

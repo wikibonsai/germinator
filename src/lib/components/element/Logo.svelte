@@ -32,10 +32,6 @@
 </div>
 
 <style>
-  .logo {
-
-  }
-
   .logo-container {
     display: flex;
     align-items: center;
