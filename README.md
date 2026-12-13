@@ -9,7 +9,8 @@
 
 > Come with me if you want to [grow](https://germ.wikibonsai.io).
 
-🌱 🤖 Germinate semantic seedlings for your [🎋 WikiBonsai](https://github.com/wikibonsai/wikibonsai) knowledge layer.
+🌱
+🤖 Germinate semantic seedlings for your [🎋 WikiBonsai](https://github.com/wikibonsai/wikibonsai) knowledge layer.
 
 ## Use
 
