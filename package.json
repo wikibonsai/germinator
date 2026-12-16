@@ -2,7 +2,6 @@
 	"name": "germinator",
 	"version": "1.0.0",
 	"private": true,
-	"type": "module",
 	"description": "Have an LLM generate a semantic seedling from a given word or concept.",
 	"license": "GPL-3.0",
 	"author": {
@@ -13,14 +12,7 @@
 		"type": "git",
 		"url": "https://github.com/wikibonsai/germinator"
 	},
-	"resolutions": {
-		"@wikibonsai/caml": "portal:../../base/caml",
-		"@wikibonsai/hue-styles": "portal:../../base/hue-styles",
-		"@wikibonsai/kernel-contract": "portal:../../base/kernel-contract",
-		"@wikibonsai/markgraphs": "portal:../../base/markgraphs",
-		"@wikibonsai/twine-utils": "portal:../../base/twine-utils",
-		"@wikibonsai/wikirefs": "portal:../../base/wikirefs"
-	},
+	"type": "module",
 	"scripts": {
 		"clean": "del-cli .svelte-kit .netlify build",
 		"dev": "vite dev",
@@ -38,6 +30,20 @@
 		"test:e2e": "playwright test"
 	},
 	"packageManager": "yarn@4.18.1",
+	"resolutions": {
+		"@wikibonsai/caml": "portal:../../base/caml",
+		"@wikibonsai/hue-styles": "portal:../../base/hue-styles",
+		"@wikibonsai/kernel-contract": "portal:../../base/kernel-contract",
+		"@wikibonsai/markgraphs": "portal:../../base/markgraphs",
+		"@wikibonsai/twine-utils": "portal:../../base/twine-utils",
+		"@wikibonsai/wikirefs": "portal:../../base/wikirefs"
+	},
+	"dependencies": {
+		"@wikibonsai/hue-styles": "^0.0.0",
+		"@wikibonsai/markgraphs": "^0.0.0",
+		"@wikibonsai/twine-utils": "^0.0.0",
+		"@wikibonsai/wikirefs": "^0.0.14"
+	},
 	"devDependencies": {
 		"@esbuild-plugins/node-globals-polyfill": "^0.2.3",
 		"@eslint/js": "^9.15.0",
@@ -63,11 +69,5 @@
 		"unplugin-icons": "^0.18.5",
 		"vite": "^5.0.3",
 		"vitest": "^1.0.0"
-	},
-	"dependencies": {
-		"@wikibonsai/hue-styles": "^0.0.0",
-		"@wikibonsai/markgraphs": "^0.0.0",
-		"@wikibonsai/twine-utils": "^0.0.0",
-		"@wikibonsai/wikirefs": "^0.0.14"
 	}
 }
