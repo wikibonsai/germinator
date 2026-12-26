@@ -13,7 +13,11 @@
 
   export let text: string = '';
 
-  const dispatch: EventDispatcher<any> = createEventDispatcher();
+  interface PromptEvents {
+    failed: string;
+    loading: boolean;
+  }
+  const dispatch: EventDispatcher<PromptEvents> = createEventDispatcher<PromptEvents>();
 
   const placeholders = [
     'tree (art)',
