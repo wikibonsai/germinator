@@ -1712,37 +1712,41 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@wikibonsai/caml@portal:../../base/caml::locator=germinator%40workspace%3A.":
-  version: 0.0.0-use.local
-  resolution: "@wikibonsai/caml@portal:../../base/caml::locator=germinator%40workspace%3A."
+"@wikibonsai/caml@npm:^0.1.0":
+  version: 0.1.0
+  resolution: "@wikibonsai/caml@npm:0.1.0"
   dependencies:
-    "@wikibonsai/twine-utils": "npm:^0.0.0"
+    "@wikibonsai/twine-utils": "npm:^0.1.0"
+  checksum: 10c0/41665e18600b2652be32a7735bec83e95ab1797ac390ed6aa46d6ca493f9f5010736e1683a769a4611290b2d792edc35aedd16a1939ac1b134a9c4daf3d48018
   languageName: node
-  linkType: soft
+  linkType: hard
 
-"@wikibonsai/hue-styles@portal:../../base/hue-styles::locator=germinator%40workspace%3A.":
-  version: 0.0.0-use.local
-  resolution: "@wikibonsai/hue-styles@portal:../../base/hue-styles::locator=germinator%40workspace%3A."
+"@wikibonsai/hue-styles@npm:^0.1.0":
+  version: 0.1.0
+  resolution: "@wikibonsai/hue-styles@npm:0.1.0"
+  checksum: 10c0/20264826b3874e2e623629d08445eb3d034fdfd7b5901ddad4cc14bd455f442379951a1ba946cd051281d2bcb1d7bba9d393b4cf227a9f2c19c7aff762f20b9e
   languageName: node
-  linkType: soft
+  linkType: hard
 
-"@wikibonsai/kernel-contract@portal:../../base/kernel-contract::locator=germinator%40workspace%3A.":
-  version: 0.0.0-use.local
-  resolution: "@wikibonsai/kernel-contract@portal:../../base/kernel-contract::locator=germinator%40workspace%3A."
+"@wikibonsai/kernel-contract@npm:^0.1.0":
+  version: 0.1.0
+  resolution: "@wikibonsai/kernel-contract@npm:0.1.0"
+  checksum: 10c0/72417b0c82f19eddf6eb1a6d509024d6cb12ef87d26ab12e484c96e0ff7a77411c244d01a9bd30cba74a859633dd8411c90930a08978e116e7494b86287d9595
   languageName: node
-  linkType: soft
+  linkType: hard
 
-"@wikibonsai/markgraphs@portal:../../base/markgraphs::locator=germinator%40workspace%3A.":
-  version: 0.0.0-use.local
-  resolution: "@wikibonsai/markgraphs@portal:../../base/markgraphs::locator=germinator%40workspace%3A."
+"@wikibonsai/markgraphs@npm:^0.1.0":
+  version: 0.1.0
+  resolution: "@wikibonsai/markgraphs@npm:0.1.0"
   dependencies:
-    "@wikibonsai/caml": "npm:^0.0.12"
+    "@wikibonsai/caml": "npm:^0.1.0"
+  checksum: 10c0/f3815f8f768117c171168a0f045d621f37fc1ed5232ea5b75a9a698d19bbcdbc348f7b4e289aa7d61098f4c8e406ed469d623b8e4da3394cb0cdb4a7677e3d6b
   languageName: node
-  linkType: soft
+  linkType: hard
 
-"@wikibonsai/soil-kit@portal:../../base/soil-kit/ts::locator=germinator%40workspace%3A.":
-  version: 0.0.0-use.local
-  resolution: "@wikibonsai/soil-kit@portal:../../base/soil-kit/ts::locator=germinator%40workspace%3A."
+"@wikibonsai/soil-kit@npm:^0.1.0":
+  version: 0.1.0
+  resolution: "@wikibonsai/soil-kit@npm:0.1.0"
   dependencies:
     "@eslint/js": "npm:^9.15.0"
     "@rollup/plugin-commonjs": "npm:^28.0.0"
@@ -1764,40 +1768,44 @@ __metadata:
     typescript: "npm:^5.0.0"
     typescript-eslint: "npm:^8.15.0"
   bin:
-    before-spec: ./scripts/custom/before-spec.mjs
-    complexity: ./scripts/custom/complexity.mjs
-    del: ./scripts/bin/del.mjs
-    doc: ./scripts/custom/doc.mjs
-    eslint: ./scripts/bin/eslint.mjs
-    feat: ./scripts/custom/feat.mjs
-    mocha: ./scripts/bin/mocha.mjs
-    nyc: ./scripts/bin/nyc.mjs
-    readme: ./scripts/custom/readme.mjs
-    ref: ./scripts/custom/ref.mjs
-    rollup: ./scripts/bin/rollup.mjs
-    rulebook: ./scripts/custom/rulebook.mjs
-    ts-node: ./scripts/bin/ts-node.mjs
-    tsc: ./scripts/bin/tsc.mjs
-    type-placement: ./scripts/custom/type-placement.mjs
+    before-spec: scripts/custom/before-spec.mjs
+    complexity: scripts/custom/complexity.mjs
+    del: scripts/bin/del.mjs
+    doc: scripts/custom/doc.mjs
+    eslint: scripts/bin/eslint.mjs
+    feat: scripts/custom/feat.mjs
+    manifest-order: scripts/custom/manifest-order.mjs
+    mocha: scripts/bin/mocha.mjs
+    nyc: scripts/bin/nyc.mjs
+    readme: scripts/custom/readme.mjs
+    ref: scripts/custom/ref.mjs
+    rollup: scripts/bin/rollup.mjs
+    rulebook: scripts/custom/rulebook.mjs
+    ts-node: scripts/bin/ts-node.mjs
+    tsc: scripts/bin/tsc.mjs
+    type-placement: scripts/custom/type-placement.mjs
+  checksum: 10c0/bee13903563a8e44f58d4d8dff07dd77f39ed2e210a2695f3c9c20f26f7df0b26a95d36ecc043b4e84b17ab880f76cdc87ee588bb0227e61973cf858319e3f42
   languageName: node
-  linkType: soft
+  linkType: hard
 
-"@wikibonsai/twine-utils@portal:../../base/twine-utils::locator=germinator%40workspace%3A.":
-  version: 0.0.0-use.local
-  resolution: "@wikibonsai/twine-utils@portal:../../base/twine-utils::locator=germinator%40workspace%3A."
+"@wikibonsai/twine-utils@npm:^0.1.0":
+  version: 0.1.0
+  resolution: "@wikibonsai/twine-utils@npm:0.1.0"
   dependencies:
     js-yaml: "npm:^4.1.0"
+  checksum: 10c0/38e3bf0fbc7731c8b0566cda39e5f9b8bce641bda370c73f35f590cb1475ae7e36da4dfa8f0f8c51037d442910c0cc89f4723cd2237ebf6ed196ad7382c59573
   languageName: node
-  linkType: soft
+  linkType: hard
 
-"@wikibonsai/wikirefs@portal:../../base/wikirefs::locator=germinator%40workspace%3A.":
-  version: 0.0.0-use.local
-  resolution: "@wikibonsai/wikirefs@portal:../../base/wikirefs::locator=germinator%40workspace%3A."
+"@wikibonsai/wikirefs@npm:^0.1.0":
+  version: 0.1.0
+  resolution: "@wikibonsai/wikirefs@npm:0.1.0"
   dependencies:
-    "@wikibonsai/kernel-contract": "npm:^0.0.1"
-    "@wikibonsai/twine-utils": "npm:^0.0.0"
+    "@wikibonsai/kernel-contract": "npm:^0.1.0"
+    "@wikibonsai/twine-utils": "npm:^0.1.0"
+  checksum: 10c0/654e56e438fcf9dc944d4a2a86b3323d7e009bdff403dffe3b173e5a2c956ed737bb53b1a8193b31853da0f8784f592bae1f1562deea6d0c0481c36a2ee21e38
   languageName: node
-  linkType: soft
+  linkType: hard
 
 "abbrev@npm:^5.0.0":
   version: 5.0.0
@@ -3239,11 +3247,11 @@ __metadata:
     "@sveltejs/kit": "npm:^2.5.0"
     "@sveltejs/vite-plugin-svelte": "npm:^3.0.2"
     "@types/node": "npm:^22.0.0"
-    "@wikibonsai/hue-styles": "npm:^0.0.0"
-    "@wikibonsai/markgraphs": "npm:^0.0.0"
-    "@wikibonsai/soil-kit": "portal:../../base/soil-kit/ts"
-    "@wikibonsai/twine-utils": "npm:^0.0.0"
-    "@wikibonsai/wikirefs": "npm:^0.0.14"
+    "@wikibonsai/hue-styles": "npm:^0.1.0"
+    "@wikibonsai/markgraphs": "npm:^0.1.0"
+    "@wikibonsai/soil-kit": "npm:^0.1.0"
+    "@wikibonsai/twine-utils": "npm:^0.1.0"
+    "@wikibonsai/wikirefs": "npm:^0.1.0"
     del-cli: "npm:^5.0.0"
     eslint: "npm:^9.15.0"
     globals: "npm:^14.0.0"
